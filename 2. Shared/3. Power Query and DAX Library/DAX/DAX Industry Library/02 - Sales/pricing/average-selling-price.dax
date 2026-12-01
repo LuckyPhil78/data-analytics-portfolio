@@ -1,0 +1,10 @@
+
+// Averge Selling Price - Safe Division
+Averge Selling Amount =
+DIVIDE (
+    [Gross Sales],
+    [Units Sold])
+
+// Transation Count - Distinct transaction count
+Transaction Count =
+DISTINCTCOUNT('FactSales[Transaction ID]')
