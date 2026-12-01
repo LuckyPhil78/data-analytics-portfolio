@@ -40,6 +40,18 @@ RETURN
 
 
 // Running totals
+Sales Running Total = 
+VAR _CurrentDate= 
+    MAX('DimDate'[Date])
+
+RETURN
+    CALCULATE(
+        [Total Sales],
+        FILTER(
+            ALL('DimDate'[Date]),
+            'DimDate' <= _CurrentDate
+        )
+    )
 
 // Dynamic ranking
 
