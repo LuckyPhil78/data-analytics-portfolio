@@ -1,0 +1,17 @@
+// 7-day moving average
+Sales 7D Moving Avg =
+VAR _CurrentDate = MAX('DimDate'[Date])
+RETURN
+
+VAR _DateWindow =
+    DATESINPERIOD(
+            'DimDate'[Date],
+            _CurrentDate,
+            -7,
+            DAY
+        )
+RETURN
+    AVERAGEX(
+        _DateWindow,
+        CALCULATE([Total Sales])
+    )
