@@ -44,6 +44,7 @@ Sales Previous Year =
 CALCULATE(
     [Gros Sales],
     SAMEPERIODLASTYEAR('DimDate'[Date])
+    )
 
 // Year-on-Year Change
 Sales YOY Change =
