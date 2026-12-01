@@ -1,0 +1,11 @@
+
+// Percentage of Total
+Precentage of Total =
+DIVIDE(
+    [Total Amount],
+    CALCULATE(
+        [Total Amount],
+        REMOVEFILTERS('Product')
+    )
+)
+
