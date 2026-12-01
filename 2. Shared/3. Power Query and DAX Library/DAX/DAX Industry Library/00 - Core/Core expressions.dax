@@ -1,3 +1,8 @@
+// This file contains a collection of DAX expressions that are used in the DAX Industry Library. 
+// These expressions are designed to be used in conjunction with the other expressions in the library, 
+// and can be used to create more complex calculations and analyses.
+
+
 //  Total Amount
 Total Amount = 
 SUM('FactSales'[Amount])
