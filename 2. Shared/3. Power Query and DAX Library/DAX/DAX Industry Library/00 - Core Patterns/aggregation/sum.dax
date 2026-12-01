@@ -1,0 +1,8 @@
+//  Total Amount
+Total Amount = 
+SUM('FactSales'[Amount])
+
+// Gross Sales - Row level extended amount
+Gross Sales =
+SUMX ('FactSales',
+    'FactSales'[Quantity]*'FactSales'[Unit Price])
