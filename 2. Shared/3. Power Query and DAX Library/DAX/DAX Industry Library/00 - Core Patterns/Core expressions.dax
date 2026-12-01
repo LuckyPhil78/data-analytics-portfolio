@@ -1,0 +1,60 @@
+// This file contains a collection of DAX expressions that are used in the DAX Industry Library. 
+// These expressions are designed to be used in conjunction with the other expressions in the library, 
+// and can be used to create more complex calculations and analyses.
+
+
+//  Total Amount
+Total Amount = 
+SUM('FactSales'[Amount])
+
+
+// Gross Sales - Row level extended amount
+Gross Sales =
+SUMX ('FactSales',
+    'FactSales'[Quantity]*'FactSales'[Unit Price])
+
+// Averge Selling Price - Safe Division
+Averge Selling Amount =
+DIVIDE (
+    [Gross Sales],
+    [Units Sold])
+
+// Transation Count - Distinct transaction count
+Transaction Count =
+DISTINCTCOUNT('FactSales[Transaction ID]')
+
+// Percentage of Total
+Precentage of Total =
+DIVIDE(
+    [Total Amount],
+    CALCULATE(
+        [Total Amount],
+        REMOVEFILTERS('Product')
+    )
+)
+
+//  Year-to-date
+Sales YTD =
+TOTALYTD(
+    ['Gross Sales'],
+    'DimDate'[Date])
+
+// Previous-Year value
+Sales Previous Year =
+CALCULATE(
+    [Gros Sales],
+    SAMEPERIODLASTYEAR('DimDate'[Date])
+    )
+
+// Year-on-Year Change
+Sales YOY Change =
+[Gross Sales] - [Sales Previous Year]
+
+// Year-on-Year Change %
+Sales YOY Change % =
+VAR _SalesPreviousYear = [Sales Previous Year]
+RETURN
+    DIVIDE(
+        [Gross Sales] - _SalesPreviousYear,
+        _SalesPreviousYear
+    )
