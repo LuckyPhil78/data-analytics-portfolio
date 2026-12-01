@@ -1,0 +1,8 @@
+// Year-on-Year Change %
+Sales YOY Change % =
+VAR _SalesPreviousYear = [Sales Previous Year]
+RETURN
+    DIVIDE(
+        [Gross Sales] - _SalesPreviousYear,
+        _SalesPreviousYear
+    )
