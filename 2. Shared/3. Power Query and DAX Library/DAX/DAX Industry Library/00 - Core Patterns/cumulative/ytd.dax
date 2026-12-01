@@ -1,0 +1,5 @@
+//  Year-to-date
+Sales YTD =
+TOTALYTD(
+    ['Gross Sales'],
+    'DimDate'[Date])
