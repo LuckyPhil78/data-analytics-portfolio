@@ -1,0 +1,6 @@
+// Previous-Year value
+Sales Previous Year =
+CALCULATE(
+    [Gros Sales],
+    SAMEPERIODLASTYEAR('DimDate'[Date])
+    )
