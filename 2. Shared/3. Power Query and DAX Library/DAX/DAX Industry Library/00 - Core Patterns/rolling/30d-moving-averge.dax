@@ -1,0 +1,21 @@
+// 3 Month Moving Average
+Sales 3M Moving Avg =
+VAR _CurrentDate = MAX('DimDate'[Date])
+RETURN
+
+VAR _DateWindow =
+    DATESINPERIOD(
+            'DimDate'[Date],
+            _CurrentDate,
+            -3,
+            MONTH
+        )
+RETURN
+    CALCULATE(
+        AVERAGEX(
+            VALUES('DimDate'[Year Month]),
+            [Total Sales]
+        ),
+        _DateWindow
+    )
+
