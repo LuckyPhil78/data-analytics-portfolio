@@ -1,0 +1,7 @@
+
+//Out of stock Products
+Products out of Stock =
+CALCULATE(
+    DISTINCTCOUNT('DimProducts'[ProductID]),
+    'DimProducts'[Stock] = 0
+)
