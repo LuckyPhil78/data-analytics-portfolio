@@ -1,0 +1,9 @@
+// Weighted Average
+Weighted Average =
+DIVIDE(
+    SUMX(
+        'Fact',
+        'Fact' [Value] * 'Fact'[Weight]
+    ),
+    SUM('Fact'[Weight])
+)
