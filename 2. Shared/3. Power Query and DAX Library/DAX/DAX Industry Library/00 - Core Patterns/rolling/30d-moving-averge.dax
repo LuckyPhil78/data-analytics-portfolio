@@ -1,5 +1,5 @@
-// 3 Month Moving Average
-Sales 3M Moving Avg =
+// 30 Day Moving Average
+Sales 30d Moving Avg =
 VAR _CurrentDate = MAX('DimDate'[Date])
 RETURN
 
@@ -7,8 +7,8 @@ VAR _DateWindow =
     DATESINPERIOD(
             'DimDate'[Date],
             _CurrentDate,
-            -3,
-            MONTH
+            -30,
+            DAY
         )
 RETURN
     CALCULATE(
