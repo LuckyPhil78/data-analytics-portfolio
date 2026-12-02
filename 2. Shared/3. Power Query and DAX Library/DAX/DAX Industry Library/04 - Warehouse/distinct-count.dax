@@ -1,0 +1,7 @@
+
+Customers With Shipped Orders = 
+CALCULATE(
+    DISTINCTCOUNT('DimOrders'[CustomerID]),
+    'DimOrders'[Order Status] = "Shipped"
+)
+
