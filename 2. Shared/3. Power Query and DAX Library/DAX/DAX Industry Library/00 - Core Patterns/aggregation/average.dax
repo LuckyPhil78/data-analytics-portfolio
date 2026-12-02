@@ -1,0 +1,34 @@
+// Average Unit Price
+Average Unit Price =
+AVERAGE('DimSales'[Unit Price])
+
+// Average Line Items
+AVERAGEX(
+    'DimSales',
+    'DimSales'[Quantity] * 'DimSales'[Unit Price]
+)
+
+// Average sales per customer
+Average Sales per Customer = 
+AVERAGEX(
+    VALUES('DimCustomer'[Customer ID]),
+    [Total Sales]
+)
+
+// Average Daily Sales
+Average Daily SAles = 
+AVERANGEX(
+    VALUSE('DimDate'[Date]),
+    [Total Sales]
+)
+
+// Conditional Average
+Average Sales High Value Customers = 
+AVERAGEX(
+    FILTER(
+        VALUES('DimCustomer'[Customer ID]),
+        [Total Sales] > 1000
+    ),
+    [Total Sales]
+)
+
