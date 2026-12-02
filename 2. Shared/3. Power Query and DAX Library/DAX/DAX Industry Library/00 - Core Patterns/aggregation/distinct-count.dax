@@ -1,0 +1,18 @@
+// Basic Distinct Count
+Distinct Customers =
+DISTINCTCOUNT(
+    'DimSales'[CustomerID]
+)
+
+// Distinct Count Excluding Blanks
+Distinct Customers Excluding Blanks =
+DISTINCTCOUNTNOBLANK(
+    'DimSales'[CustomerID]
+)
+
+//Conditional Distinct Count
+Distinct Purchasing Customers =
+CALCULATE(
+    DISTINCTCOUNT('DimSales'[Order ID]),
+    'DimSales'[Sales] = "Completed"
+)
