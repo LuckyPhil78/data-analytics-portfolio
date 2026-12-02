@@ -2,3 +2,18 @@
 Sales YOY Change =
 [Gross Sales] - [Sales Previous Year]
 
+// Year-on-Year Variance
+Sales Previous Year =
+CALCULATE(
+    [Total Sales],
+    SAMEPERIODLASTYEAR('Date'[Date])
+)
+
+Sales YoY Variance =
+[Total Sales] - [Sales Previous Year]
+
+Sales YoY Variance % =
+DIVIDE(
+    [Sales YoY Variance],
+    [Sales Previous Year]
+)
