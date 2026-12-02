@@ -1,0 +1,50 @@
+
+// Absolute Variance
+Absolute Variance =
+[Actual] - [Comparison]
+
+// Variance Percentage
+Variance % =
+DIVIDE(
+    [Actual] - [Comparison],
+    [Comparison]
+)
+
+// Actual vs Target
+Target Variance =
+[Actual Value] - [Target Value]
+
+// Actual vs Target Percentage
+Target Variance % =
+DIVIDE(
+    [Target Variance],
+    [Target Value]
+)
+
+// Variance status with Tollerance
+Variance Status =
+VAR VariancePct =
+    [Variance %]
+
+RETURN
+    SWITCH(
+        TRUE(),
+        ISBLANK(VariancePct), BLANK(),
+        VariancePct > 0.05, "Above Target",
+        VariancePct < -0.05, "Below Target",
+        "Within Tolerance"
+    )
+
+// Variance Magnitude
+Absolute Variance Magnitude =
+ABS(
+    [Actual Value] - [Target Value]
+)
+
+Absolute Variance Magnitude % =
+ABS(
+    DIVIDE(
+        [Actual Value] - [Target Value],
+        [Target Value]
+    )
+)
