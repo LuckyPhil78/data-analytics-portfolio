@@ -1,0 +1,122 @@
+table DimlProjects
+	lineageTag: c42e39fe-881a-4517-ab2f-bbc258b7621d
+
+	column 'Project ID'
+		dataType: string
+		lineageTag: 5fd5669d-7685-457e-b7db-d9daab52d613
+		summarizeBy: none
+		sourceColumn: Project ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Client ID'
+		dataType: string
+		lineageTag: a7b7ad79-e5ee-422a-8e7f-36688023961d
+		summarizeBy: none
+		sourceColumn: Client ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Name'
+		dataType: string
+		lineageTag: 8bc31365-7692-4f8a-a2a7-7ef1bc649a15
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Type'
+		dataType: string
+		lineageTag: b615d73f-2177-47f8-a4be-42abe89c3daf
+		summarizeBy: none
+		sourceColumn: Project Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 22add7a2-64a6-4f31-a0c1-1f8debd6b9fa
+		summarizeBy: none
+		sourceColumn: Start Date
+
+		variation Variation
+			isDefault
+			relationship: 7d869fae-03c7-4e51-8552-373d5577bb29
+			defaultHierarchy: LocalDateTable_de180218-0f3c-4793-8626-d21ad3d8ac29.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'End Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f1a30a34-de85-4234-9e57-e8edb962758f
+		summarizeBy: none
+		sourceColumn: End Date
+
+		variation Variation
+			isDefault
+			relationship: 5b56372f-b98a-4f68-9c4c-5af2e94af74d
+			defaultHierarchy: LocalDateTable_e9e0db60-1701-4257-8ea7-485313327630.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Latitude
+		dataType: double
+		lineageTag: 296fcf0c-17b1-4470-8aae-162d81323935
+		summarizeBy: sum
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Longitude
+		dataType: double
+		lineageTag: 222b4b6e-835b-407a-bf4b-65a82049e582
+		summarizeBy: sum
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Project Status'
+		dataType: string
+		lineageTag: 46077840-7a3a-4455-ae9a-5d74c93e6e02
+		summarizeBy: none
+		sourceColumn: Project Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Manager ID'
+		dataType: string
+		lineageTag: e62c3476-635b-4a7e-a931-445777791d2c
+		summarizeBy: none
+		sourceColumn: Project Manager ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimlProjects = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    tblProjects_Table = Source{[Item="tblProjects",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(tblProjects_Table,{{"Project_ID", type text}, {"Client_ID", type text}, {"Project_Name", type text}, {"Project_Type", type text}, {"Start_Date", Int64.Type}, {"End_Date", Int64.Type}, {"Latitude", type number}, {"Longitude", type number}, {"Project_Status", type text}, {"Project_Manager_ID", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Project_ID", "Project ID"}, {"Client_ID", "Client ID"}, {"Project_Name", "Project Name"}, {"Project_Type", "Project Type"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Start_Date", type date}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type1",{{"Start_Date", "Start Date"}, {"End_Date", "End Date"}}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Renamed Columns1",{{"End Date", type date}}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Changed Type2",{{"Project_Status", "Project Status"}, {"Project_Manager_ID", "Project Manager ID"}})
+				in
+				    #"Renamed Columns2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

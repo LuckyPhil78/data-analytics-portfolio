@@ -1,0 +1,144 @@
+table DimStdFees
+	lineageTag: 9def3cec-964d-484e-a4b3-8cdccfdc00c7
+
+	column 'Fee Schedule Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 190c4397-4100-4fb5-b3b1-6675bb7679b9
+		summarizeBy: none
+		sourceColumn: Fee Schedule Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fee Code'
+		dataType: string
+		lineageTag: 7558662c-763a-4f22-a945-fc72f14b19a5
+		summarizeBy: none
+		sourceColumn: Fee Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Method ID'
+		dataType: string
+		lineageTag: f179510b-23a2-489f-a726-6aac7bc6d4c2
+		summarizeBy: none
+		sourceColumn: Method ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fee Description'
+		dataType: string
+		lineageTag: 3fc39bf5-7c4e-4efb-b56a-81b90bbdc269
+		summarizeBy: none
+		sourceColumn: Fee Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effective From'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: be5b1d4c-5971-49e6-9785-f2487a6d37d5
+		summarizeBy: none
+		sourceColumn: Effective From
+
+		variation Variation
+			isDefault
+			relationship: d020bf61-4c92-489e-8d33-efcf04aaf47a
+			defaultHierarchy: LocalDateTable_9aad55a9-5fea-4c6c-8bde-853e62ef6a6e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Effective To'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6b11104a-4baf-44a5-b43f-69b8e4b4787b
+		summarizeBy: none
+		sourceColumn: Effective To
+
+		variation Variation
+			isDefault
+			relationship: bf9f7a60-c79b-41a7-8fbc-3397e0d622ae
+			defaultHierarchy: LocalDateTable_b0b43401-f71a-458e-b28b-c41ee7471990.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Base Unit Fee AUD'
+		dataType: double
+		lineageTag: 273e668e-68eb-4155-90de-497b0d332fd1
+		summarizeBy: sum
+		sourceColumn: Base Unit Fee AUD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Billing Unit'
+		dataType: string
+		lineageTag: 3f3cb6fd-b7e5-463d-8fc6-0f968b9988e0
+		summarizeBy: none
+		sourceColumn: Billing Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tax Code'
+		dataType: string
+		lineageTag: 79bdbc45-1b0f-49e4-a80b-0a0a053154a0
+		summarizeBy: none
+		sourceColumn: Tax Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Current'
+		dataType: string
+		lineageTag: ae7550e9-bf97-441b-bb5c-b016539e899a
+		summarizeBy: none
+		sourceColumn: Is Current
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fee Version'
+		dataType: int64
+		formatString: 0
+		lineageTag: 45dba53c-81b0-428a-8098-dcc813f16aae
+		summarizeBy: sum
+		sourceColumn: Fee Version
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cleaned Effective Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f45f3a6d-21fe-4f52-a575-e47baf68ac57
+		summarizeBy: none
+		sourceColumn: Cleaned Effective Date
+
+		variation Variation
+			isDefault
+			relationship: 973fb90c-4489-4ad1-ad74-8f94c8609432
+			defaultHierarchy: LocalDateTable_475fe779-b7f9-4642-9966-4c21c76b5549.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition DimStdFees = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    tblStdFees_Table = Source{[Item="tblStdFees",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(tblStdFees_Table,{{"Fee_Schedule_Key", Int64.Type}, {"Fee_Code", type text}, {"Method_ID", type text}, {"Fee_Description", type text}, {"Effective_From", type date}, {"Effective_To", type date}, {"Base_Unit_Fee_AUD", type number}, {"Billing_Unit", type text}, {"Tax_Code", type text}, {"Is_Current", type text}, {"Fee_Version", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Fee_Schedule_Key", "Fee Schedule Key"}, {"Fee_Code", "Fee Code"}, {"Method_ID", "Method ID"}, {"Fee_Description", "Fee Description"}, {"Effective_From", "Effective From"}, {"Effective_To", "Effective To"}, {"Base_Unit_Fee_AUD", "Base Unit Fee AUD"}, {"Billing_Unit", "Billing Unit"}, {"Tax_Code", "Tax Code"}, {"Is_Current", "Is Current"}, {"Fee_Version", "Fee Version"}}),
+				    #"Added Custom" = Table.AddColumn(#"Renamed Columns", "Cleaned Effective Date", each [Effective From]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"Cleaned Effective Date", type date}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

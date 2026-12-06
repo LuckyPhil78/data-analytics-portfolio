@@ -10,8 +10,8 @@
       "nodes": [
         {
           "location": {
-            "x": 336.72522885699465,
-            "y": 624.95505167870942
+            "x": 862.78585822244122,
+            "y": 1369.7509992419402
           },
           "nodeIndex": "DimStaff",
           "nodeLineageTag": "d6d62203-7fd5-4b9e-8225-f58be4521994",
@@ -23,8 +23,8 @@
         },
         {
           "location": {
-            "x": 1256.7961112108098,
-            "y": 240.13090316539115
+            "x": 605.13132694026945,
+            "y": 1016.5223241064883
           },
           "nodeIndex": "FactBatches",
           "nodeLineageTag": "e88df88f-8159-4fee-8bb7-ba4009504e55",
@@ -36,8 +36,8 @@
         },
         {
           "location": {
-            "x": 2109.1791612255038,
-            "y": 356.33852376618904
+            "x": 1947.2025567950841,
+            "y": 782.67333591422425
           },
           "nodeIndex": "FactCalibration",
           "nodeLineageTag": "041755a0-627b-42cc-81b1-a4d07aaefd39",
@@ -49,8 +49,8 @@
         },
         {
           "location": {
-            "x": 1093.0901408090454,
-            "y": -50
+            "x": 50,
+            "y": 995.34423301878178
           },
           "nodeIndex": "DimClients",
           "nodeLineageTag": "39d7a6bc-e8e2-49ce-a754-dd432a81f5ef",
@@ -62,8 +62,8 @@
         },
         {
           "location": {
-            "x": 50,
-            "y": 869.52174549222354
+            "x": 1094.8195067803904,
+            "y": 1722.191369788294
           },
           "nodeIndex": "DimCompetency",
           "nodeLineageTag": "fd8c76f5-c0c1-445d-8c59-0a10ee7c6db8",
@@ -75,8 +75,8 @@
         },
         {
           "location": {
-            "x": 1824.9976724039952,
-            "y": 391.18322172603456
+            "x": 1663.0210679735756,
+            "y": 817.51803387406972
           },
           "nodeIndex": "DimEquipment",
           "nodeLineageTag": "b4b0f13e-0c0f-469e-869d-6052dbef6607",
@@ -88,8 +88,8 @@
         },
         {
           "location": {
-            "x": 589.45565137222422,
-            "y": 1005.212372423352
+            "x": 542.11727110353513,
+            "y": 306.26830643766175
           },
           "nodeIndex": "FactInvoiceLines",
           "nodeLineageTag": "bd4dd1f3-fb18-422c-9208-a102eba979e8",
@@ -101,8 +101,8 @@
         },
         {
           "location": {
-            "x": 919.23349526671427,
-            "y": 187.20052036575339
+            "x": 754.27340268732326,
+            "y": 663.35067767909368
           },
           "nodeIndex": "DimInvoices",
           "nodeLineageTag": "3dc846e5-4b2a-4114-8d09-29729384d625",
@@ -114,8 +114,8 @@
         },
         {
           "location": {
-            "x": 1540.7961112108098,
-            "y": 460.323634545789
+            "x": 1378.8195067803902,
+            "y": 886.6584466938242
           },
           "nodeIndex": "DimlMethodEquipment",
           "nodeLineageTag": "75e618cc-01d9-4d7e-b644-1344659eddfc",
@@ -127,8 +127,8 @@
         },
         {
           "location": {
-            "x": 960.9395731935025,
-            "y": 725.88134358182674
+            "x": 122.68219787038925,
+            "y": 306.23200734106126
           },
           "nodeIndex": "DimProjectFees",
           "nodeLineageTag": "82699808-3325-4e9e-aff4-f611ed471d0c",
@@ -137,10 +137,49 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 339.85386175965323,
+            "y": 663.35178234765863
+          },
+          "nodeIndex": "DimlProjects",
+          "nodeLineageTag": "c42e39fe-881a-4517-ab2f-bbc258b7621d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 315.83766418944106,
+            "y": 1258.2107512288783
+          },
+          "nodeIndex": "DimSamples",
+          "nodeLineageTag": "1b6bb003-9fe1-429a-aeb1-22fc34325012",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 377.14849526494754,
+            "y": -50
+          },
+          "nodeIndex": "DimStdFees",
+          "nodeLineageTag": "9def3cec-964d-484e-a4b3-8cdccfdc00c7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",
-      "zoomValue": 52.824121927629072,
+      "zoomValue": 38.689215674135106,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

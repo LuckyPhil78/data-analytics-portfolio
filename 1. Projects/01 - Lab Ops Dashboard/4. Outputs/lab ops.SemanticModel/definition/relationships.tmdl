@@ -106,3 +106,69 @@ relationship AutoDetected_bc942fe6-e0e0-47a8-a070-06223d490e0a
 	fromColumn: FactInvoiceLines.'Project Fee Key'
 	toColumn: DimProjectFees.Project_Fee_Key
 
+relationship 7d869fae-03c7-4e51-8552-373d5577bb29
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimlProjects.'Start Date'
+	toColumn: LocalDateTable_de180218-0f3c-4793-8626-d21ad3d8ac29.Date
+
+relationship 5b56372f-b98a-4f68-9c4c-5af2e94af74d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimlProjects.'End Date'
+	toColumn: LocalDateTable_e9e0db60-1701-4257-8ea7-485313327630.Date
+
+relationship AutoDetected_3237d22c-4e87-40c5-901e-76e52d267713
+	fromColumn: FactBatches.'Project ID'
+	toColumn: DimlProjects.'Project ID'
+
+relationship AutoDetected_8fa6234e-ab65-463c-a651-080514bfa96f
+	isActive: false
+	fromColumn: FactInvoiceLines.'Project ID'
+	toColumn: DimlProjects.'Project ID'
+
+relationship AutoDetected_2822e1ee-1553-4e75-99c5-e2336940d61f
+	fromColumn: DimInvoices.'Project ID'
+	toColumn: DimlProjects.'Project ID'
+
+relationship AutoDetected_c8ff5bb8-80ca-466e-ab11-179065fbe7b8
+	isActive: false
+	fromColumn: DimProjectFees.Project_ID
+	toColumn: DimlProjects.'Project ID'
+
+relationship AutoDetected_54538b1a-229b-45fe-922c-ed9aa5cdcf73
+	isActive: false
+	fromColumn: DimlProjects.'Client ID'
+	toColumn: DimClients.'Client ID'
+
+relationship c5d85171-cd80-497e-bf02-9caabd61704c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimSamples.'Sampling Date'
+	toColumn: LocalDateTable_200eae66-8a6a-4382-94af-7f4b3ceb0a46.Date
+
+relationship AutoDetected_a16fe5b0-3fb9-450f-a926-ab7f1bc0ffb5
+	fromColumn: DimSamples.'Batch ID'
+	toColumn: FactBatches.'Batch ID'
+
+relationship AutoDetected_30093d7c-c95b-4790-a8a7-209a108fce02
+	isActive: false
+	fromColumn: DimSamples.'Project ID'
+	toColumn: DimlProjects.'Project ID'
+
+relationship d020bf61-4c92-489e-8d33-efcf04aaf47a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimStdFees.'Effective From'
+	toColumn: LocalDateTable_9aad55a9-5fea-4c6c-8bde-853e62ef6a6e.Date
+
+relationship bf9f7a60-c79b-41a7-8fbc-3397e0d622ae
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimStdFees.'Effective To'
+	toColumn: LocalDateTable_b0b43401-f71a-458e-b28b-c41ee7471990.Date
+
+relationship 973fb90c-4489-4ad1-ad74-8f94c8609432
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimStdFees.'Cleaned Effective Date'
+	toColumn: LocalDateTable_475fe779-b7f9-4642-9966-4c21c76b5549.Date
+
+relationship AutoDetected_dc58de01-a695-4142-8b63-7bde6f59dd1e
+	fromColumn: FactInvoiceLines.'Fee Schedule Key'
+	toColumn: DimStdFees.'Fee Schedule Key'
+

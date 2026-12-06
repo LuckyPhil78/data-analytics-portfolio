@@ -53,7 +53,7 @@ table FactInvoiceLines
 		dataType: int64
 		formatString: 0
 		lineageTag: 7e054442-f5a0-4939-9651-c2b8206e0638
-		summarizeBy: count
+		summarizeBy: none
 		sourceColumn: Fee Schedule Key
 
 		annotation SummarizationSetBy = Automatic
