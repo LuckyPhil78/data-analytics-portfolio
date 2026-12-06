@@ -1,0 +1,163 @@
+table DimInvoices
+	lineageTag: 3dc846e5-4b2a-4114-8d09-29729384d625
+
+	column 'Invoice ID'
+		dataType: string
+		lineageTag: 3d73a6ad-ca91-43b8-99d5-b55f47a85ebb
+		summarizeBy: none
+		sourceColumn: Invoice ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Number'
+		dataType: string
+		lineageTag: b240e937-d2b4-4564-9dd1-800fe151b69e
+		summarizeBy: none
+		sourceColumn: Invoice Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Client ID'
+		dataType: string
+		lineageTag: ac4b9591-0ea4-4d05-92ce-81ffeddf96c2
+		summarizeBy: none
+		sourceColumn: Client ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project ID'
+		dataType: string
+		lineageTag: c201b451-5308-4f85-bc72-1010d0eef6ce
+		summarizeBy: none
+		sourceColumn: Project ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 355ce393-5142-4cc2-ace2-54f078653ee8
+		summarizeBy: none
+		sourceColumn: Invoice Date
+
+		variation Variation
+			isDefault
+			relationship: c69d4efe-9a6d-4e3b-a413-107a69e8a339
+			defaultHierarchy: LocalDateTable_00d7642f-bb40-4dc0-aa7c-c41301e129d6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Billing Period Start'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 08ea3d3f-361b-4149-a72b-27d6553450c2
+		summarizeBy: none
+		sourceColumn: Billing Period Start
+
+		variation Variation
+			isDefault
+			relationship: 9f63c081-f248-4a5b-a3a6-b642aa4e02c3
+			defaultHierarchy: LocalDateTable_6cf7204b-3838-4766-823c-5f3899e92268.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Billing Period End'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 01fe1d8d-572d-4948-b338-c935c3672232
+		summarizeBy: none
+		sourceColumn: Billing Period End
+
+		variation Variation
+			isDefault
+			relationship: c9a19d0d-7de8-4743-b895-b447408d2cc0
+			defaultHierarchy: LocalDateTable_c57dc89f-776b-4286-8460-8b52499cc197.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Invoice Status'
+		dataType: string
+		lineageTag: 09041b1d-94c4-4bb5-b54b-6fb780f91903
+		summarizeBy: none
+		sourceColumn: Invoice Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subtotal Ex GST_AUD'
+		dataType: double
+		lineageTag: e2814992-47d4-4292-8677-06236a389e89
+		summarizeBy: sum
+		sourceColumn: Subtotal Ex GST_AUD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'GST Amount AUD'
+		dataType: double
+		lineageTag: 7caebb33-94cc-4a1e-9702-9c237c3d803b
+		summarizeBy: sum
+		sourceColumn: GST Amount AUD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Inc GST AUD'
+		dataType: double
+		lineageTag: 676a8027-bc64-41b9-a339-63eed2c74e1b
+		summarizeBy: sum
+		sourceColumn: Total Inc GST AUD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Payment Status'
+		dataType: string
+		lineageTag: 642180cb-326a-48c2-9ea6-4a9055573288
+		summarizeBy: none
+		sourceColumn: Payment Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4d98f9f7-011f-4ae2-97a9-29c583a167c9
+		summarizeBy: none
+		sourceColumn: Payment Date
+
+		variation Variation
+			isDefault
+			relationship: d0484385-e218-4af7-8d68-4cb09422b882
+			defaultHierarchy: LocalDateTable_b0838130-bdb7-4785-ac00-77282a2dfc78.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition DimInvoices = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    tblInvoices_Table = Source{[Item="tblInvoices",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(tblInvoices_Table,{{"Invoice_ID", type text}, {"Invoice_Number", type text}, {"Client_ID", type text}, {"Project_ID", type text}, {"Invoice_Date", Int64.Type}, {"Billing_Period_Start", Int64.Type}, {"Billing_Period_End", Int64.Type}, {"Invoice_Status", type text}, {"Subtotal_Ex_GST_AUD", type number}, {"GST_Amount_AUD", type number}, {"Total_Inc_GST_AUD", type number}, {"Payment_Status", type text}, {"Payment_Date", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Invoice_ID", "Invoice ID"}, {"Invoice_Number", "Invoice Number"}, {"Client_ID", "Client ID"}, {"Project_ID", "Project ID"}, {"Invoice_Date", "Invoice Date"}, {"Billing_Period_Start", "Billing Period Start"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Invoice Date", type date}, {"Billing Period Start", type date}, {"Billing_Period_End", type date}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type1",{{"Billing_Period_End", "Billing Period End"}, {"Invoice_Status", "Invoice Status"}, {"Subtotal_Ex_GST_AUD", "Subtotal Ex GST_AUD"}, {"GST_Amount_AUD", "GST Amount AUD"}, {"Total_Inc_GST_AUD", "Total Inc GST AUD"}, {"Payment_Status", "Payment Status"}, {"Payment_Date", "Payment Date"}}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Renamed Columns1",{{"Payment Date", type date}})
+				in
+				    #"Changed Type2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

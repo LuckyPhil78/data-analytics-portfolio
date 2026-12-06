@@ -1,0 +1,100 @@
+table DimEquipment
+	lineageTag: b4b0f13e-0c0f-469e-869d-6052dbef6607
+
+	column 'Equipment ID'
+		dataType: string
+		lineageTag: 3495bfe3-222a-4fb6-bafe-0efa588005ed
+		summarizeBy: none
+		sourceColumn: Equipment ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Equipment Type'
+		dataType: string
+		lineageTag: 3d0b742f-73c0-4f81-9e43-a4d2d780ef2f
+		summarizeBy: none
+		sourceColumn: Equipment Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 72c7aeef-4e12-4cfb-b7b4-071cf23e13b4
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Serial Number'
+		dataType: string
+		lineageTag: 27a93da3-db3b-4049-a7e7-9cbf0163ecd4
+		summarizeBy: none
+		sourceColumn: Serial Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Acquired Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 58e9a2f1-0a3a-41d5-a918-cd2e31776510
+		summarizeBy: none
+		sourceColumn: Acquired Date
+
+		variation Variation
+			isDefault
+			relationship: c8b2ea28-c401-4090-a461-83bb94b24273
+			defaultHierarchy: LocalDateTable_f6db56ef-ceb9-4acd-ad3b-52420e405b14.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Location
+		dataType: string
+		lineageTag: 7edf2470-81e7-4edb-9f0c-63b8f03218da
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Equipment Status'
+		dataType: string
+		lineageTag: 5ae52bec-e955-4e6d-94b5-6e4d0d2bcce7
+		summarizeBy: none
+		sourceColumn: Equipment Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calibration Interval Months'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7be9947f-2e83-4ed7-8db2-7dcb1cd8c82e
+		summarizeBy: sum
+		sourceColumn: Calibration Interval Months
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Control Type'
+		dataType: string
+		lineageTag: 9356147c-f3fd-4ba3-afd0-85a13bf97b41
+		summarizeBy: none
+		sourceColumn: Control Type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimEquipment = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    tblEquipment_Table = Source{[Item="tblEquipment",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(tblEquipment_Table,{{"Equipment_ID", type text}, {"Equipment_Type", type text}, {"Category", type text}, {"Serial_Number", type text}, {"Acquired_Date", Int64.Type}, {"Location", type text}, {"Equipment_Status", type text}, {"Calibration_Interval_Months", Int64.Type}, {"Control_Type", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Equipment_ID", "Equipment ID"}, {"Equipment_Type", "Equipment Type"}, {"Serial_Number", "Serial Number"}, {"Acquired_Date", "Acquired Date"}, {"Equipment_Status", "Equipment Status"}, {"Calibration_Interval_Months", "Calibration Interval Months"}, {"Control_Type", "Control Type"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Acquired Date", type date}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,139 @@
+table DimProjectFees
+	lineageTag: 82699808-3325-4e9e-aff4-f611ed471d0c
+
+	column Project_Fee_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: efe5c6dd-61cf-496e-9ede-691a93c13188
+		summarizeBy: none
+		sourceColumn: Project_Fee_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project_ID
+		dataType: string
+		lineageTag: 2f567ce4-61f8-412f-b47e-75c5d5e04519
+		summarizeBy: none
+		sourceColumn: Project_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Method_ID
+		dataType: string
+		lineageTag: 9111b41b-5a19-41fa-b6d7-cf94ce87ac8b
+		summarizeBy: none
+		sourceColumn: Method_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effective From'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 32692c92-75dc-4ca2-aca8-5c49f45f9ba5
+		summarizeBy: none
+		sourceColumn: Effective From
+
+		variation Variation
+			isDefault
+			relationship: d262f6f4-9b3b-4639-ae66-d42447fced75
+			defaultHierarchy: LocalDateTable_ac639cfb-7bc7-4abb-a664-8c54bcd70418.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Effective To'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9a33b3bb-0f71-4165-8705-e0f430f9c65e
+		summarizeBy: none
+		sourceColumn: Effective To
+
+		variation Variation
+			isDefault
+			relationship: a78cfda3-302a-47a4-a4e6-1d02ec79bb1a
+			defaultHierarchy: LocalDateTable_41ae8193-812e-411e-8df4-02eebfe403bd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Pricing Basis'
+		dataType: string
+		lineageTag: 182aa185-9857-4628-a507-2fcc64e93fb1
+		summarizeBy: none
+		sourceColumn: Pricing Basis
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Percent'
+		dataType: double
+		lineageTag: d180e23c-df87-4476-af06-9a60750c0c7f
+		summarizeBy: sum
+		sourceColumn: Discount Percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Agreed Unit Rate AUD'
+		dataType: double
+		lineageTag: 2dcc79cd-d1ac-47ef-8fe0-25a5e2421a07
+		summarizeBy: sum
+		sourceColumn: Agreed Unit Rate AUD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Surcharge Percent'
+		dataType: int64
+		formatString: 0
+		lineageTag: de3254c9-e672-46b2-a927-fdc6eeb33af0
+		summarizeBy: sum
+		sourceColumn: Surcharge Percent
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Current'
+		dataType: string
+		lineageTag: 14c7363b-5b06-4362-826a-99a4e9237bb7
+		summarizeBy: none
+		sourceColumn: Is Current
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Agreement Version'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8448f768-df4f-4681-a59c-1b8c9e3e424b
+		summarizeBy: sum
+		sourceColumn: Agreement Version
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cleaned Effective Date'
+		dataType: string
+		lineageTag: 08fc8eb1-3642-470a-a217-8520e0912bd3
+		summarizeBy: none
+		sourceColumn: Cleaned Effective Date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimProjectFees = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    tblProjectFees_Table = Source{[Item="tblProjectFees",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(tblProjectFees_Table,{{"Project_Fee_Key", Int64.Type}, {"Project_ID", type text}, {"Method_ID", type text}, {"Effective_From", Int64.Type}, {"Effective_To", Int64.Type}, {"Pricing_Basis", type text}, {"Discount_Percent", type number}, {"Agreed_Unit_Rate_AUD", type number}, {"Surcharge_Percent", Int64.Type}, {"Is_Current", type text}, {"Agreement_Version", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Effective_From", "Effective From"}, {"Effective_To", "Effective To"}, {"Pricing_Basis", "Pricing Basis"}, {"Discount_Percent", "Discount Percent"}, {"Agreed_Unit_Rate_AUD", "Agreed Unit Rate AUD"}, {"Surcharge_Percent", "Surcharge Percent"}, {"Is_Current", "Is Current"}, {"Agreement_Version", "Agreement Version"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Effective From", type date}, {"Effective To", type date}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type1", "Cleaned Effective Date", each [Effective From])
+				in
+				    #"Added Custom"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -31,3 +31,78 @@ relationship 130f3aac-57ab-dbba-6255-add12fb2e9c3
 	fromColumn: FactBatches.'Received By Staff ID'
 	toColumn: DimStaff.'Staff ID'
 
+relationship 99814fdc-34b1-4411-94cc-56e9f8afa933
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimCompetency.'Competent From'
+	toColumn: LocalDateTable_1bc39fca-92b0-4d90-866d-4214b551a419.Date
+
+relationship c30c8967-ab00-4002-a96c-504f45802bb9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimCompetency.'Review or Expiry Date'
+	toColumn: LocalDateTable_08e9bd41-20f2-4971-a5d5-c86dfa77eca0.Date
+
+relationship AutoDetected_fe0d23e0-2aa6-4b15-aa43-d79157a523b1
+	fromColumn: DimCompetency.'Staff ID'
+	toColumn: DimStaff.'Staff ID'
+
+relationship c8b2ea28-c401-4090-a461-83bb94b24273
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimEquipment.'Acquired Date'
+	toColumn: LocalDateTable_f6db56ef-ceb9-4acd-ad3b-52420e405b14.Date
+
+relationship AutoDetected_dcf38fa2-bdcf-41be-92e0-008c49639e18
+	fromColumn: FactCalibration.'Equipment ID'
+	toColumn: DimEquipment.'Equipment ID'
+
+relationship 20de4f03-d947-40d0-8ebe-451011ec6015
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactInvoiceLines.'Charge Date'
+	toColumn: LocalDateTable_65f770e3-b51f-4f3c-83de-6e42ed8bebe2.Date
+
+relationship AutoDetected_92c6fb52-4319-4f28-864b-1bb3a80579ba
+	fromColumn: FactInvoiceLines.'Batch ID'
+	toColumn: FactBatches.'Batch ID'
+
+relationship c69d4efe-9a6d-4e3b-a413-107a69e8a339
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimInvoices.'Invoice Date'
+	toColumn: LocalDateTable_00d7642f-bb40-4dc0-aa7c-c41301e129d6.Date
+
+relationship 9f63c081-f248-4a5b-a3a6-b642aa4e02c3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimInvoices.'Billing Period Start'
+	toColumn: LocalDateTable_6cf7204b-3838-4766-823c-5f3899e92268.Date
+
+relationship c9a19d0d-7de8-4743-b895-b447408d2cc0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimInvoices.'Billing Period End'
+	toColumn: LocalDateTable_c57dc89f-776b-4286-8460-8b52499cc197.Date
+
+relationship d0484385-e218-4af7-8d68-4cb09422b882
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimInvoices.'Payment Date'
+	toColumn: LocalDateTable_b0838130-bdb7-4785-ac00-77282a2dfc78.Date
+
+relationship AutoDetected_53db320e-1664-49d9-8dc7-c22e250dd69e
+	isActive: false
+	fromColumn: FactInvoiceLines.'Invoice ID'
+	toColumn: DimInvoices.'Invoice ID'
+
+relationship AutoDetected_2c0efbed-30e7-4989-a34c-67398e7cae78
+	fromColumn: DimlMethodEquipment.'Equipment ID'
+	toColumn: DimEquipment.'Equipment ID'
+
+relationship d262f6f4-9b3b-4639-ae66-d42447fced75
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimProjectFees.'Effective From'
+	toColumn: LocalDateTable_ac639cfb-7bc7-4abb-a664-8c54bcd70418.Date
+
+relationship a78cfda3-302a-47a4-a4e6-1d02ec79bb1a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimProjectFees.'Effective To'
+	toColumn: LocalDateTable_41ae8193-812e-411e-8df4-02eebfe403bd.Date
+
+relationship AutoDetected_bc942fe6-e0e0-47a8-a070-06223d490e0a
+	fromColumn: FactInvoiceLines.'Project Fee Key'
+	toColumn: DimProjectFees.Project_Fee_Key
+

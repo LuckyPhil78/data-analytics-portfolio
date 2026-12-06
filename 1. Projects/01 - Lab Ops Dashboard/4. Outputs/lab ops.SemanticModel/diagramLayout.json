@@ -10,8 +10,8 @@
       "nodes": [
         {
           "location": {
-            "x": 618.38305001469371,
-            "y": -39.422348979922958
+            "x": 336.72522885699465,
+            "y": 624.95505167870942
           },
           "nodeIndex": "DimStaff",
           "nodeLineageTag": "d6d62203-7fd5-4b9e-8225-f58be4521994",
@@ -19,12 +19,12 @@
             "height": 296,
             "width": 234
           },
-          "zIndex": 2
+          "zIndex": 5
         },
         {
           "location": {
-            "x": 334.20156119318528,
-            "y": -6.5776510200769849
+            "x": 1256.7961112108098,
+            "y": 240.13090316539115
           },
           "nodeIndex": "FactBatches",
           "nodeLineageTag": "e88df88f-8159-4fee-8bb7-ba4009504e55",
@@ -32,12 +32,12 @@
             "height": 296,
             "width": 234
           },
-          "zIndex": 1
+          "zIndex": 8
         },
         {
           "location": {
-            "x": 917.38305001469371,
-            "y": 7
+            "x": 2109.1791612255038,
+            "y": 356.33852376618904
           },
           "nodeIndex": "FactCalibration",
           "nodeLineageTag": "041755a0-627b-42cc-81b1-a4d07aaefd39",
@@ -45,12 +45,12 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 7
         },
         {
           "location": {
-            "x": 50,
-            "y": 50.562761799677219
+            "x": 1093.0901408090454,
+            "y": -50
           },
           "nodeIndex": "DimClients",
           "nodeLineageTag": "39d7a6bc-e8e2-49ce-a754-dd432a81f5ef",
@@ -58,11 +58,89 @@
             "height": 176,
             "width": 234
           },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 869.52174549222354
+          },
+          "nodeIndex": "DimCompetency",
+          "nodeLineageTag": "fd8c76f5-c0c1-445d-8c59-0a10ee7c6db8",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1824.9976724039952,
+            "y": 391.18322172603456
+          },
+          "nodeIndex": "DimEquipment",
+          "nodeLineageTag": "b4b0f13e-0c0f-469e-869d-6052dbef6607",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 589.45565137222422,
+            "y": 1005.212372423352
+          },
+          "nodeIndex": "FactInvoiceLines",
+          "nodeLineageTag": "bd4dd1f3-fb18-422c-9208-a102eba979e8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 919.23349526671427,
+            "y": 187.20052036575339
+          },
+          "nodeIndex": "DimInvoices",
+          "nodeLineageTag": "3dc846e5-4b2a-4114-8d09-29729384d625",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1540.7961112108098,
+            "y": 460.323634545789
+          },
+          "nodeIndex": "DimlMethodEquipment",
+          "nodeLineageTag": "75e618cc-01d9-4d7e-b644-1344659eddfc",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 960.9395731935025,
+            "y": 725.88134358182674
+          },
+          "nodeIndex": "DimProjectFees",
+          "nodeLineageTag": "82699808-3325-4e9e-aff4-f611ed471d0c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
           "zIndex": 0
         }
       ],
       "name": "All tables",
-      "zoomValue": 100,
+      "zoomValue": 52.824121927629072,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

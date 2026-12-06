@@ -1,0 +1,197 @@
+table FactInvoiceLines
+	lineageTag: bd4dd1f3-fb18-422c-9208-a102eba979e8
+
+	column 'Invoice Line ID'
+		dataType: string
+		lineageTag: 3ffbd5b6-55a6-49ed-bf4f-56643bbdf571
+		summarizeBy: none
+		sourceColumn: Invoice Line ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice ID'
+		dataType: string
+		lineageTag: 68b2ef47-d4d3-43f0-95b1-f681ae8c1323
+		summarizeBy: none
+		sourceColumn: Invoice ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project ID'
+		dataType: string
+		lineageTag: 082b7278-a6f0-4866-a2ab-9e3300695f87
+		summarizeBy: none
+		sourceColumn: Project ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Batch ID'
+		dataType: string
+		lineageTag: c21f7fa9-2f9c-4b27-b2c8-c35c5f8e34e8
+		summarizeBy: none
+		sourceColumn: Batch ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sample ID'
+		dataType: string
+		lineageTag: e25a9308-be59-4d9f-a31d-b8fe1af649ac
+		summarizeBy: none
+		sourceColumn: Sample ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Test Event ID'
+		dataType: string
+		lineageTag: a4df6b49-f1f2-4dc4-bef2-c8b348eb0532
+		summarizeBy: none
+		sourceColumn: Test Event ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fee Schedule Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e054442-f5a0-4939-9651-c2b8206e0638
+		summarizeBy: count
+		sourceColumn: Fee Schedule Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Fee Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: dac5ef50-8d3b-4837-be17-858dd5420d38
+		summarizeBy: none
+		sourceColumn: Project Fee Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fee_Code
+		dataType: string
+		lineageTag: 92b416b8-ac4a-488b-9f50-a9c54199cd47
+		summarizeBy: none
+		sourceColumn: Fee_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d91f352-9353-4f37-b43f-c66dadb8037c
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Standard Unit Rate AUD'
+		dataType: double
+		lineageTag: f7dd77cd-3643-47d4-bf39-3454e7097de2
+		summarizeBy: sum
+		sourceColumn: Standard Unit Rate AUD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount Percent'
+		dataType: double
+		lineageTag: 897e1bab-500e-4346-b5b4-860bd24c2673
+		summarizeBy: sum
+		sourceColumn: Discount Percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Surcharge Percent'
+		dataType: int64
+		formatString: 0
+		lineageTag: e84340f8-9bdd-4c30-ba58-0ee62a2751d8
+		summarizeBy: sum
+		sourceColumn: Surcharge Percent
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Applied Unit Rate AUD'
+		dataType: double
+		lineageTag: 22f82d22-1b03-4773-98d2-081e63a6df0c
+		summarizeBy: sum
+		sourceColumn: Applied Unit Rate AUD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Line Amount Ex GST AUD'
+		dataType: double
+		lineageTag: 3fb6211f-0983-411f-a6c2-0121e0878c2b
+		summarizeBy: sum
+		sourceColumn: Line Amount Ex GST AUD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'GST Amount AUD'
+		dataType: double
+		lineageTag: 6836b42b-d56f-474a-8713-ee5c78528139
+		summarizeBy: sum
+		sourceColumn: GST Amount AUD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Line Amount Inc GST AUD'
+		dataType: double
+		lineageTag: 0b28dbf3-c930-4c66-95a1-e96434e3fc77
+		summarizeBy: sum
+		sourceColumn: Line Amount Inc GST AUD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Charge Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 879d57a8-4f3f-40ca-a698-c7de00ddc09a
+		summarizeBy: none
+		sourceColumn: Charge Date
+
+		variation Variation
+			isDefault
+			relationship: 20de4f03-d947-40d0-8ebe-451011ec6015
+			defaultHierarchy: LocalDateTable_65f770e3-b51f-4f3c-83de-6e42ed8bebe2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Pricing Explanation'
+		dataType: string
+		lineageTag: 7f22efe7-74ee-4c37-a3b5-badf7c84ea25
+		summarizeBy: none
+		sourceColumn: Pricing Explanation
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactInvoiceLines = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    tblInvoiceLines_Table = Source{[Item="tblInvoiceLines",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(tblInvoiceLines_Table,{{"Invoice_Line_ID", type text}, {"Invoice_ID", type text}, {"Project_ID", type text}, {"Batch_ID", type text}, {"Sample_ID", type text}, {"Test_Event_ID", type text}, {"Fee_Schedule_Key", Int64.Type}, {"Project_Fee_Key", Int64.Type}, {"Fee_Code", type text}, {"Quantity", Int64.Type}, {"Standard_Unit_Rate_AUD", type number}, {"Discount_Percent", type number}, {"Surcharge_Percent", Int64.Type}, {"Applied_Unit_Rate_AUD", type number}, {"Line_Amount_Ex_GST_AUD", type number}, {"GST_Amount_AUD", type number}, {"Line_Amount_Inc_GST_AUD", type number}, {"Charge_Date", Int64.Type}, {"Pricing_Explanation", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Invoice_Line_ID", "Invoice Line ID"}, {"Invoice_ID", "Invoice ID"}, {"Project_ID", "Project ID"}, {"Batch_ID", "Batch ID"}, {"Sample_ID", "Sample ID"}, {"Test_Event_ID", "Test Event ID"}, {"Fee_Schedule_Key", "Fee Schedule Key"}, {"Project_Fee_Key", "Project Fee Key"}, {"Standard_Unit_Rate_AUD", "Standard Unit Rate AUD"}, {"Discount_Percent", "Discount Percent"}, {"Surcharge_Percent", "Surcharge Percent"}, {"Applied_Unit_Rate_AUD", "Applied Unit Rate AUD"}, {"Line_Amount_Ex_GST_AUD", "Line Amount Ex GST AUD"}, {"GST_Amount_AUD", "GST Amount AUD"}, {"Line_Amount_Inc_GST_AUD", "Line Amount Inc GST AUD"}, {"Charge_Date", "Charge Date"}, {"Pricing_Explanation", "Pricing Explanation"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Charge Date", type date}})
+				in
+				    #"Changed Type1"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
