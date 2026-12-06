@@ -11,5 +11,18 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["DevMode"]
 
+annotation PBI_QueryOrder = ["DimStaff","FactBatches","FactCalibration","DimClients"]
+
+ref table DimStaff
+ref table DateTableTemplate_c83e2234-99a2-4b3d-a373-84a9dff03dec
+ref table LocalDateTable_bddf92b1-5117-47fa-900b-9b35f5042d3f
+ref table FactBatches
+ref table LocalDateTable_6f969924-ebae-4647-82db-583820cf9b0a
+ref table LocalDateTable_cd88b9f0-c58a-431f-9904-546d0969092f
+ref table FactCalibration
+ref table LocalDateTable_1090d3a0-2daf-4ac9-a3d8-60abb540003a
+ref table LocalDateTable_a2065f35-7f11-42ed-96e8-d4a0e5652f84
+ref table DimClients
+
 ref cultureInfo en-AU
 

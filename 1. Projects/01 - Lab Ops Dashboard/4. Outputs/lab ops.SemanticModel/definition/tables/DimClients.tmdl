@@ -1,0 +1,50 @@
+table DimClients
+	lineageTag: 39d7a6bc-e8e2-49ce-a754-dd432a81f5ef
+
+	column 'Client ID'
+		dataType: string
+		lineageTag: ef2de9c6-c935-46b5-9372-32373c6c6d79
+		summarizeBy: none
+		sourceColumn: Client ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Client Name'
+		dataType: string
+		lineageTag: 4ad81716-4104-4e65-9829-08c2d8e606b9
+		summarizeBy: none
+		sourceColumn: Client Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Client Type'
+		dataType: string
+		lineageTag: 89735760-5b93-4fb5-912d-8f9942273c13
+		summarizeBy: none
+		sourceColumn: Client Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'State Territory'
+		dataType: string
+		lineageTag: f826bbe6-f444-4ff9-9896-8ca7221f90e4
+		summarizeBy: none
+		sourceColumn: State Territory
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimClients = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    tblClients_Table = Source{[Item="tblClients",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(tblClients_Table,{{"Client_ID", type text}, {"Client_Name", type text}, {"Client_Type", type text}, {"State_Territory", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Client_ID", "Client ID"}, {"Client_Name", "Client Name"}, {"Client_Type", "Client Type"}, {"State_Territory", "State Territory"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

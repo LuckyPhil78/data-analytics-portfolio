@@ -1,0 +1,116 @@
+table FactCalibration
+	lineageTag: 041755a0-627b-42cc-81b1-a4d07aaefd39
+
+	column 'Calibration ID'
+		dataType: string
+		lineageTag: 680208a1-c310-488c-b3a5-446560ec5106
+		summarizeBy: none
+		sourceColumn: Calibration ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Equipment ID'
+		dataType: string
+		lineageTag: cc8fc668-90c5-413a-95dd-8b84d0192ee5
+		summarizeBy: none
+		sourceColumn: Equipment ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calibration Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3061f987-c904-4a23-a901-f9f8b1ccc2c5
+		summarizeBy: none
+		sourceColumn: Calibration Date
+
+		variation Variation
+			isDefault
+			relationship: c172ed84-add2-432e-9469-4b2f7eb4e114
+			defaultHierarchy: LocalDateTable_1090d3a0-2daf-4ac9-a3d8-60abb540003a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Calibration Type'
+		dataType: string
+		lineageTag: add8aa70-e953-4557-a18d-6d927f7b5bc3
+		summarizeBy: none
+		sourceColumn: Calibration Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Performed By'
+		dataType: string
+		lineageTag: c5789b8c-76f3-4b19-a50b-1fa22acb8600
+		summarizeBy: none
+		sourceColumn: Performed By
+
+		annotation SummarizationSetBy = Automatic
+
+	column Result
+		dataType: string
+		lineageTag: 0d490864-06aa-41cf-a3f6-9c91e13806bd
+		summarizeBy: none
+		sourceColumn: Result
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Certificate Reference'
+		dataType: string
+		lineageTag: ca263b9a-d303-4187-a07c-7ec914d4a448
+		summarizeBy: none
+		sourceColumn: Certificate Reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Next Due Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6cd85c96-5bf5-4683-82cf-cca6f33b4629
+		summarizeBy: none
+		sourceColumn: Next Due Date
+
+		variation Variation
+			isDefault
+			relationship: 1624244b-bca6-45d7-9e7b-4ec07c5c6bd3
+			defaultHierarchy: LocalDateTable_a2065f35-7f11-42ed-96e8-d4a0e5652f84.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'As Found Status'
+		dataType: string
+		lineageTag: 223819b1-beb5-40ed-b8a6-c34c50b9bebe
+		summarizeBy: none
+		sourceColumn: As Found Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'As Left Status'
+		dataType: string
+		lineageTag: 14d0458e-fb4e-4e52-b947-fca2f01469ad
+		summarizeBy: none
+		sourceColumn: As Left Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactCalibration = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    tblCalibration_Table = Source{[Item="tblCalibration",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(tblCalibration_Table,{{"Calibration_ID", type text}, {"Equipment_ID", type text}, {"Calibration_Date", type date}, {"Calibration_Type", type text}, {"Performed_By", type text}, {"Result", type text}, {"Certificate_Reference", type text}, {"Next_Due_Date", Int64.Type}, {"As_Found_Status", type text}, {"As_Left_Status", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Calibration_ID", "Calibration ID"}, {"Equipment_ID", "Equipment ID"}, {"Calibration_Date", "Calibration Date"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Next_Due_Date", type date}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type1",{{"Calibration_Type", "Calibration Type"}, {"Performed_By", "Performed By"}, {"Certificate_Reference", "Certificate Reference"}, {"Next_Due_Date", "Next Due Date"}, {"As_Found_Status", "As Found Status"}, {"As_Left_Status", "As Left Status"}})
+				in
+				    #"Renamed Columns1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

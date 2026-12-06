@@ -1,0 +1,101 @@
+table DimStaff
+	lineageTag: d6d62203-7fd5-4b9e-8225-f58be4521994
+
+	column 'Staff ID'
+		dataType: string
+		lineageTag: 40592480-d13c-4c54-866c-9af129063dac
+		summarizeBy: none
+		sourceColumn: Staff ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'First Name'
+		dataType: string
+		lineageTag: 176d10e3-9dfc-4717-85e9-4eb6ef4a1c35
+		summarizeBy: none
+		sourceColumn: First Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Name'
+		dataType: string
+		lineageTag: e0bb3777-7b36-413c-8aee-642851340cbb
+		summarizeBy: none
+		sourceColumn: Last Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Role
+		dataType: string
+		lineageTag: 2916e387-78ff-43e5-9286-21c873213f70
+		summarizeBy: none
+		sourceColumn: Role
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Join Date'
+		dataType: int64
+		formatString: 0
+		lineageTag: 38b76214-39b6-4275-b8d0-8fd030ce3ae8
+		summarizeBy: sum
+		sourceColumn: Join Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Leave Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2bb8e5d2-24c2-4367-b3a2-c5c259c37cb3
+		summarizeBy: none
+		sourceColumn: Leave Date
+
+		variation Variation
+			isDefault
+			relationship: bfcefa8c-0e2e-422c-88ba-a8fb9c2c1d19
+			defaultHierarchy: LocalDateTable_bddf92b1-5117-47fa-900b-9b35f5042d3f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Employment Status'
+		dataType: string
+		lineageTag: 1a694dde-ab2b-4268-8a27-b176891d8241
+		summarizeBy: none
+		sourceColumn: Employment Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column FTE
+		dataType: double
+		lineageTag: 6758a301-4726-42c0-b3be-3ea51ccd5453
+		summarizeBy: sum
+		sourceColumn: FTE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Work Area'
+		dataType: string
+		lineageTag: e5693dc4-5152-40e4-843f-f7a8f39dfb20
+		summarizeBy: none
+		sourceColumn: Work Area
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimStaff = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Download fictional_AS1289_lab_operations.xlsx"), null, true),
+				    tblStaff_Table = Source{[Item="tblStaff",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(tblStaff_Table,{{"Staff_ID", type text}, {"First_Name", type text}, {"Last_Name", type text}, {"Role", type text}, {"Join_Date", Int64.Type}, {"Leave_Date", type date}, {"Employment_Status", type text}, {"FTE", type number}, {"Work_Area", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Employment_Status", "Employment Status"}, {"First_Name", "First Name"}, {"Join_Date", "Join Date"}, {"Last_Name", "Last Name"}, {"Leave_Date", "Leave Date"}, {"Staff_ID", "Staff ID"}, {"Work_Area", "Work Area"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

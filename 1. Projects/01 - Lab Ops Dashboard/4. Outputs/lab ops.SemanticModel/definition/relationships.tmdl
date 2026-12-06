@@ -1,0 +1,33 @@
+relationship bfcefa8c-0e2e-422c-88ba-a8fb9c2c1d19
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimStaff.'Leave Date'
+	toColumn: LocalDateTable_bddf92b1-5117-47fa-900b-9b35f5042d3f.Date
+
+relationship 00efda88-6e67-4d9f-9282-df3c7dd7f206
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactBatches.'Received Date'
+	toColumn: LocalDateTable_6f969924-ebae-4647-82db-583820cf9b0a.Date
+
+relationship a3e1d35b-9e50-4085-ac3b-6c6c2c1709fa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactBatches.'Requested Due Date'
+	toColumn: LocalDateTable_cd88b9f0-c58a-431f-9904-546d0969092f.Date
+
+relationship c172ed84-add2-432e-9469-4b2f7eb4e114
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactCalibration.'Calibration Date'
+	toColumn: LocalDateTable_1090d3a0-2daf-4ac9-a3d8-60abb540003a.Date
+
+relationship 1624244b-bca6-45d7-9e7b-4ec07c5c6bd3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactCalibration.'Next Due Date'
+	toColumn: LocalDateTable_a2065f35-7f11-42ed-96e8-d4a0e5652f84.Date
+
+relationship AutoDetected_65a347ba-035f-41cb-85bd-1b352afa6847
+	fromColumn: FactBatches.'Client ID'
+	toColumn: DimClients.'Client ID'
+
+relationship 130f3aac-57ab-dbba-6255-add12fb2e9c3
+	fromColumn: FactBatches.'Received By Staff ID'
+	toColumn: DimStaff.'Staff ID'
+

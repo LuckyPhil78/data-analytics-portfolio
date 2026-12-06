@@ -1,0 +1,106 @@
+table FactBatches
+	lineageTag: e88df88f-8159-4fee-8bb7-ba4009504e55
+
+	column 'Batch ID'
+		dataType: string
+		lineageTag: 6a776ac4-8cea-4bf2-8181-06e996ac9970
+		summarizeBy: none
+		sourceColumn: Batch ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project ID'
+		dataType: string
+		lineageTag: 6e22cd0d-5d9b-4d6e-9087-a06f27841856
+		summarizeBy: none
+		sourceColumn: Project ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Client ID'
+		dataType: string
+		lineageTag: d537d9af-c5fb-4661-90b8-d6f5c9645a66
+		summarizeBy: none
+		sourceColumn: Client ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Received Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 586d6845-5d4b-4540-b2a4-2da0410bba83
+		summarizeBy: none
+		sourceColumn: Received Date
+
+		variation Variation
+			isDefault
+			relationship: 00efda88-6e67-4d9f-9282-df3c7dd7f206
+			defaultHierarchy: LocalDateTable_6f969924-ebae-4647-82db-583820cf9b0a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Received By Staff ID'
+		dataType: string
+		lineageTag: 0b730c17-6194-41e9-934c-f54722492c7f
+		summarizeBy: none
+		sourceColumn: Received By Staff ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Purchase Order'
+		dataType: string
+		lineageTag: 6ecd8f0d-0fa3-45cb-b14c-214effc18063
+		summarizeBy: none
+		sourceColumn: Purchase Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority
+		dataType: string
+		lineageTag: 27deab2d-f747-4722-985e-95c04a97d017
+		summarizeBy: none
+		sourceColumn: Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Batch Status'
+		dataType: string
+		lineageTag: 792f966e-df18-4aa1-bd39-970871c22a29
+		summarizeBy: none
+		sourceColumn: Batch Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Requested Due Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 18ddcb78-5dc6-46ca-a166-93f3d827e5a7
+		summarizeBy: none
+		sourceColumn: Requested Due Date
+
+		variation Variation
+			isDefault
+			relationship: a3e1d35b-9e50-4085-ac3b-6c6c2c1709fa
+			defaultHierarchy: LocalDateTable_cd88b9f0-c58a-431f-9904-546d0969092f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition FactBatches = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    tblBatches_Table = Source{[Item="tblBatches",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(tblBatches_Table,{{"Batch_ID", type text}, {"Project_ID", type text}, {"Client_ID", type text}, {"Received_Date", type date}, {"Received_By_Staff_ID", type text}, {"Purchase_Order", type text}, {"Priority", type text}, {"Batch_Status", type text}, {"Requested_Due_Date", type date}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Received_Date", "Received Date"}, {"Received_By_Staff_ID", "Received By Staff ID"}, {"Purchase_Order", "Purchase Order"}, {"Batch_Status", "Batch Status"}, {"Requested_Due_Date", "Requested Due Date"}, {"Batch_ID", "Batch ID"}, {"Client_ID", "Client ID"}, {"Project_ID", "Project ID"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

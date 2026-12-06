@@ -7,7 +7,60 @@
         "x": 0,
         "y": 0
       },
-      "nodes": [],
+      "nodes": [
+        {
+          "location": {
+            "x": 618.38305001469371,
+            "y": -39.422348979922958
+          },
+          "nodeIndex": "DimStaff",
+          "nodeLineageTag": "d6d62203-7fd5-4b9e-8225-f58be4521994",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 334.20156119318528,
+            "y": -6.5776510200769849
+          },
+          "nodeIndex": "FactBatches",
+          "nodeLineageTag": "e88df88f-8159-4fee-8bb7-ba4009504e55",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 917.38305001469371,
+            "y": 7
+          },
+          "nodeIndex": "FactCalibration",
+          "nodeLineageTag": "041755a0-627b-42cc-81b1-a4d07aaefd39",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 50.562761799677219
+          },
+          "nodeIndex": "DimClients",
+          "nodeLineageTag": "39d7a6bc-e8e2-49ce-a754-dd432a81f5ef",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
       "name": "All tables",
       "zoomValue": 100,
       "pinKeyFieldsToTop": false,
