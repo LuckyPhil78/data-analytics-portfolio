@@ -40,11 +40,6 @@ table DimInvoices
 		summarizeBy: none
 		sourceColumn: Invoice Date
 
-		variation Variation
-			isDefault
-			relationship: c69d4efe-9a6d-4e3b-a413-107a69e8a339
-			defaultHierarchy: LocalDateTable_00d7642f-bb40-4dc0-aa7c-c41301e129d6.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -56,11 +51,6 @@ table DimInvoices
 		summarizeBy: none
 		sourceColumn: Billing Period Start
 
-		variation Variation
-			isDefault
-			relationship: 9f63c081-f248-4a5b-a3a6-b642aa4e02c3
-			defaultHierarchy: LocalDateTable_6cf7204b-3838-4766-823c-5f3899e92268.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -71,11 +61,6 @@ table DimInvoices
 		lineageTag: 01fe1d8d-572d-4948-b338-c935c3672232
 		summarizeBy: none
 		sourceColumn: Billing Period End
-
-		variation Variation
-			isDefault
-			relationship: c9a19d0d-7de8-4743-b895-b447408d2cc0
-			defaultHierarchy: LocalDateTable_c57dc89f-776b-4286-8460-8b52499cc197.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -91,33 +76,36 @@ table DimInvoices
 
 	column 'Subtotal Ex GST_AUD'
 		dataType: double
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
 		lineageTag: e2814992-47d4-4292-8677-06236a389e89
 		summarizeBy: sum
 		sourceColumn: Subtotal Ex GST_AUD
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
 
 	column 'GST Amount AUD'
 		dataType: double
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
 		lineageTag: 7caebb33-94cc-4a1e-9702-9c237c3d803b
 		summarizeBy: sum
 		sourceColumn: GST Amount AUD
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
 
 	column 'Total Inc GST AUD'
 		dataType: double
+		formatString: \$#,0.0;-\$#,0.0;\$#,0.0
 		lineageTag: 676a8027-bc64-41b9-a339-63eed2c74e1b
 		summarizeBy: sum
 		sourceColumn: Total Inc GST AUD
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
 
 	column 'Payment Status'
 		dataType: string
@@ -134,11 +122,6 @@ table DimInvoices
 		summarizeBy: none
 		sourceColumn: Payment Date
 
-		variation Variation
-			isDefault
-			relationship: d0484385-e218-4af7-8d68-4cb09422b882
-			defaultHierarchy: LocalDateTable_b0838130-bdb7-4785-ac00-77282a2dfc78.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -147,7 +130,7 @@ table DimInvoices
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("C:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents("D:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
 				    tblInvoices_Table = Source{[Item="tblInvoices",Kind="Table"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(tblInvoices_Table,{{"Invoice_ID", type text}, {"Invoice_Number", type text}, {"Client_ID", type text}, {"Project_ID", type text}, {"Invoice_Date", Int64.Type}, {"Billing_Period_Start", Int64.Type}, {"Billing_Period_End", Int64.Type}, {"Invoice_Status", type text}, {"Subtotal_Ex_GST_AUD", type number}, {"GST_Amount_AUD", type number}, {"Total_Inc_GST_AUD", type number}, {"Payment_Status", type text}, {"Payment_Date", Int64.Type}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Invoice_ID", "Invoice ID"}, {"Invoice_Number", "Invoice Number"}, {"Client_ID", "Client ID"}, {"Project_ID", "Project ID"}, {"Invoice_Date", "Invoice Date"}, {"Billing_Period_Start", "Billing Period Start"}}),
@@ -159,5 +142,5 @@ table DimInvoices
 
 	annotation PBI_NavigationStepName = Navigation
 
-	annotation PBI_ResultType = Table
+	annotation PBI_ResultType = Exception
 

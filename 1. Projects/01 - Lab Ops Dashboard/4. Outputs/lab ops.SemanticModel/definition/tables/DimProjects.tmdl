@@ -1,4 +1,4 @@
-table DimlProjects
+table DimProjects
 	lineageTag: c42e39fe-881a-4517-ab2f-bbc258b7621d
 
 	column 'Project ID'
@@ -40,11 +40,6 @@ table DimlProjects
 		summarizeBy: none
 		sourceColumn: Start Date
 
-		variation Variation
-			isDefault
-			relationship: 7d869fae-03c7-4e51-8552-373d5577bb29
-			defaultHierarchy: LocalDateTable_de180218-0f3c-4793-8626-d21ad3d8ac29.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -55,11 +50,6 @@ table DimlProjects
 		lineageTag: f1a30a34-de85-4234-9e57-e8edb962758f
 		summarizeBy: none
 		sourceColumn: End Date
-
-		variation Variation
-			isDefault
-			relationship: 5b56372f-b98a-4f68-9c4c-5af2e94af74d
-			defaultHierarchy: LocalDateTable_e9e0db60-1701-4257-8ea7-485313327630.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -101,11 +91,11 @@ table DimlProjects
 
 		annotation SummarizationSetBy = Automatic
 
-	partition DimlProjects = m
+	partition DimProjects = m
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("C:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents("D:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
 				    tblProjects_Table = Source{[Item="tblProjects",Kind="Table"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(tblProjects_Table,{{"Project_ID", type text}, {"Client_ID", type text}, {"Project_Name", type text}, {"Project_Type", type text}, {"Start_Date", Int64.Type}, {"End_Date", Int64.Type}, {"Latitude", type number}, {"Longitude", type number}, {"Project_Status", type text}, {"Project_Manager_ID", type text}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Project_ID", "Project ID"}, {"Client_ID", "Client ID"}, {"Project_Name", "Project Name"}, {"Project_Type", "Project Type"}}),
@@ -116,7 +106,9 @@ table DimlProjects
 				in
 				    #"Renamed Columns2"
 
+	changedProperty = Name
+
 	annotation PBI_NavigationStepName = Navigation
 
-	annotation PBI_ResultType = Table
+	annotation PBI_ResultType = Exception
 

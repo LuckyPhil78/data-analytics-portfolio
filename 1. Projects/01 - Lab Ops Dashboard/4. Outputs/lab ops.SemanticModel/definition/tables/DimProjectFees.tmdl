@@ -33,11 +33,6 @@ table DimProjectFees
 		summarizeBy: none
 		sourceColumn: Effective From
 
-		variation Variation
-			isDefault
-			relationship: d262f6f4-9b3b-4639-ae66-d42447fced75
-			defaultHierarchy: LocalDateTable_ac639cfb-7bc7-4abb-a664-8c54bcd70418.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -112,26 +107,31 @@ table DimProjectFees
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Cleaned Effective Date'
-		dataType: string
+	column 'Cleaned Effective Date To'
+		dataType: dateTime
+		formatString: Long Date
 		lineageTag: 08fc8eb1-3642-470a-a217-8520e0912bd3
 		summarizeBy: none
-		sourceColumn: Cleaned Effective Date
+		sourceColumn: Cleaned Effective Date To
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	partition DimProjectFees = m
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("C:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents("D:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
 				    tblProjectFees_Table = Source{[Item="tblProjectFees",Kind="Table"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(tblProjectFees_Table,{{"Project_Fee_Key", Int64.Type}, {"Project_ID", type text}, {"Method_ID", type text}, {"Effective_From", Int64.Type}, {"Effective_To", Int64.Type}, {"Pricing_Basis", type text}, {"Discount_Percent", type number}, {"Agreed_Unit_Rate_AUD", type number}, {"Surcharge_Percent", Int64.Type}, {"Is_Current", type text}, {"Agreement_Version", Int64.Type}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Effective_From", "Effective From"}, {"Effective_To", "Effective To"}, {"Pricing_Basis", "Pricing Basis"}, {"Discount_Percent", "Discount Percent"}, {"Agreed_Unit_Rate_AUD", "Agreed Unit Rate AUD"}, {"Surcharge_Percent", "Surcharge Percent"}, {"Is_Current", "Is Current"}, {"Agreement_Version", "Agreement Version"}}),
 				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Effective From", type date}, {"Effective To", type date}}),
-				    #"Added Custom" = Table.AddColumn(#"Changed Type1", "Cleaned Effective Date", each [Effective From])
+				    #"Added Custom" = Table.AddColumn(#"Changed Type1", "Cleaned Effective Date", each [Effective From]),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom",{{"Cleaned Effective Date", type date}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type2",{{"Cleaned Effective Date", "Cleaned Effective Date To"}})
 				in
-				    #"Added Custom"
+				    #"Renamed Columns1"
 
 	annotation PBI_NavigationStepName = Navigation
 

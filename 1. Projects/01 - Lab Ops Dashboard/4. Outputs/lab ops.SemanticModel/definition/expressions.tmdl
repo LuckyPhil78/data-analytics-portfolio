@@ -1,0 +1,24 @@
+expression 'Errors in FactCalibration' =
+		let
+		Source = FactCalibration,
+		  #"Detected Type Mismatches" = let
+		    tableWithOnlyPrimitiveTypes = Table.SelectColumns(Source, Table.ColumnsOfType(Source, {type nullable number, type nullable text, type nullable logical, type nullable date, type nullable datetime, type nullable datetimezone, type nullable time, type nullable duration})),
+		    recordTypeFields = Type.RecordFields(Type.TableRow(Value.Type(tableWithOnlyPrimitiveTypes))),
+		    fieldNames = Record.FieldNames(recordTypeFields),
+		    fieldTypes = List.Transform(Record.ToList(recordTypeFields), each [Type]),
+		    pairs = List.Transform(List.Positions(fieldNames), (i) => {fieldNames{i}, (v) => if v = null or Value.Is(v, fieldTypes{i}) then v else error [Message = "The type of the value does not match the type of the column.", Detail = v], fieldTypes{i}})
+		in
+		    Table.TransformColumns(Source, pairs),
+		  #"Added Index" = Table.AddIndexColumn(#"Detected Type Mismatches", "Row Number" ,1),
+		  #"Kept Errors" = Table.SelectRowsWithErrors(#"Added Index", {"Calibration ID", "Equipment ID", "Calibration Date", "Calibration Type", "Performed By", "Result", "Certificate Reference", "Next Due Date", "As Found Status", "As Left Status"}),
+		  #"Reordered Columns" = Table.ReorderColumns(#"Kept Errors", {"Row Number", "Calibration ID", "Equipment ID", "Calibration Date", "Calibration Type", "Performed By", "Result", "Certificate Reference", "Next Due Date", "As Found Status", "As Left Status"}),
+		    #"Replaced Errors" = Table.ReplaceErrorValues(#"Reordered Columns", {{"Calibration Date", #date(2023, 6, 27)}})
+		in
+		    #"Replaced Errors"
+	lineageTag: 5bf5e62f-fe6f-4b4c-ae9a-444b846c50ec
+	queryGroup: 'Query Errors - 7/12/2026 1:18:17 PM'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

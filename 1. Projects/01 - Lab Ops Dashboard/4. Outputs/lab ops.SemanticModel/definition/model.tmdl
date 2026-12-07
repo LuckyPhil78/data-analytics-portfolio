@@ -7,47 +7,36 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
+/// Errors in queries that were loaded on 7/12/2026 1:18:17 PM.
+queryGroup 'Query Errors - 7/12/2026 1:18:17 PM'
+
+	annotation PBI_QueryGroupOrder = 0
+
 annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["DimStaff","FactBatches","FactCalibration","DimClients","DimCompetency","DimEquipment","FactInvoiceLines","DimInvoices","DimlMethodEquipment","DimProjectFees","DimlProjects","DimSamples","DimStdFees"]
+annotation PBI_QueryOrder = ["DimStaff","FactBatches","FactCalibration","DimClients","DimCompetency","DimEquipment","FactInvoiceLines","DimInvoices","DimMethodEquipment","DimProjectFees","DimProjects","DimSamples","DimStdFees","DimTestEvents","Errors in FactCalibration","DimTestResults","DimMethods"]
 
 ref table DimStaff
 ref table DateTableTemplate_c83e2234-99a2-4b3d-a373-84a9dff03dec
-ref table LocalDateTable_bddf92b1-5117-47fa-900b-9b35f5042d3f
 ref table FactBatches
-ref table LocalDateTable_6f969924-ebae-4647-82db-583820cf9b0a
-ref table LocalDateTable_cd88b9f0-c58a-431f-9904-546d0969092f
 ref table FactCalibration
-ref table LocalDateTable_1090d3a0-2daf-4ac9-a3d8-60abb540003a
-ref table LocalDateTable_a2065f35-7f11-42ed-96e8-d4a0e5652f84
 ref table DimClients
 ref table DimCompetency
-ref table LocalDateTable_1bc39fca-92b0-4d90-866d-4214b551a419
-ref table LocalDateTable_08e9bd41-20f2-4971-a5d5-c86dfa77eca0
 ref table DimEquipment
-ref table LocalDateTable_f6db56ef-ceb9-4acd-ad3b-52420e405b14
 ref table FactInvoiceLines
-ref table LocalDateTable_65f770e3-b51f-4f3c-83de-6e42ed8bebe2
 ref table DimInvoices
-ref table LocalDateTable_00d7642f-bb40-4dc0-aa7c-c41301e129d6
-ref table LocalDateTable_6cf7204b-3838-4766-823c-5f3899e92268
-ref table LocalDateTable_c57dc89f-776b-4286-8460-8b52499cc197
-ref table LocalDateTable_b0838130-bdb7-4785-ac00-77282a2dfc78
-ref table DimlMethodEquipment
+ref table DimMethodEquipment
 ref table DimProjectFees
-ref table LocalDateTable_ac639cfb-7bc7-4abb-a664-8c54bcd70418
 ref table LocalDateTable_41ae8193-812e-411e-8df4-02eebfe403bd
-ref table DimlProjects
-ref table LocalDateTable_de180218-0f3c-4793-8626-d21ad3d8ac29
-ref table LocalDateTable_e9e0db60-1701-4257-8ea7-485313327630
+ref table DimProjects
 ref table DimSamples
-ref table LocalDateTable_200eae66-8a6a-4382-94af-7f4b3ceb0a46
 ref table DimStdFees
-ref table LocalDateTable_9aad55a9-5fea-4c6c-8bde-853e62ef6a6e
-ref table LocalDateTable_b0b43401-f71a-458e-b28b-c41ee7471990
-ref table LocalDateTable_475fe779-b7f9-4642-9966-4c21c76b5549
+ref table DimTestEvents
+ref table DimTestResults
+ref table DimMethods
+ref table DimDate
 
 ref cultureInfo en-AU
 

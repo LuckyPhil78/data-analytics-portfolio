@@ -34,13 +34,15 @@ table DimStaff
 		annotation SummarizationSetBy = Automatic
 
 	column 'Join Date'
-		dataType: int64
-		formatString: 0
+		dataType: dateTime
+		formatString: Long Date
 		lineageTag: 38b76214-39b6-4275-b8d0-8fd030ce3ae8
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Join Date
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column 'Leave Date'
 		dataType: dateTime
@@ -48,11 +50,6 @@ table DimStaff
 		lineageTag: 2bb8e5d2-24c2-4367-b3a2-c5c259c37cb3
 		summarizeBy: none
 		sourceColumn: Leave Date
-
-		variation Variation
-			isDefault
-			relationship: bfcefa8c-0e2e-422c-88ba-a8fb9c2c1d19
-			defaultHierarchy: LocalDateTable_bddf92b1-5117-47fa-900b-9b35f5042d3f.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -88,12 +85,13 @@ table DimStaff
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("C:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Download fictional_AS1289_lab_operations.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents("D:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
 				    tblStaff_Table = Source{[Item="tblStaff",Kind="Table"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(tblStaff_Table,{{"Staff_ID", type text}, {"First_Name", type text}, {"Last_Name", type text}, {"Role", type text}, {"Join_Date", Int64.Type}, {"Leave_Date", type date}, {"Employment_Status", type text}, {"FTE", type number}, {"Work_Area", type text}}),
-				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Employment_Status", "Employment Status"}, {"First_Name", "First Name"}, {"Join_Date", "Join Date"}, {"Last_Name", "Last Name"}, {"Leave_Date", "Leave Date"}, {"Staff_ID", "Staff ID"}, {"Work_Area", "Work Area"}})
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Employment_Status", "Employment Status"}, {"First_Name", "First Name"}, {"Join_Date", "Join Date"}, {"Last_Name", "Last Name"}, {"Leave_Date", "Leave Date"}, {"Staff_ID", "Staff ID"}, {"Work_Area", "Work Area"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Join Date", type date}})
 				in
-				    #"Renamed Columns"
+				    #"Changed Type1"
 
 	annotation PBI_NavigationStepName = Navigation
 

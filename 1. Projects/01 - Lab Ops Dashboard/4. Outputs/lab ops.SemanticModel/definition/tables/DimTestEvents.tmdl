@@ -1,0 +1,159 @@
+table DimTestEvents
+	lineageTag: a13171cc-4e78-4e95-a297-ecd4827e3b03
+
+	column 'Test Event ID'
+		dataType: string
+		lineageTag: 4853d203-3965-4397-a443-1334dc40d46c
+		summarizeBy: none
+		sourceColumn: Test Event ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sample ID'
+		dataType: string
+		lineageTag: eea1a0f0-0d68-4400-8f10-83a26a5ede3e
+		summarizeBy: none
+		sourceColumn: Sample ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Batch ID'
+		dataType: string
+		lineageTag: 90d236fa-3925-4383-9ffa-a002b25b6146
+		summarizeBy: none
+		sourceColumn: Batch ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project ID'
+		dataType: string
+		lineageTag: f1b858d0-a353-4906-b736-c40b2f670fd6
+		summarizeBy: none
+		sourceColumn: Project ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Method ID'
+		dataType: string
+		lineageTag: 41851dd6-d2d7-46a2-a0b7-a136497cd26b
+		summarizeBy: none
+		sourceColumn: Method ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Requested Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2e158bd3-6b07-4a2d-a906-54ec190663b6
+		summarizeBy: none
+		sourceColumn: Requested Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Started Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b160c4ce-a0df-4a34-9fb8-61695351bc34
+		summarizeBy: none
+		sourceColumn: Started Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Completed Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a1954e24-e594-4174-94f0-60b0367d52de
+		summarizeBy: none
+		sourceColumn: Completed Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Due Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ab5eb39c-cfcf-4ad8-82bd-4f1c3c680a55
+		summarizeBy: none
+		sourceColumn: Due Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Technician ID'
+		dataType: string
+		lineageTag: e4ce3777-fe99-4264-8503-cd7974dc9018
+		summarizeBy: none
+		sourceColumn: Technician ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reviewer ID'
+		dataType: string
+		lineageTag: 280f94c0-de28-4acb-99bd-35f61bdd011c
+		summarizeBy: none
+		sourceColumn: Reviewer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Test Status'
+		dataType: string
+		lineageTag: c46501ca-eeff-49dd-9ac6-1bfa72987d13
+		summarizeBy: none
+		sourceColumn: Test Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority
+		dataType: string
+		lineageTag: 583d9ccb-17bb-4c55-b567-ad925a901bee
+		summarizeBy: none
+		sourceColumn: Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Retest Flag'
+		dataType: string
+		lineageTag: 8df47296-9ffd-476c-96d4-ee9676502cb8
+		summarizeBy: none
+		sourceColumn: Retest Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parent Test Event ID'
+		dataType: string
+		lineageTag: 66273501-0a68-4878-89e9-1a99c8dbae62
+		summarizeBy: none
+		sourceColumn: Parent Test Event ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chargeable Flag'
+		dataType: string
+		lineageTag: 89e1b440-9716-4358-ab4c-ed92015b0d2e
+		summarizeBy: none
+		sourceColumn: Chargeable Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimTestEvents = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    tblTestEvents_Table = Source{[Item="tblTestEvents",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(tblTestEvents_Table,{{"Test_Event_ID", type text}, {"Sample_ID", type text}, {"Batch_ID", type text}, {"Project_ID", type text}, {"Method_ID", type text}, {"Requested_Date", Int64.Type}, {"Started_Date", Int64.Type}, {"Completed_Date", Int64.Type}, {"Due_Date", Int64.Type}, {"Technician_ID", type text}, {"Reviewer_ID", type text}, {"Test_Status", type text}, {"Priority", type text}, {"Retest_Flag", type text}, {"Parent_Test_Event_ID", type any}, {"Chargeable_Flag", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Test_Event_ID", "Test Event ID"}, {"Sample_ID", "Sample ID"}, {"Batch_ID", "Batch ID"}, {"Project_ID", "Project ID"}, {"Method_ID", "Method ID"}, {"Requested_Date", "Requested Date"}, {"Started_Date", "Started Date"}, {"Completed_Date", "Completed Date"}, {"Due_Date", "Due Date"}, {"Technician_ID", "Technician ID"}, {"Reviewer_ID", "Reviewer ID"}, {"Test_Status", "Test Status"}, {"Retest_Flag", "Retest Flag"}, {"Parent_Test_Event_ID", "Parent Test Event ID"}, {"Chargeable_Flag", "Chargeable Flag"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Requested Date", type date}, {"Started Date", type date}, {"Completed Date", type date}, {"Due Date", type date}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

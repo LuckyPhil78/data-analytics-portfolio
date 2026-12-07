@@ -76,11 +76,6 @@ table DimSamples
 		summarizeBy: none
 		sourceColumn: Sampling Date
 
-		variation Variation
-			isDefault
-			relationship: c5d85171-cd80-497e-bf02-9caabd61704c
-			defaultHierarchy: LocalDateTable_200eae66-8a6a-4382-94af-7f4b3ceb0a46.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -105,7 +100,7 @@ table DimSamples
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("C:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents("D:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
 				    tblSamples_Table = Source{[Item="tblSamples",Kind="Table"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(tblSamples_Table,{{"Sample_ID", type text}, {"Batch_ID", type text}, {"Project_ID", type text}, {"Client_Sample_Reference", type text}, {"Material_Description", type text}, {"Location_Reference", type text}, {"Depth_From_m", type number}, {"Approx_Mass_kg", type number}, {"Sampling_Date", Int64.Type}, {"Sample_Condition", type text}, {"Sample_Status", type text}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Sample_ID", "Sample ID"}, {"Batch_ID", "Batch ID"}, {"Project_ID", "Project ID"}, {"Client_Sample_Reference", "Client Sample Reference"}, {"Material_Description", "Material Description"}, {"Location_Reference", "Location Reference"}, {"Depth_From_m", "Depth From m"}, {"Approx_Mass_kg", "Approx Mass kg"}, {"Sampling_Date", "Sampling Date"}, {"Sample_Condition", "Sample Condition"}, {"Sample_Status", "Sample Status"}}),
@@ -115,5 +110,5 @@ table DimSamples
 
 	annotation PBI_NavigationStepName = Navigation
 
-	annotation PBI_ResultType = Table
+	annotation PBI_ResultType = Exception
 

@@ -32,11 +32,6 @@ table DimCompetency
 		summarizeBy: none
 		sourceColumn: Competent From
 
-		variation Variation
-			isDefault
-			relationship: 99814fdc-34b1-4411-94cc-56e9f8afa933
-			defaultHierarchy: LocalDateTable_1bc39fca-92b0-4d90-866d-4214b551a419.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -47,11 +42,6 @@ table DimCompetency
 		lineageTag: 559c0a7c-0b81-41fb-b338-fef0fc0f659d
 		summarizeBy: none
 		sourceColumn: Review or Expiry Date
-
-		variation Variation
-			isDefault
-			relationship: c30c8967-ab00-4002-a96c-504f45802bb9
-			defaultHierarchy: LocalDateTable_08e9bd41-20f2-4971-a5d5-c86dfa77eca0.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -69,7 +59,7 @@ table DimCompetency
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("C:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents("D:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
 				    tblCompetency_Table = Source{[Item="tblCompetency",Kind="Table"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(tblCompetency_Table,{{"Staff_ID", type text}, {"Method_ID", type text}, {"Competency_Level", type text}, {"Competent_From", Int64.Type}, {"Review_or_Expiry_Date", Int64.Type}, {"Competency_Status", type text}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Staff_ID", "Staff ID"}, {"Method_ID", "Method ID"}, {"Competency_Level", "Competency Level"}, {"Competent_From", "Competent From"}, {"Review_or_Expiry_Date", "Review or Expiry Date"}}),
@@ -80,5 +70,5 @@ table DimCompetency
 
 	annotation PBI_NavigationStepName = Navigation
 
-	annotation PBI_ResultType = Table
+	annotation PBI_ResultType = Exception
 

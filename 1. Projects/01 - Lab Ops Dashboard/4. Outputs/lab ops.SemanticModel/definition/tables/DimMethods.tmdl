@@ -1,0 +1,75 @@
+table DimMethods
+	lineageTag: d40381cb-0168-43b7-987a-87ef2e6271be
+
+	column 'Method ID'
+		dataType: string
+		lineageTag: 713c18b1-61e3-4689-96ae-619ff75cb529
+		summarizeBy: none
+		sourceColumn: Method ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Method Code'
+		dataType: string
+		lineageTag: 83e9891c-4aeb-4724-8707-3dded19ca0e4
+		summarizeBy: none
+		sourceColumn: Method Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Method Name'
+		dataType: string
+		lineageTag: e564f33b-dd21-443f-9f4f-6f8bce701c10
+		summarizeBy: none
+		sourceColumn: Method Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: a443bb64-ea5b-43dc-9187-a84de9f41e25
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Indicative Equipment'
+		dataType: string
+		lineageTag: ccf6d816-3e10-4155-b72f-d1c99f83da0f
+		summarizeBy: none
+		sourceColumn: Indicative Equipment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Typical TAT Hours'
+		dataType: int64
+		formatString: 0
+		lineageTag: 72da3105-8abf-4146-bd3a-45059843189b
+		summarizeBy: sum
+		sourceColumn: Typical TAT Hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: a73828fe-5478-4090-8a7c-2a99e2c5f5ba
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimMethods = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    tblMethods_Table = Source{[Item="tblMethods",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(tblMethods_Table,{{"Method_ID", type text}, {"Method_Code", type text}, {"Method_Name", type text}, {"Category", type text}, {"Indicative_Equipment", type text}, {"Typical_TAT_Hours", Int64.Type}, {"Status", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Method_ID", "Method ID"}, {"Method_Code", "Method Code"}, {"Method_Name", "Method Name"}, {"Indicative_Equipment", "Indicative Equipment"}, {"Typical_TAT_Hours", "Typical TAT Hours"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

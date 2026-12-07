@@ -160,11 +160,6 @@ table FactInvoiceLines
 		summarizeBy: none
 		sourceColumn: Charge Date
 
-		variation Variation
-			isDefault
-			relationship: 20de4f03-d947-40d0-8ebe-451011ec6015
-			defaultHierarchy: LocalDateTable_65f770e3-b51f-4f3c-83de-6e42ed8bebe2.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -181,7 +176,7 @@ table FactInvoiceLines
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("C:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents("D:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
 				    tblInvoiceLines_Table = Source{[Item="tblInvoiceLines",Kind="Table"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(tblInvoiceLines_Table,{{"Invoice_Line_ID", type text}, {"Invoice_ID", type text}, {"Project_ID", type text}, {"Batch_ID", type text}, {"Sample_ID", type text}, {"Test_Event_ID", type text}, {"Fee_Schedule_Key", Int64.Type}, {"Project_Fee_Key", Int64.Type}, {"Fee_Code", type text}, {"Quantity", Int64.Type}, {"Standard_Unit_Rate_AUD", type number}, {"Discount_Percent", type number}, {"Surcharge_Percent", Int64.Type}, {"Applied_Unit_Rate_AUD", type number}, {"Line_Amount_Ex_GST_AUD", type number}, {"GST_Amount_AUD", type number}, {"Line_Amount_Inc_GST_AUD", type number}, {"Charge_Date", Int64.Type}, {"Pricing_Explanation", type text}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Invoice_Line_ID", "Invoice Line ID"}, {"Invoice_ID", "Invoice ID"}, {"Project_ID", "Project ID"}, {"Batch_ID", "Batch ID"}, {"Sample_ID", "Sample ID"}, {"Test_Event_ID", "Test Event ID"}, {"Fee_Schedule_Key", "Fee Schedule Key"}, {"Project_Fee_Key", "Project Fee Key"}, {"Standard_Unit_Rate_AUD", "Standard Unit Rate AUD"}, {"Discount_Percent", "Discount Percent"}, {"Surcharge_Percent", "Surcharge Percent"}, {"Applied_Unit_Rate_AUD", "Applied Unit Rate AUD"}, {"Line_Amount_Ex_GST_AUD", "Line Amount Ex GST AUD"}, {"GST_Amount_AUD", "GST Amount AUD"}, {"Line_Amount_Inc_GST_AUD", "Line Amount Inc GST AUD"}, {"Charge_Date", "Charge Date"}, {"Pricing_Explanation", "Pricing Explanation"}}),
@@ -189,9 +184,7 @@ table FactInvoiceLines
 				in
 				    #"Changed Type1"
 
-	changedProperty = Name
-
 	annotation PBI_NavigationStepName = Navigation
 
-	annotation PBI_ResultType = Table
+	annotation PBI_ResultType = Exception
 

@@ -1,0 +1,85 @@
+table DimTestResults
+	lineageTag: 07557d2c-abf5-4430-8163-8c099028444e
+
+	column 'Test Result ID'
+		dataType: string
+		lineageTag: dda8c133-ce5c-4805-996a-32b989d5ee67
+		summarizeBy: none
+		sourceColumn: Test Result ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Test Event ID'
+		dataType: string
+		lineageTag: 4304dcc8-db65-4a39-9501-442ce21d96e0
+		summarizeBy: none
+		sourceColumn: Test Event ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Result Parameter'
+		dataType: string
+		lineageTag: 6375fd7a-f124-4b17-9274-f7bd372bcaeb
+		summarizeBy: none
+		sourceColumn: Result Parameter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Result Value'
+		dataType: double
+		lineageTag: 2f91b0d0-2c4a-4198-b9d2-6749ec32ed60
+		summarizeBy: sum
+		sourceColumn: Result Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Result Text'
+		dataType: string
+		lineageTag: dd159faa-5e4b-4315-a072-17d0827dd376
+		summarizeBy: none
+		sourceColumn: Result Text
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Result Unit'
+		dataType: string
+		lineageTag: 4eb05a8f-28a5-449f-9694-196ddd74fad2
+		summarizeBy: none
+		sourceColumn: Result Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Result Sequence'
+		dataType: int64
+		formatString: 0
+		lineageTag: 20db8e0f-aae7-437f-9c19-3e84d015f815
+		summarizeBy: sum
+		sourceColumn: Result Sequence
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reportable Flag'
+		dataType: string
+		lineageTag: fc9fc30c-75de-45f6-8a27-fde935c8026c
+		summarizeBy: none
+		sourceColumn: Reportable Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimTestResults = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    tblTestResults_Table = Source{[Item="tblTestResults",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(tblTestResults_Table,{{"Test_Result_ID", type text}, {"Test_Event_ID", type text}, {"Result_Parameter", type text}, {"Result_Value", type number}, {"Result_Text", type any}, {"Result_Unit", type text}, {"Result_Sequence", Int64.Type}, {"Reportable_Flag", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Test_Result_ID", "Test Result ID"}, {"Test_Event_ID", "Test Event ID"}, {"Result_Parameter", "Result Parameter"}, {"Result_Value", "Result Value"}, {"Result_Text", "Result Text"}, {"Result_Unit", "Result Unit"}, {"Result_Sequence", "Result Sequence"}, {"Reportable_Flag", "Reportable Flag"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

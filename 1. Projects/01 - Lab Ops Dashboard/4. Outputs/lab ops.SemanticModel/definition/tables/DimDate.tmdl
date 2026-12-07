@@ -1,0 +1,207 @@
+table DimDate
+	lineageTag: 8f746e8d-0020-45c0-94f6-d17010e29aea
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 728c9beb-9640-4d35-9292-db8612b0949f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Key'
+		lineageTag: 2393419c-c59c-40c9-b11e-aa30463e5294
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date Key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: bc6fa0d0-0e8b-47d6-a32d-56c0653583ce
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: 8eb9ceea-3fd5-455c-8963-38bad60c203b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: 9aacff13-4766-4685-b893-ee8a34f909cd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Short'
+		lineageTag: b76e23d0-6f01-460f-aec0-480a494a4d5d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Short]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month'
+		lineageTag: b67040c1-d4d4-4488-8a15-c0b7d84a546c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month Sort'
+		formatString: 0
+		lineageTag: 8d2f5c4c-003b-40b7-a938-9b74bd201046
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year Month Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarter Number'
+		formatString: 0
+		lineageTag: a5550d56-a428-420f-bc95-d99807beb599
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Quarter Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: fe74f4fb-2893-403b-9b81-844c0b76e1e2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Quarter'
+		lineageTag: 9b598c7b-2ca7-401a-89e3-90a850bb0a4d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday Number'
+		formatString: 0
+		lineageTag: 76c158bd-d755-4ed8-a2ec-5ba10f00c5fe
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Weekday Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		lineageTag: 73e94b0d-cc2b-4901-ac79-384c985c5af7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Weekend'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b70badca-74a5-410a-9983-b83f7e54477e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Is Weekend]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = calculated
+		mode: import
+		source =
+				
+				VAR MinDate =
+				    MINX (
+				        UNION (
+				            SELECTCOLUMNS(DimCompetency, "Date", DimCompetency[Competent From]),
+				            SELECTCOLUMNS(DimCompetency, "Date", DimCompetency[Review or Expiry Date]),
+				            SELECTCOLUMNS(DimInvoices, "Date", DimInvoices[Billing Period End]),
+				            SELECTCOLUMNS(DimInvoices, "Date", DimInvoices[Billing Period Start]),
+				            SELECTCOLUMNS(DimInvoices, "Date", DimInvoices[Payment Date]),
+				            SELECTCOLUMNS(DimInvoices, "Date", DimInvoices[Invoice Date]),
+				            SELECTCOLUMNS(DimProjects, "Date", DimProjects[Start Date]),
+				            SELECTCOLUMNS(DimProjects, "Date", DimProjects[End Date]),
+				            SELECTCOLUMNS(DimProjectFees, "Date", DimProjectFees[Effective From]),
+				            SELECTCOLUMNS(DimProjectFees,"Date",DimProjectFees[Cleaned Effective Date To]),
+				            SELECTCOLUMNS(DimSamples, "Date", DimSamples[Sampling Date]),
+				            SELECTCOLUMNS(DimStaff, "Date", DimStaff[Join Date]),
+				            SELECTCOLUMNS(DimStaff, "Date", DimStaff[Leave Date]),
+				            SELECTCOLUMNS(DimStdFees, "Date", DimStdFees[Effective From]),
+				            SELECTCOLUMNS(DimStdFees, "Date", DimStdFees[Cleaned Effective Date]),
+				            SELECTCOLUMNS(DimTestEvents, "Date", DimTestEvents[Requested Date]),
+				            SELECTCOLUMNS(DimTestEvents, "Date", DimTestEvents[Completed Date]),
+				            SELECTCOLUMNS(FactBatches, "Date", FactBatches[Received Date]),
+				            SELECTCOLUMNS(FactBatches, "Date", FactBatches[Requested Due Date]),
+				            SELECTCOLUMNS(FactCalibration, "Date", FactCalibration[Calibration Date]),
+				            SELECTCOLUMNS(FactCalibration, "Date", FactCalibration[Next Due Date]),
+				            SELECTCOLUMNS(FactInvoiceLines, "Date", FactInvoiceLines[Charge Date])
+				        ),
+				        [Date]
+				    )
+				VAR MaxDate =
+				    MAXX (
+				        UNION (
+				            SELECTCOLUMNS(DimCompetency, "Date", DimCompetency[Competent From]),
+				            SELECTCOLUMNS(DimCompetency, "Date", DimCompetency[Review or Expiry Date]),
+				            SELECTCOLUMNS(DimInvoices, "Date", DimInvoices[Billing Period End]),
+				            SELECTCOLUMNS(DimInvoices, "Date", DimInvoices[Billing Period Start]),
+				            SELECTCOLUMNS(DimInvoices, "Date", DimInvoices[Payment Date]),
+				            SELECTCOLUMNS(DimInvoices, "Date", DimInvoices[Invoice Date]),
+				            SELECTCOLUMNS(DimProjects, "Date", DimProjects[Start Date]),
+				            SELECTCOLUMNS(DimProjects, "Date", DimProjects[End Date]),
+				            SELECTCOLUMNS(DimProjectFees, "Date", DimProjectFees[Effective From]),
+				            SELECTCOLUMNS(DimProjectFees,"Date",DimProjectFees[Cleaned Effective Date To]),
+				            SELECTCOLUMNS(DimSamples, "Date", DimSamples[Sampling Date]),
+				            SELECTCOLUMNS(DimStaff, "Date", DimStaff[Join Date]),
+				            SELECTCOLUMNS(DimStaff, "Date", DimStaff[Leave Date]),
+				            SELECTCOLUMNS(DimStdFees, "Date", DimStdFees[Effective From]),
+				            SELECTCOLUMNS(DimStdFees, "Date", DimStdFees[Cleaned Effective Date]),
+				            SELECTCOLUMNS(DimTestEvents, "Date", DimTestEvents[Requested Date]),
+				            SELECTCOLUMNS(DimTestEvents, "Date", DimTestEvents[Completed Date]),
+				            SELECTCOLUMNS(FactBatches, "Date", FactBatches[Received Date]),
+				            SELECTCOLUMNS(FactBatches, "Date", FactBatches[Requested Due Date]),
+				            SELECTCOLUMNS(FactCalibration, "Date", FactCalibration[Calibration Date]),
+				            SELECTCOLUMNS(FactCalibration, "Date", FactCalibration[Next Due Date]),
+				            SELECTCOLUMNS(FactInvoiceLines, "Date", FactInvoiceLines[Charge Date])
+				        ),
+				        [Date]
+				    )
+				RETURN
+				ADDCOLUMNS (
+				    CALENDAR (
+				        DATE ( YEAR ( MinDate ), 1, 1 ),
+				        DATE ( YEAR ( MaxDate ), 12, 31 )
+				    ),
+				    "Date Key",FORMAT ([Date],"YYYYMMDD"),
+				    "Year", YEAR ( [Date] ),
+				    "Month Number", MONTH ( [Date] ),
+				    "Month", FORMAT ( [Date], "MMMM" ),
+				    "Month Short", FORMAT ( [Date], "MMM" ),
+				    "Year Month", FORMAT ( [Date], "YYYY-MM" ),
+				    "Year Month Sort", YEAR ( [Date] ) * 100 + MONTH ( [Date] ),
+				    "Quarter Number", QUARTER ( [Date] ),
+				    "Quarter", "Q" & QUARTER ( [Date] ),
+				    "Year Quarter", FORMAT ( [Date], "YYYY" ) & " Q" & QUARTER ( [Date] ),
+				    "Weekday Number", WEEKDAY ( [Date], 2 ),
+				    "Weekday", FORMAT ( [Date], "dddd" ),
+				    "Is Weekend", WEEKDAY ( [Date], 2 ) > 5
+				)
+
+	annotation PBI_Id = cee6b719f90948438e8a98f0b9639520
+
