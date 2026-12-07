@@ -1,4 +1,4 @@
-table DimInvoices
+table FactInvoice
 	lineageTag: 3dc846e5-4b2a-4114-8d09-29729384d625
 
 	column 'Invoice ID'
@@ -126,7 +126,7 @@ table DimInvoices
 
 		annotation UnderlyingDateTimeDataType = Date
 
-	partition DimInvoices = m
+	partition FactInvoice = m
 		mode: import
 		source =
 				let

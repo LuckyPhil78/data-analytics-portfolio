@@ -1,0 +1,490 @@
+table MeasuresTable
+	lineageTag: 771d2ff7-bef9-4a09-a31b-4a824dc2227b
+
+	measure 'Test Events' =
+			
+			COUNTROWS ( FactTestEvents )
+		formatString: 0
+		displayFolder: 01 - Operations
+		lineageTag: e85ff0d6-b270-425e-b4c2-9c91600d5cc6
+
+	measure 'Completed Tests' =
+			
+			CALCULATE (
+			    [Test Events],
+			    FactTestEvents[Test Status] = "Completed"
+			)
+		formatString: 0
+		displayFolder: 01 - Operations
+		lineageTag: c246d30d-2aec-4b59-a033-ead16e5e8408
+
+	measure 'Open Tests' =
+			
+			CALCULATE (
+			    [Test Events],
+			    FactTestEvents[Test Status] <> "Completed"
+			)
+		formatString: 0
+		displayFolder: 01 - Operations
+		lineageTag: 13d54aa7-3ea8-47a8-ba2f-d7d2a15997c7
+
+	measure 'Chargeable Tests' =
+			
+			CALCULATE (
+			    [Test Events],
+			    FactTestEvents[Chargeable Flag] = "Yes"
+			)
+		formatString: 0
+		displayFolder: 01 - Operations
+		lineageTag: 02a64325-fe36-4477-a934-3c090f737625
+
+	measure Samples =
+			
+			COUNTROWS ( FactSample )
+		formatString: 0
+		lineageTag: 9c0ef141-4d8f-44c2-88c9-773c7e779689
+
+	measure Batches =
+			
+			COUNTROWS ( FactBatch )
+		formatString: 0
+		lineageTag: d1f0062d-fe1b-4b98-b59d-8e33880a81ad
+
+	measure 'Tests per Sample' =
+			
+			DIVIDE (
+			    [Test Events],
+			    [Samples]
+			)
+		formatString: 0.00
+		lineageTag: 328225e0-3e48-4a2c-b8ad-da5cea3688f4
+
+	measure 'On-Time Tests' =
+			
+			COUNTROWS (
+			    FILTER (
+			        FactTestEvents,
+			        FactTestEvents[Test Status] = "Completed"
+			            && NOT ISBLANK ( FactTestEvents[Completed Date] )
+			            && NOT ISBLANK ( FactTestEvents[Due Date] )
+			            && FactTestEvents[Completed Date] <= FactTestEvents[Due Date]
+			    )
+			)
+		formatString: 0
+		displayFolder: 02 - Turnaround
+		lineageTag: 31dcffac-efa6-42fc-af90-7a1c979181e0
+
+	measure 'Late Tests' =
+			
+			COUNTROWS (
+			    FILTER (
+			        FactTestEvents,
+			        FactTestEvents[Test Status] = "Completed"
+			            && NOT ISBLANK ( FactTestEvents[Completed Date] )
+			            && NOT ISBLANK ( FactTestEvents[Due Date] )
+			            && FactTestEvents[Completed Date] > FactTestEvents[Due Date]
+			    )
+			)
+		formatString: 0
+		displayFolder: 02 - Turnaround
+		lineageTag: fbf69629-2d91-4bfb-b3e4-e87c160f468b
+
+	measure 'On-Time %' =
+			
+			DIVIDE (
+			    [On-Time Tests],
+			    [On-Time Tests] + [Late Tests]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 02 - Turnaround
+		lineageTag: 35b559e8-e755-40cb-baaf-b8dc6f898bc8
+
+	measure 'Average TAT Days' =
+			
+			AVERAGEX (
+			    FILTER (
+			        FactTestEvents,
+			        FactTestEvents[Test Status] = "Completed"
+			            && NOT ISBLANK ( FactTestEvents[Requested Date] )
+			            && NOT ISBLANK ( FactTestEvents[Completed Date] )
+			    ),
+			    DATEDIFF (
+			        FactTestEvents[Requested Date],
+			        FactTestEvents[Completed Date],
+			        DAY
+			    )
+			)
+		formatString: 0.0
+		displayFolder: 02 - Turnaround
+		lineageTag: 665e6d46-b046-461f-9691-30b4c21717d4
+
+	measure 'Median TAT Days' =
+			
+			MEDIANX (
+			    FILTER (
+			        FactTestEvents,
+			        FactTestEvents[Test Status] = "Completed"
+			            && NOT ISBLANK ( FactTestEvents[Requested Date] )
+			            && NOT ISBLANK ( FactTestEvents[Completed Date] )
+			    ),
+			    DATEDIFF (
+			        FactTestEvents[Requested Date],
+			        FactTestEvents[Completed Date],
+			        DAY
+			    )
+			)
+		formatString: 0.0
+		lineageTag: f7dc4c3a-4a46-4be4-8b27-1cfa31346f08
+
+	measure 'Average Days Late' =
+			
+			AVERAGEX (
+			    FILTER (
+			        FactTestEvents,
+			        FactTestEvents[Test Status] = "Completed"
+			            && FactTestEvents[Completed Date] > FactTestEvents[Due Date]
+			    ),
+			    DATEDIFF (
+			        FactTestEvents[Due Date],
+			        FactTestEvents[Completed Date],
+			        DAY
+			    )
+			)
+		lineageTag: 15791510-19a9-4501-9569-c97f75f753b4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Backlog =
+			
+			CALCULATE (
+			    [Test Events],
+			    FactTestEvents[Test Status] <> "Completed"
+			)
+		formatString: 0
+		displayFolder: 01 - Operations
+		lineageTag: 444c045c-83a8-4a58-8bbd-978151151c07
+
+	measure 'Overdue Open Tests' =
+			
+			VAR TodayDate =
+			    [Model As Of Date]
+			RETURN
+			COUNTROWS (
+			    FILTER (
+			        FactTestEvents,
+			        FactTestEvents[Test Status] <> "Completed"
+			            && NOT ISBLANK ( FactTestEvents[Due Date] )
+			            && FactTestEvents[Due Date] < TodayDate
+			    )
+			)
+		formatString: 0
+		lineageTag: 44313645-47bf-4fb6-af4b-e2904dd21bdc
+
+	measure 'Model As Of Date' =
+			
+			DATE ( 2025, 12, 31 )
+		formatString: General Date
+		lineageTag: e25fafcc-9fc9-442d-bdb5-11b2d33af078
+
+	measure Projects =
+			
+			DISTINCTCOUNT ( DimProjects[Project ID])
+		formatString: 0
+		lineageTag: 4094a108-29bc-425a-94df-409f4f687b14
+
+	measure 'Active Projects' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( DimProjects[Project ID] ),
+			    DimProjects[Project Status] = "Active"
+			)
+		formatString: 0
+		lineageTag: 4420a66e-1cde-49dd-bc4b-6f504d831f62
+
+	measure Clients =
+			
+			DISTINCTCOUNT ( DimClients[Client ID] )
+		formatString: 0
+		lineageTag: 5ad59ce7-9c9d-4698-b910-3b6cda5ca665
+
+	measure 'Revenue Ex GST' =
+			
+			SUM ( FactInvoiceLines[Line Amount Ex GST AUD] )
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: 05 - Commercial
+		lineageTag: 5ebd238e-99a8-40d6-bc35-0537a7dc9b1b
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
+
+	measure GST = Sum(FactInvoiceLines[GST Amount AUD])
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: 05 - Commercial
+		lineageTag: 84d08dfb-eeba-496f-a964-5d70f6e49122
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
+
+	measure 'Revenue Inc GST' = Sum(FactInvoiceLines[Line Amount Inc GST AUD])
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: 05 - Commercial
+		lineageTag: 65ff2970-be5f-4f66-b3dc-a5ab16c109ff
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
+
+	measure 'Standard Value' =
+			
+			SUMX (
+			    FactInvoiceLines,
+			    FactInvoiceLines[Quantity]
+			        * FactInvoiceLines[Standard Unit Rate AUD]
+			)
+		displayFolder: 05 - Commercial
+		lineageTag: 059bd041-7c2c-4008-a976-66f27331bf33
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Discount Value' =
+			
+			[Standard Value] - [Revenue Ex GST]
+		displayFolder: 05 - Commercial
+		lineageTag: 10cef8cf-966e-421a-8640-a9a79737d518
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Effective Discount %' =
+			
+			DIVIDE (
+			    [Discount Value],
+			    [Standard Value]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 05 - Commercial
+		lineageTag: f88a57c6-9047-466c-99b9-46c7b8815876
+
+	measure 'Revenue per Invoiced Test' =
+			
+			DIVIDE (
+			    [Revenue Ex GST],
+			    DISTINCTCOUNT ( FactInvoiceLines[Test Event ID] )
+			)
+		displayFolder: 05 - Commercial
+		lineageTag: 1e5e2c7e-ab2c-405b-b103-d1e92b001bff
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Invoices =
+			
+			DISTINCTCOUNT ( FactInvoice[Invoice ID] )
+		formatString: 0
+		lineageTag: ae069b8e-efaa-4000-a11e-1bad9f673e48
+
+	measure 'Average Invoice Value' =
+			
+			AVERAGE ( FactInvoice[Subtotal Ex GST_AUD])
+		lineageTag: c3eda786-d72a-4322-ab99-210e85339c45
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Unbilled Tests' =
+			
+			VAR ChargeableTests =
+			    CALCULATETABLE (
+			        VALUES ( FactTestEvents[Test Event ID] ),
+			        FactTestEvents[Test Status] = "Completed",
+			        FactTestEvents[Chargeable Flag] = "Yes"
+			    )
+			
+			VAR BilledTests =
+			    VALUES ( FactInvoiceLines[Test Event ID] )
+			
+			RETURN
+			    COUNTROWS (
+			        EXCEPT (
+			            ChargeableTests,
+			            BilledTests
+			        )
+			    )
+		formatString: 0
+		displayFolder: 05 - Commercial
+		lineageTag: 2a104112-c240-4438-b9e5-d89a9b41c91b
+
+	measure 'Equipment Assets' =
+			
+			DISTINCTCOUNT ( DimEquipment[Equipment ID] )
+		formatString: 0
+		lineageTag: a90b78f0-e4b6-4301-9686-4ed127602803
+
+	measure 'Equipment In Service' =
+			
+			CALCULATE (
+			    [Equipment Assets],
+			    DimEquipment[Equipment Status] = "In Service"
+			)
+		formatString: 0
+		lineageTag: d950e84e-d87e-4c25-b9b0-4eb068f9abd8
+
+	measure 'Equipment Availability %' =
+			
+			DIVIDE (
+			    [Equipment In Service],
+			    [Equipment Assets]
+			)
+		lineageTag: bef84741-bce1-4650-bbcc-27bd3aa2bc04
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Calibration Events' =
+			
+			COUNTROWS ( FactCalibration )
+		formatString: 0
+		displayFolder: 07 - Calibrations
+		lineageTag: 25a5d4e7-964d-4bf8-864c-3e899efc09f4
+
+	measure 'Failed Calibrations' =
+			
+			CALCULATE (
+			    [Calibration Events],
+			    FactCalibration[Result] = "Fail"
+			)
+		formatString: 0
+		displayFolder: 07 - Calibrations
+		lineageTag: 5df8f05d-1dc6-4d81-8394-9f51c7c87b03
+
+	measure 'Calibration Pass Events' =
+			
+			CALCULATE (
+			    [Calibration Events],
+			    FactCalibration[Result] IN {
+			        "Pass",
+			        "Adjusted - Pass"
+			    }
+			)
+		formatString: 0
+		displayFolder: 07 - Calibrations
+		lineageTag: 0e525421-9009-4013-b6a7-c2eec61700ee
+
+	measure 'Calibration Pass %' =
+			
+			DIVIDE (
+			    [Calibration Pass Events],
+			    [Calibration Events]
+			)
+		displayFolder: 07 - Calibrations
+		lineageTag: 4d638828-a9e6-4fab-acb0-a08fb8f78446
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Adjusted Calibrations' =
+			
+			CALCULATE (
+			    [Calibration Events],
+			    FactCalibration[Result] = "Adjusted - Pass"
+			)
+		formatString: 0
+		lineageTag: bd40a98e-47f0-497d-b25d-15463dd60710
+
+	measure 'Competency Records' =
+			
+			COUNTROWS ( BridgeStaffCompetency )
+		lineageTag: 1c5baafd-1549-45d8-8b81-a78ff5bc4404
+
+	measure 'Current Competencies' =
+			
+			CALCULATE (
+			    [Competency Records],
+			    BridgeStaffCompetency[Competency Status] = "Current"
+			)
+		formatString: 0
+		lineageTag: 7cc3b63a-8db1-4ad1-aa29-4c6344cf66d9
+
+	measure 'Competent Staff' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT (
+			        BridgeStaffCompetency[Staff ID]
+			    ),
+			    BridgeStaffCompetency[Competency Status] = "Current"
+			)
+		formatString: 0
+		lineageTag: 57753451-db06-4a9d-8d61-66176f4ed79f
+
+	measure 'Methods with Low Competency Coverage' =
+			
+			COUNTROWS (
+			    FILTER (
+			        VALUES ( DimMethods[Method ID]),
+			        CALCULATE ( [Competent Staff] ) < 3
+			    )
+			)
+		formatString: 0
+		lineageTag: 7dfeace8-4464-4c3a-91e7-6a59c79053c8
+
+	measure 'Revenue Ex GST PY' =
+			
+			CALCULATE (
+			    [Revenue Ex GST],
+			    DATEADD (
+			        DimDate[Date],
+			        -1,
+			        YEAR
+			    )
+			)
+		lineageTag: 86e31e31-5694-4d8e-993c-16731910b5ae
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue YoY Change' =
+			
+			[Revenue Ex GST]
+			    - [Revenue Ex GST PY]
+		lineageTag: 90c27a66-2dc3-4fa2-8030-cb3409424ff5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue YoY %' =
+			
+			DIVIDE (
+			    [Revenue YoY Change],
+			    [Revenue Ex GST PY]
+			)
+		lineageTag: 990397d2-9111-4a9e-a31e-9022882a7af8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Completed Tests PY' =
+			
+			CALCULATE (
+			    [Completed Tests],
+			    DATEADD (
+			        DimDate[Date],
+			        -1,
+			        YEAR
+			    )
+			)
+		formatString: 0
+		lineageTag: dd87dabc-df01-4191-8e0b-a17dc43748bc
+
+	measure 'Completed Tests YoY %' =
+			
+			DIVIDE (
+			    [Completed Tests] - [Completed Tests PY],
+			    [Completed Tests PY]
+			)
+		lineageTag: aedc0722-b0a5-43e1-bb69-42ab7db8d14a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		formatString: 0
+		lineageTag: b0a79786-cf0e-47f6-8f2b-f6bd75a3998c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MeasuresTable = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 7862b8fa221f426f9913ea3c87bba80f
+

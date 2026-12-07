@@ -1,4 +1,4 @@
-table DimCompetency
+table BridgeStaffCompetency
 	lineageTag: fd8c76f5-c0c1-445d-8c59-0a10ee7c6db8
 
 	column 'Staff ID'
@@ -55,7 +55,7 @@ table DimCompetency
 
 		annotation SummarizationSetBy = Automatic
 
-	partition DimCompetency = m
+	partition BridgeStaffCompetency = m
 		mode: import
 		source =
 				let
@@ -67,6 +67,8 @@ table DimCompetency
 				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type1",{{"Competency_Status", "Competency Status"}})
 				in
 				    #"Renamed Columns1"
+
+	changedProperty = Name
 
 	annotation PBI_NavigationStepName = Navigation
 

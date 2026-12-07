@@ -1,4 +1,4 @@
-table DimTestEvents
+table FactTestEvents
 	lineageTag: a13171cc-4e78-4e95-a297-ecd4827e3b03
 
 	column 'Test Event ID'
@@ -141,7 +141,7 @@ table DimTestEvents
 
 		annotation SummarizationSetBy = Automatic
 
-	partition DimTestEvents = m
+	partition FactTestEvents = m
 		mode: import
 		source =
 				let

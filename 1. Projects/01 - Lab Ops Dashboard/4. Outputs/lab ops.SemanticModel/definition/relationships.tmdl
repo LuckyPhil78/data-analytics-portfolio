@@ -1,13 +1,13 @@
 relationship AutoDetected_65a347ba-035f-41cb-85bd-1b352afa6847
-	fromColumn: FactBatches.'Client ID'
+	fromColumn: FactBatch.'Client ID'
 	toColumn: DimClients.'Client ID'
 
 relationship 130f3aac-57ab-dbba-6255-add12fb2e9c3
-	fromColumn: FactBatches.'Received By Staff ID'
+	fromColumn: FactBatch.'Received By Staff ID'
 	toColumn: DimStaff.'Staff ID'
 
 relationship AutoDetected_fe0d23e0-2aa6-4b15-aa43-d79157a523b1
-	fromColumn: DimCompetency.'Staff ID'
+	fromColumn: BridgeStaffCompetency.'Staff ID'
 	toColumn: DimStaff.'Staff ID'
 
 relationship AutoDetected_dcf38fa2-bdcf-41be-92e0-008c49639e18
@@ -16,12 +16,12 @@ relationship AutoDetected_dcf38fa2-bdcf-41be-92e0-008c49639e18
 
 relationship AutoDetected_92c6fb52-4319-4f28-864b-1bb3a80579ba
 	fromColumn: FactInvoiceLines.'Batch ID'
-	toColumn: FactBatches.'Batch ID'
+	toColumn: FactBatch.'Batch ID'
 
 relationship AutoDetected_53db320e-1664-49d9-8dc7-c22e250dd69e
 	isActive: false
 	fromColumn: FactInvoiceLines.'Invoice ID'
-	toColumn: DimInvoices.'Invoice ID'
+	toColumn: FactInvoice.'Invoice ID'
 
 relationship AutoDetected_2c0efbed-30e7-4989-a34c-67398e7cae78
 	fromColumn: DimMethodEquipment.'Equipment ID'
@@ -37,7 +37,7 @@ relationship AutoDetected_bc942fe6-e0e0-47a8-a070-06223d490e0a
 	toColumn: DimProjectFees.Project_Fee_Key
 
 relationship AutoDetected_3237d22c-4e87-40c5-901e-76e52d267713
-	fromColumn: FactBatches.'Project ID'
+	fromColumn: FactBatch.'Project ID'
 	toColumn: DimProjects.'Project ID'
 
 relationship AutoDetected_8fa6234e-ab65-463c-a651-080514bfa96f
@@ -46,7 +46,7 @@ relationship AutoDetected_8fa6234e-ab65-463c-a651-080514bfa96f
 	toColumn: DimProjects.'Project ID'
 
 relationship AutoDetected_2822e1ee-1553-4e75-99c5-e2336940d61f
-	fromColumn: DimInvoices.'Project ID'
+	fromColumn: FactInvoice.'Project ID'
 	toColumn: DimProjects.'Project ID'
 
 relationship AutoDetected_c8ff5bb8-80ca-466e-ab11-179065fbe7b8
@@ -60,12 +60,12 @@ relationship AutoDetected_54538b1a-229b-45fe-922c-ed9aa5cdcf73
 	toColumn: DimClients.'Client ID'
 
 relationship AutoDetected_a16fe5b0-3fb9-450f-a926-ab7f1bc0ffb5
-	fromColumn: DimSamples.'Batch ID'
-	toColumn: FactBatches.'Batch ID'
+	fromColumn: FactSample.'Batch ID'
+	toColumn: FactBatch.'Batch ID'
 
 relationship AutoDetected_30093d7c-c95b-4790-a8a7-209a108fce02
 	isActive: false
-	fromColumn: DimSamples.'Project ID'
+	fromColumn: FactSample.'Project ID'
 	toColumn: DimProjects.'Project ID'
 
 relationship AutoDetected_dc58de01-a695-4142-8b63-7bde6f59dd1e
@@ -74,14 +74,14 @@ relationship AutoDetected_dc58de01-a695-4142-8b63-7bde6f59dd1e
 
 relationship AutoDetected_4c24875b-a033-4c21-9900-73b32429f258
 	fromColumn: DimTestResults.'Test Event ID'
-	toColumn: DimTestEvents.'Test Event ID'
+	toColumn: FactTestEvents.'Test Event ID'
 
 relationship AutoDetected_9357d43e-5086-448f-925f-9c1b5d237317
 	fromColumn: DimTestResults.'Test Event ID'
 	toColumn: FactInvoiceLines.'Test Event ID'
 
 relationship AutoDetected_b477dbfc-3178-418e-a9b5-c2d8b4035686
-	fromColumn: DimCompetency.'Method ID'
+	fromColumn: BridgeStaffCompetency.'Method ID'
 	toColumn: DimMethods.'Method ID'
 
 relationship AutoDetected_07932f8b-dd49-44fe-ac0f-0e808bb157d4
@@ -99,7 +99,7 @@ relationship AutoDetected_5249314a-54bd-4890-8656-98e68086d02c
 
 relationship AutoDetected_d7c015fd-5b10-40cb-b1b9-5f338869a496
 	isActive: false
-	fromColumn: DimTestEvents.'Method ID'
+	fromColumn: FactTestEvents.'Method ID'
 	toColumn: DimMethods.'Method ID'
 
 relationship 35caba75-11dd-3a58-8453-833ea6b0462c
@@ -117,12 +117,12 @@ relationship f590cbd3-554e-6ef3-9dca-4afe27f8b739
 	toColumn: DimDate.Date
 
 relationship 5e0939b8-6c40-ffdb-ee7c-f5b936ab2d2b
-	fromColumn: DimCompetency.'Competent From'
+	fromColumn: BridgeStaffCompetency.'Competent From'
 	toColumn: DimDate.Date
 
 relationship 45953b46-f520-2ae9-c7ef-d2a373ae4d62
 	isActive: false
-	fromColumn: DimCompetency.'Review or Expiry Date'
+	fromColumn: BridgeStaffCompetency.'Review or Expiry Date'
 	toColumn: DimDate.Date
 
 relationship 1e72fcf1-71ef-5735-3277-c759d5d70679
@@ -137,22 +137,22 @@ relationship f933b3b7-71c9-6664-8e78-204db4284a28
 
 relationship 85645dff-79a6-000c-2477-1163428c145e
 	isActive: false
-	fromColumn: DimTestEvents.'Completed Date'
+	fromColumn: FactTestEvents.'Completed Date'
 	toColumn: DimDate.Date
 
 relationship ade4513e-a72e-6a1d-05c1-37c98e4eaaff
 	isActive: false
-	fromColumn: DimTestEvents.'Due Date'
+	fromColumn: FactTestEvents.'Due Date'
 	toColumn: DimDate.Date
 
 relationship d5aba1c3-bd1d-b94c-d797-b447605f01ba
 	isActive: false
-	fromColumn: DimTestEvents.'Requested Date'
+	fromColumn: FactTestEvents.'Requested Date'
 	toColumn: DimDate.Date
 
 relationship 200757e5-cd6e-493a-6ad1-a3be83197ac4
 	isActive: false
-	fromColumn: DimTestEvents.'Started Date'
+	fromColumn: FactTestEvents.'Started Date'
 	toColumn: DimDate.Date
 
 relationship 29d6b9b8-d115-6d48-6875-7ff2cc210133
@@ -186,32 +186,32 @@ relationship 94688886-6d1c-3fe7-d97b-03e6f91d881c
 
 relationship 662195ac-9b67-3561-cca6-a8e76c1cc207
 	isActive: false
-	fromColumn: FactBatches.'Received Date'
+	fromColumn: FactBatch.'Received Date'
 	toColumn: DimDate.Date
 
 relationship 9712b188-7b58-d3ea-fa25-003357180292
 	isActive: false
-	fromColumn: FactBatches.'Requested Due Date'
+	fromColumn: FactBatch.'Requested Due Date'
 	toColumn: DimDate.Date
 
 relationship 56271694-e300-7853-25c3-1c770fee4a4b
 	isActive: false
-	fromColumn: DimInvoices.'Invoice Date'
+	fromColumn: FactInvoice.'Invoice Date'
 	toColumn: DimDate.Date
 
 relationship fd184fdc-c807-49a3-3220-bc6c0886f713
 	isActive: false
-	fromColumn: DimInvoices.'Billing Period End'
+	fromColumn: FactInvoice.'Billing Period End'
 	toColumn: DimDate.Date
 
 relationship 86f9b2ef-db3e-fec3-1a8f-d6a510b683c7
 	isActive: false
-	fromColumn: DimInvoices.'Billing Period Start'
+	fromColumn: FactInvoice.'Billing Period Start'
 	toColumn: DimDate.Date
 
 relationship d8d33874-36dc-b8fe-11c4-567cc65ee2a8
 	isActive: false
-	fromColumn: DimInvoices.'Payment Date'
+	fromColumn: FactInvoice.'Payment Date'
 	toColumn: DimDate.Date
 
 relationship 0bbe8897-1b46-6bb8-b69c-09869ceb17e5
@@ -221,7 +221,7 @@ relationship 0bbe8897-1b46-6bb8-b69c-09869ceb17e5
 
 relationship 6d41f808-17f7-601f-572d-4afaa226108d
 	isActive: false
-	fromColumn: DimSamples.'Sampling Date'
+	fromColumn: FactSample.'Sampling Date'
 	toColumn: DimDate.Date
 
 relationship 20b75d4e-c3b8-23a2-6168-35cf086a46cd

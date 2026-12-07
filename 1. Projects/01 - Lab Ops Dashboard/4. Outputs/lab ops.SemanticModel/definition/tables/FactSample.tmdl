@@ -1,4 +1,4 @@
-table DimSamples
+table FactSample
 	lineageTag: 1b6bb003-9fe1-429a-aeb1-22fc34325012
 
 	column 'Sample ID'
@@ -96,7 +96,7 @@ table DimSamples
 
 		annotation SummarizationSetBy = Automatic
 
-	partition DimSamples = m
+	partition FactSample = m
 		mode: import
 		source =
 				let

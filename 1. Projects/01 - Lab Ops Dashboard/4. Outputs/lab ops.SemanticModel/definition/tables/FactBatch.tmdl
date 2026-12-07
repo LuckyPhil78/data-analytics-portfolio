@@ -1,4 +1,4 @@
-table FactBatches
+table FactBatch
 	lineageTag: e88df88f-8159-4fee-8bb7-ba4009504e55
 
 	column 'Batch ID'
@@ -79,7 +79,7 @@ table FactBatches
 
 		annotation UnderlyingDateTimeDataType = Date
 
-	partition FactBatches = m
+	partition FactBatch = m
 		mode: import
 		source =
 				let
