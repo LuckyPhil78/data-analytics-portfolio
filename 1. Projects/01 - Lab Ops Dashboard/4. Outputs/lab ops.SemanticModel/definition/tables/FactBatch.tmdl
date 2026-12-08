@@ -7,6 +7,8 @@ table FactBatch
 		summarizeBy: none
 		sourceColumn: Batch ID
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Project ID'
@@ -14,6 +16,8 @@ table FactBatch
 		lineageTag: 6e22cd0d-5d9b-4d6e-9087-a06f27841856
 		summarizeBy: none
 		sourceColumn: Project ID
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -23,6 +27,8 @@ table FactBatch
 		summarizeBy: none
 		sourceColumn: Client ID
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Received Date'
@@ -31,6 +37,8 @@ table FactBatch
 		lineageTag: 586d6845-5d4b-4540-b2a4-2da0410bba83
 		summarizeBy: none
 		sourceColumn: Received Date
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -42,6 +50,8 @@ table FactBatch
 		summarizeBy: none
 		sourceColumn: Received By Staff ID
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Purchase Order'
@@ -49,6 +59,8 @@ table FactBatch
 		lineageTag: 6ecd8f0d-0fa3-45cb-b14c-214effc18063
 		summarizeBy: none
 		sourceColumn: Purchase Order
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -58,6 +70,8 @@ table FactBatch
 		summarizeBy: none
 		sourceColumn: Priority
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Batch Status'
@@ -65,6 +79,8 @@ table FactBatch
 		lineageTag: 792f966e-df18-4aa1-bd39-970871c22a29
 		summarizeBy: none
 		sourceColumn: Batch Status
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -75,6 +91,13 @@ table FactBatch
 		summarizeBy: none
 		sourceColumn: Requested Due Date
 
+		variation Variation
+			isDefault
+			relationship: db9d1f8f-1d24-4742-9995-45297bd2c298
+			defaultHierarchy: LocalDateTable_e3a2e0b5-11a2-4220-b010-8ab8d1ffc16e.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -83,14 +106,16 @@ table FactBatch
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("D:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents("C:\Users\lucky\OneDrive\Data+\PowerBI\02. Geotech Firm\Data\Fictional_AS1289_lab_operations.xlsx"), null, true),
 				    tblBatches_Table = Source{[Item="tblBatches",Kind="Table"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(tblBatches_Table,{{"Batch_ID", type text}, {"Project_ID", type text}, {"Client_ID", type text}, {"Received_Date", type date}, {"Received_By_Staff_ID", type text}, {"Purchase_Order", type text}, {"Priority", type text}, {"Batch_Status", type text}, {"Requested_Due_Date", type date}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Received_Date", "Received Date"}, {"Received_By_Staff_ID", "Received By Staff ID"}, {"Purchase_Order", "Purchase Order"}, {"Batch_Status", "Batch Status"}, {"Requested_Due_Date", "Requested Due Date"}, {"Batch_ID", "Batch ID"}, {"Client_ID", "Client ID"}, {"Project_ID", "Project ID"}})
 				in
 				    #"Renamed Columns"
 
+	changedProperty = IsHidden
+
 	annotation PBI_NavigationStepName = Navigation
 
-	annotation PBI_ResultType = Exception
+	annotation PBI_ResultType = Table
 

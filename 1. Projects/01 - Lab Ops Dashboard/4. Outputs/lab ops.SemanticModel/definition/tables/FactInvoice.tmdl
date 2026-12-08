@@ -51,6 +51,11 @@ table FactInvoice
 		summarizeBy: none
 		sourceColumn: Billing Period Start
 
+		variation Variation
+			isDefault
+			relationship: 4f94c9dc-9823-4e82-823c-9623fc413283
+			defaultHierarchy: LocalDateTable_ba938d6e-3205-45cc-a4e4-a1bd11aa81d2.'Date Hierarchy'
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -61,6 +66,11 @@ table FactInvoice
 		lineageTag: 01fe1d8d-572d-4948-b338-c935c3672232
 		summarizeBy: none
 		sourceColumn: Billing Period End
+
+		variation Variation
+			isDefault
+			relationship: d9977ebf-e3c3-45a5-b76c-044d6b53fe49
+			defaultHierarchy: LocalDateTable_d8394e3e-841d-4df4-bfd8-fa9f24b8dad5.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -122,6 +132,11 @@ table FactInvoice
 		summarizeBy: none
 		sourceColumn: Payment Date
 
+		variation Variation
+			isDefault
+			relationship: bda6c53c-03f8-47ed-a0b7-a28006e4367a
+			defaultHierarchy: LocalDateTable_92940569-127f-46db-8b60-2d90872441f1.'Date Hierarchy'
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -130,7 +145,7 @@ table FactInvoice
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("D:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents("C:\Users\lucky\OneDrive\Data+\PowerBI\02. Geotech Firm\Data\Fictional_AS1289_lab_operations.xlsx"), null, true),
 				    tblInvoices_Table = Source{[Item="tblInvoices",Kind="Table"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(tblInvoices_Table,{{"Invoice_ID", type text}, {"Invoice_Number", type text}, {"Client_ID", type text}, {"Project_ID", type text}, {"Invoice_Date", Int64.Type}, {"Billing_Period_Start", Int64.Type}, {"Billing_Period_End", Int64.Type}, {"Invoice_Status", type text}, {"Subtotal_Ex_GST_AUD", type number}, {"GST_Amount_AUD", type number}, {"Total_Inc_GST_AUD", type number}, {"Payment_Status", type text}, {"Payment_Date", Int64.Type}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Invoice_ID", "Invoice ID"}, {"Invoice_Number", "Invoice Number"}, {"Client_ID", "Client ID"}, {"Project_ID", "Project ID"}, {"Invoice_Date", "Invoice Date"}, {"Billing_Period_Start", "Billing Period Start"}}),
@@ -142,5 +157,5 @@ table FactInvoice
 
 	annotation PBI_NavigationStepName = Navigation
 
-	annotation PBI_ResultType = Exception
+	annotation PBI_ResultType = Table
 

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "a306b63ab71ba00715d5",
+  "displayName": "Projects and Clients",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}

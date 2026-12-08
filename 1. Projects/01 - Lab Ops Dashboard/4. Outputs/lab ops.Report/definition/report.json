@@ -11,13 +11,13 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "Frontier",
+      "name": "Frontier5173197320984857.json",
       "reportVersionAtImport": {
         "visual": "2.15.0",
         "report": "3.4.0",
         "page": "2.3.1"
       },
-      "type": "SharedResources"
+      "type": "RegisteredResources"
     }
   },
   "objects": {
@@ -35,6 +35,9 @@
       }
     ]
   },
+  "publicCustomVisuals": [
+    "plumeBasicSlicer7DA15E10126E4C62A508BE9893B439D9"
+  ],
   "resourcePackages": [
     {
       "name": "SharedResources",
@@ -44,10 +47,16 @@
           "name": "Fluent2-CY26SU11",
           "path": "BaseThemes/Fluent2-CY26SU11.json",
           "type": "BaseTheme"
-        },
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
         {
-          "name": "Frontier",
-          "path": "BuiltInThemes/Frontier.json",
+          "name": "Frontier5173197320984857.json",
+          "path": "Frontier5173197320984857.json",
           "type": "CustomTheme"
         }
       ]

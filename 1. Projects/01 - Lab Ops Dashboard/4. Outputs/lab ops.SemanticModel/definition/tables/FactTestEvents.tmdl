@@ -145,7 +145,7 @@ table FactTestEvents
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("D:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents("C:\Users\lucky\OneDrive\Data+\PowerBI\02. Geotech Firm\Data\Fictional_AS1289_lab_operations.xlsx"), null, true),
 				    tblTestEvents_Table = Source{[Item="tblTestEvents",Kind="Table"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(tblTestEvents_Table,{{"Test_Event_ID", type text}, {"Sample_ID", type text}, {"Batch_ID", type text}, {"Project_ID", type text}, {"Method_ID", type text}, {"Requested_Date", Int64.Type}, {"Started_Date", Int64.Type}, {"Completed_Date", Int64.Type}, {"Due_Date", Int64.Type}, {"Technician_ID", type text}, {"Reviewer_ID", type text}, {"Test_Status", type text}, {"Priority", type text}, {"Retest_Flag", type text}, {"Parent_Test_Event_ID", type any}, {"Chargeable_Flag", type text}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Test_Event_ID", "Test Event ID"}, {"Sample_ID", "Sample ID"}, {"Batch_ID", "Batch ID"}, {"Project_ID", "Project ID"}, {"Method_ID", "Method ID"}, {"Requested_Date", "Requested Date"}, {"Started_Date", "Started Date"}, {"Completed_Date", "Completed Date"}, {"Due_Date", "Due Date"}, {"Technician_ID", "Technician ID"}, {"Reviewer_ID", "Reviewer ID"}, {"Test_Status", "Test Status"}, {"Retest_Flag", "Retest Flag"}, {"Parent_Test_Event_ID", "Parent Test Event ID"}, {"Chargeable_Flag", "Chargeable Flag"}}),

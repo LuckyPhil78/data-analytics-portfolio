@@ -72,7 +72,7 @@ table DimTestResults
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("D:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents("C:\Users\lucky\OneDrive\Data+\PowerBI\02. Geotech Firm\Data\Fictional_AS1289_lab_operations.xlsx"), null, true),
 				    tblTestResults_Table = Source{[Item="tblTestResults",Kind="Table"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(tblTestResults_Table,{{"Test_Result_ID", type text}, {"Test_Event_ID", type text}, {"Result_Parameter", type text}, {"Result_Value", type number}, {"Result_Text", type any}, {"Result_Unit", type text}, {"Result_Sequence", Int64.Type}, {"Reportable_Flag", type text}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Test_Result_ID", "Test Result ID"}, {"Test_Event_ID", "Test Event ID"}, {"Result_Parameter", "Result Parameter"}, {"Result_Value", "Result Value"}, {"Result_Text", "Result Text"}, {"Result_Unit", "Result Unit"}, {"Result_Sequence", "Result Sequence"}, {"Reportable_Flag", "Reportable Flag"}})

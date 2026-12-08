@@ -32,6 +32,11 @@ table BridgeStaffCompetency
 		summarizeBy: none
 		sourceColumn: Competent From
 
+		variation Variation
+			isDefault
+			relationship: c50da9ba-ccab-4ec1-bed3-69bb44684365
+			defaultHierarchy: LocalDateTable_43841d35-4ac3-469a-a326-13fcfb3ba252.'Date Hierarchy'
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -42,6 +47,11 @@ table BridgeStaffCompetency
 		lineageTag: 559c0a7c-0b81-41fb-b338-fef0fc0f659d
 		summarizeBy: none
 		sourceColumn: Review or Expiry Date
+
+		variation Variation
+			isDefault
+			relationship: 85b817d6-ad4f-493c-b630-3b3558e90fb1
+			defaultHierarchy: LocalDateTable_e4507776-c54f-4df7-a0e0-ff1597a01d00.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -59,7 +69,7 @@ table BridgeStaffCompetency
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("D:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents("C:\Users\lucky\OneDrive\Data+\PowerBI\02. Geotech Firm\Data\Fictional_AS1289_lab_operations.xlsx"), null, true),
 				    tblCompetency_Table = Source{[Item="tblCompetency",Kind="Table"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(tblCompetency_Table,{{"Staff_ID", type text}, {"Method_ID", type text}, {"Competency_Level", type text}, {"Competent_From", Int64.Type}, {"Review_or_Expiry_Date", Int64.Type}, {"Competency_Status", type text}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Staff_ID", "Staff ID"}, {"Method_ID", "Method ID"}, {"Competency_Level", "Competency Level"}, {"Competent_From", "Competent From"}, {"Review_or_Expiry_Date", "Review or Expiry Date"}}),
@@ -68,9 +78,7 @@ table BridgeStaffCompetency
 				in
 				    #"Renamed Columns1"
 
-	changedProperty = Name
-
 	annotation PBI_NavigationStepName = Navigation
 
-	annotation PBI_ResultType = Exception
+	annotation PBI_ResultType = Table
 

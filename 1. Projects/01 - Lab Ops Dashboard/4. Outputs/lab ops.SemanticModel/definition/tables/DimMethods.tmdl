@@ -62,7 +62,7 @@ table DimMethods
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("D:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents("C:\Users\lucky\OneDrive\Data+\PowerBI\02. Geotech Firm\Data\Fictional_AS1289_lab_operations.xlsx"), null, true),
 				    tblMethods_Table = Source{[Item="tblMethods",Kind="Table"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(tblMethods_Table,{{"Method_ID", type text}, {"Method_Code", type text}, {"Method_Name", type text}, {"Category", type text}, {"Indicative_Equipment", type text}, {"Typical_TAT_Hours", Int64.Type}, {"Status", type text}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Method_ID", "Method ID"}, {"Method_Code", "Method Code"}, {"Method_Name", "Method Name"}, {"Indicative_Equipment", "Indicative Equipment"}, {"Typical_TAT_Hours", "Typical TAT Hours"}})

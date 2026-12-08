@@ -5,7 +5,7 @@ table DimProjectFees
 		dataType: int64
 		formatString: 0
 		lineageTag: efe5c6dd-61cf-496e-9ede-691a93c13188
-		summarizeBy: none
+		summarizeBy: count
 		sourceColumn: Project_Fee_Key
 
 		annotation SummarizationSetBy = Automatic
@@ -32,6 +32,11 @@ table DimProjectFees
 		lineageTag: 32692c92-75dc-4ca2-aca8-5c49f45f9ba5
 		summarizeBy: none
 		sourceColumn: Effective From
+
+		variation Variation
+			isDefault
+			relationship: 44ca8057-fa19-47ea-aea9-32f22fec4de4
+			defaultHierarchy: LocalDateTable_9532211c-77dc-49be-aeb8-095ae6000768.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -114,6 +119,11 @@ table DimProjectFees
 		summarizeBy: none
 		sourceColumn: Cleaned Effective Date To
 
+		variation Variation
+			isDefault
+			relationship: a7c9c384-de50-4320-acb4-e991b56ac2d2
+			defaultHierarchy: LocalDateTable_f48a633e-fcd1-41b3-a96a-9035d3bc1da5.'Date Hierarchy'
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -122,7 +132,7 @@ table DimProjectFees
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("D:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents("C:\Users\lucky\OneDrive\Data+\PowerBI\02. Geotech Firm\Data\Fictional_AS1289_lab_operations.xlsx"), null, true),
 				    tblProjectFees_Table = Source{[Item="tblProjectFees",Kind="Table"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(tblProjectFees_Table,{{"Project_Fee_Key", Int64.Type}, {"Project_ID", type text}, {"Method_ID", type text}, {"Effective_From", Int64.Type}, {"Effective_To", Int64.Type}, {"Pricing_Basis", type text}, {"Discount_Percent", type number}, {"Agreed_Unit_Rate_AUD", type number}, {"Surcharge_Percent", Int64.Type}, {"Is_Current", type text}, {"Agreement_Version", Int64.Type}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Effective_From", "Effective From"}, {"Effective_To", "Effective To"}, {"Pricing_Basis", "Pricing Basis"}, {"Discount_Percent", "Discount Percent"}, {"Agreed_Unit_Rate_AUD", "Agreed Unit Rate AUD"}, {"Surcharge_Percent", "Surcharge Percent"}, {"Is_Current", "Is Current"}, {"Agreement_Version", "Agreement Version"}}),

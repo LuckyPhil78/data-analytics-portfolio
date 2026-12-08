@@ -1,231 +1,216 @@
-relationship AutoDetected_65a347ba-035f-41cb-85bd-1b352afa6847
-	fromColumn: FactBatch.'Client ID'
-	toColumn: DimClients.'Client ID'
-
-relationship 130f3aac-57ab-dbba-6255-add12fb2e9c3
-	fromColumn: FactBatch.'Received By Staff ID'
-	toColumn: DimStaff.'Staff ID'
-
-relationship AutoDetected_fe0d23e0-2aa6-4b15-aa43-d79157a523b1
-	fromColumn: BridgeStaffCompetency.'Staff ID'
-	toColumn: DimStaff.'Staff ID'
-
-relationship AutoDetected_dcf38fa2-bdcf-41be-92e0-008c49639e18
-	fromColumn: FactCalibration.'Equipment ID'
-	toColumn: DimEquipment.'Equipment ID'
-
-relationship AutoDetected_92c6fb52-4319-4f28-864b-1bb3a80579ba
-	fromColumn: FactInvoiceLines.'Batch ID'
-	toColumn: FactBatch.'Batch ID'
-
-relationship AutoDetected_53db320e-1664-49d9-8dc7-c22e250dd69e
-	isActive: false
-	fromColumn: FactInvoiceLines.'Invoice ID'
-	toColumn: FactInvoice.'Invoice ID'
-
-relationship AutoDetected_2c0efbed-30e7-4989-a34c-67398e7cae78
-	fromColumn: DimMethodEquipment.'Equipment ID'
-	toColumn: DimEquipment.'Equipment ID'
-
 relationship a78cfda3-302a-47a4-a4e6-1d02ec79bb1a
 	joinOnDateBehavior: datePartOnly
 	fromColumn: DimProjectFees.'Effective To'
 	toColumn: LocalDateTable_41ae8193-812e-411e-8df4-02eebfe403bd.Date
 
-relationship AutoDetected_bc942fe6-e0e0-47a8-a070-06223d490e0a
-	fromColumn: FactInvoiceLines.'Project Fee Key'
-	toColumn: DimProjectFees.Project_Fee_Key
+relationship 2397985e-dd8c-4eb8-85b1-247e1577f922
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimProjects.'End Date'
+	toColumn: LocalDateTable_77a496ca-7782-4aa7-a361-33902d22a2b1.Date
 
-relationship AutoDetected_3237d22c-4e87-40c5-901e-76e52d267713
-	fromColumn: FactBatch.'Project ID'
-	toColumn: DimProjects.'Project ID'
+relationship e8132d6d-fbfb-41d1-bc6d-25d53a182530
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimProjects.'Start Date'
+	toColumn: LocalDateTable_3d344040-31b2-4192-a1ff-8ce63e545f42.Date
 
-relationship AutoDetected_8fa6234e-ab65-463c-a651-080514bfa96f
-	isActive: false
-	fromColumn: FactInvoiceLines.'Project ID'
-	toColumn: DimProjects.'Project ID'
+relationship bda6c53c-03f8-47ed-a0b7-a28006e4367a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactInvoice.'Payment Date'
+	toColumn: LocalDateTable_92940569-127f-46db-8b60-2d90872441f1.Date
 
-relationship AutoDetected_2822e1ee-1553-4e75-99c5-e2336940d61f
-	fromColumn: FactInvoice.'Project ID'
-	toColumn: DimProjects.'Project ID'
+relationship d9977ebf-e3c3-45a5-b76c-044d6b53fe49
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactInvoice.'Billing Period End'
+	toColumn: LocalDateTable_d8394e3e-841d-4df4-bfd8-fa9f24b8dad5.Date
 
-relationship AutoDetected_c8ff5bb8-80ca-466e-ab11-179065fbe7b8
-	isActive: false
-	fromColumn: DimProjectFees.Project_ID
-	toColumn: DimProjects.'Project ID'
+relationship 4f94c9dc-9823-4e82-823c-9623fc413283
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactInvoice.'Billing Period Start'
+	toColumn: LocalDateTable_ba938d6e-3205-45cc-a4e4-a1bd11aa81d2.Date
 
-relationship AutoDetected_54538b1a-229b-45fe-922c-ed9aa5cdcf73
-	isActive: false
+relationship db9d1f8f-1d24-4742-9995-45297bd2c298
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactBatch.'Requested Due Date'
+	toColumn: LocalDateTable_e3a2e0b5-11a2-4220-b010-8ab8d1ffc16e.Date
+
+relationship a9f69ab0-c693-4c57-b11e-c1cfd2737910
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimStaff.'Leave Date'
+	toColumn: LocalDateTable_3160506e-dd59-4957-872c-ab3b9d0d80b1.Date
+
+relationship 93e1cb9f-2c81-48eb-86ed-fccae98ba468
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimStaff.'Join Date'
+	toColumn: LocalDateTable_4f30a1bd-f36a-402c-9e43-17e949ecd3c2.Date
+
+relationship a7c9c384-de50-4320-acb4-e991b56ac2d2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimProjectFees.'Cleaned Effective Date To'
+	toColumn: LocalDateTable_f48a633e-fcd1-41b3-a96a-9035d3bc1da5.Date
+
+relationship 44ca8057-fa19-47ea-aea9-32f22fec4de4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimProjectFees.'Effective From'
+	toColumn: LocalDateTable_9532211c-77dc-49be-aeb8-095ae6000768.Date
+
+relationship 85b817d6-ad4f-493c-b630-3b3558e90fb1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: BridgeStaffCompetency.'Review or Expiry Date'
+	toColumn: LocalDateTable_e4507776-c54f-4df7-a0e0-ff1597a01d00.Date
+
+relationship c50da9ba-ccab-4ec1-bed3-69bb44684365
+	joinOnDateBehavior: datePartOnly
+	fromColumn: BridgeStaffCompetency.'Competent From'
+	toColumn: LocalDateTable_43841d35-4ac3-469a-a326-13fcfb3ba252.Date
+
+relationship 43216ce2-9d06-4616-b9ac-d6ce32d35930
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimStdFees.'Effective From'
+	toColumn: LocalDateTable_9fc6871c-a733-4210-a6c1-4865b349e7c8.Date
+
+relationship 9b55a2f0-736c-4606-bb20-503b88b8c8e5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimStdFees.'Effective To'
+	toColumn: LocalDateTable_a9c9d93c-65a3-43a4-9612-55cb5ad4f028.Date
+
+relationship 80a81c28-7ab1-4bd4-a950-67c47c688fbf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimEquipment.'Acquired Date'
+	toColumn: LocalDateTable_9497d9ea-336a-481c-8c7e-b215a6dbeb80.Date
+
+relationship b89f1842-a9b4-419e-90ba-251e7810fbd8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimStdFees.'Cleaned Effective Date'
+	toColumn: LocalDateTable_dd9d1a25-9114-44c2-8396-c16bf22923f6.Date
+
+relationship 21d023d0-bf29-87e0-1d9f-9e7c546ded7b
 	fromColumn: DimProjects.'Client ID'
 	toColumn: DimClients.'Client ID'
 
-relationship AutoDetected_a16fe5b0-3fb9-450f-a926-ab7f1bc0ffb5
-	fromColumn: FactSample.'Batch ID'
-	toColumn: FactBatch.'Batch ID'
+relationship 2e3bd44b-b6e3-cde0-1e70-f83e634b747b
+	fromColumn: FactBatch.'Project ID'
+	toColumn: DimProjects.'Project ID'
 
-relationship AutoDetected_30093d7c-c95b-4790-a8a7-209a108fce02
-	isActive: false
+relationship d04fe45c-f3e5-2d35-4d50-ade0faa05849
 	fromColumn: FactSample.'Project ID'
 	toColumn: DimProjects.'Project ID'
 
-relationship AutoDetected_dc58de01-a695-4142-8b63-7bde6f59dd1e
-	fromColumn: FactInvoiceLines.'Fee Schedule Key'
-	toColumn: DimStdFees.'Fee Schedule Key'
+relationship c1e1f928-3bf6-8aaa-f5b3-4238303d0db7
+	fromColumn: FactTestEvents.'Project ID'
+	toColumn: DimProjects.'Project ID'
 
-relationship AutoDetected_4c24875b-a033-4c21-9900-73b32429f258
-	fromColumn: DimTestResults.'Test Event ID'
-	toColumn: FactTestEvents.'Test Event ID'
+relationship 20a10d8d-a1c0-bbd3-cdca-2b08ddfb7adf
+	fromColumn: FactInvoice.'Project ID'
+	toColumn: DimProjects.'Project ID'
 
-relationship AutoDetected_9357d43e-5086-448f-925f-9c1b5d237317
-	fromColumn: DimTestResults.'Test Event ID'
-	toColumn: FactInvoiceLines.'Test Event ID'
+relationship f9aeb3c4-2067-5fe3-d048-484d52b79670
+	fromColumn: FactInvoiceLines.'Project ID'
+	toColumn: DimProjects.'Project ID'
 
-relationship AutoDetected_b477dbfc-3178-418e-a9b5-c2d8b4035686
-	fromColumn: BridgeStaffCompetency.'Method ID'
-	toColumn: DimMethods.'Method ID'
+relationship 8102490b-f379-3f13-a086-4ee72f4734c3
+	fromColumn: DimProjectFees.Project_ID
+	toColumn: DimProjects.'Project ID'
 
-relationship AutoDetected_07932f8b-dd49-44fe-ac0f-0e808bb157d4
-	fromColumn: DimMethodEquipment.'Method ID'
-	toColumn: DimMethods.'Method ID'
-
-relationship AutoDetected_45851e7f-8c30-4fb1-a7ad-398774ca7b7a
-	fromColumn: DimProjectFees.Method_ID
-	toColumn: DimMethods.'Method ID'
-
-relationship AutoDetected_5249314a-54bd-4890-8656-98e68086d02c
-	isActive: false
-	fromColumn: DimStdFees.'Method ID'
-	toColumn: DimMethods.'Method ID'
-
-relationship AutoDetected_d7c015fd-5b10-40cb-b1b9-5f338869a496
-	isActive: false
+relationship b3db16f6-7034-d2a9-4713-c4b58dbe9f0d
 	fromColumn: FactTestEvents.'Method ID'
 	toColumn: DimMethods.'Method ID'
 
-relationship 35caba75-11dd-3a58-8453-833ea6b0462c
-	fromColumn: DimEquipment.'Acquired Date'
-	toColumn: DimDate.Date
+relationship 972fe64d-c20f-f9ae-2c64-23dfa70261a6
+	fromColumn: DimStdFees.'Method ID'
+	toColumn: DimMethods.'Method ID'
 
-relationship 53f9306a-432d-d922-f449-ff7a27c2de16
+relationship b3607193-0bf1-ae15-c2bb-099714135965
+	fromColumn: BridgeStaffCompetency.'Method ID'
+	toColumn: DimMethods.'Method ID'
+
+relationship 6d63635f-6d0e-7338-ab35-798160b5a707
+	fromColumn: BridgeMethodEquipment.'Method ID'
+	toColumn: DimMethods.'Method ID'
+
+relationship 4ce604cc-a6cb-4009-35f0-821af5e2aebf
+	fromColumn: FactCalibration.'Equipment ID'
+	toColumn: DimEquipment.'Equipment ID'
+
+relationship 4bb900c4-72be-a7a6-bc56-5027254daa9d
+	fromColumn: BridgeMethodEquipment.'Equipment ID'
+	toColumn: DimEquipment.'Equipment ID'
+
+relationship 2bd4106b-804c-fa8b-984f-fb1f54f57d45
+	fromColumn: BridgeStaffCompetency.'Staff ID'
+	toColumn: DimStaff.'Staff ID'
+
+relationship df259f02-f901-7c86-198c-957148ef7f6b
+	fromColumn: FactTestEvents.'Technician ID'
+	toColumn: DimStaff.'Staff ID'
+
+relationship ccf7e89f-9b09-25e8-a944-f6d354f10293
 	isActive: false
-	fromColumn: FactCalibration.'Calibration Date'
-	toColumn: DimDate.Date
+	fromColumn: FactTestEvents.'Reviewer ID'
+	toColumn: DimStaff.'Staff ID'
 
-relationship f590cbd3-554e-6ef3-9dca-4afe27f8b739
+relationship ae7865b1-d54e-dff7-f1fb-1562691a21c7
+	fromColumn: FactBatch.'Received By Staff ID'
+	toColumn: DimStaff.'Staff ID'
+
+relationship 06a0d67b-0da5-8eb2-f8a2-03a7795d4d92
 	isActive: false
-	fromColumn: FactCalibration.'Next Due Date'
-	toColumn: DimDate.Date
+	fromColumn: DimProjects.'Project Manager ID'
+	toColumn: DimStaff.'Staff ID'
 
-relationship 5e0939b8-6c40-ffdb-ee7c-f5b936ab2d2b
-	fromColumn: BridgeStaffCompetency.'Competent From'
-	toColumn: DimDate.Date
+relationship 82e3d32a-fbec-68a7-1b80-c8dc3a26d63d
+	fromColumn: FactInvoiceLines.'Fee Schedule Key'
+	toColumn: DimStdFees.'Fee Schedule Key'
 
-relationship 45953b46-f520-2ae9-c7ef-d2a373ae4d62
+relationship 6334bdd5-5aaa-bbeb-f937-2a0bff1de483
 	isActive: false
-	fromColumn: BridgeStaffCompetency.'Review or Expiry Date'
+	fromColumn: FactInvoiceLines.'Project Fee Key'
+	toColumn: DimProjectFees.Project_Fee_Key
+
+relationship fbac1064-541c-c703-a96d-9f1c66ba4f9b
+	fromColumn: DimTestResults.'Test Event ID'
+	toColumn: FactTestEvents.'Test Event ID'
+
+relationship 97d2ad96-dfd8-70e3-f21a-544d9a547c5c
+	fromColumn: FactBatch.'Received Date'
 	toColumn: DimDate.Date
 
-relationship 1e72fcf1-71ef-5735-3277-c759d5d70679
-	isActive: false
-	fromColumn: DimStaff.'Join Date'
+relationship 4d246a03-2dd7-5084-5a84-43943915bfc5
+	fromColumn: FactSample.'Sampling Date'
 	toColumn: DimDate.Date
 
-relationship f933b3b7-71c9-6664-8e78-204db4284a28
-	isActive: false
-	fromColumn: DimStaff.'Leave Date'
-	toColumn: DimDate.Date
-
-relationship 85645dff-79a6-000c-2477-1163428c145e
-	isActive: false
+relationship b6038602-0c4c-fe54-7d5a-bb33f644d9a0
 	fromColumn: FactTestEvents.'Completed Date'
 	toColumn: DimDate.Date
 
-relationship ade4513e-a72e-6a1d-05c1-37c98e4eaaff
-	isActive: false
-	fromColumn: FactTestEvents.'Due Date'
-	toColumn: DimDate.Date
-
-relationship d5aba1c3-bd1d-b94c-d797-b447605f01ba
+relationship d605df8e-f649-3845-90ef-b709d6216c9d
 	isActive: false
 	fromColumn: FactTestEvents.'Requested Date'
 	toColumn: DimDate.Date
 
-relationship 200757e5-cd6e-493a-6ad1-a3be83197ac4
+relationship 405117b5-fc3c-c06d-3b3c-22f47992ffb1
 	isActive: false
 	fromColumn: FactTestEvents.'Started Date'
 	toColumn: DimDate.Date
 
-relationship 29d6b9b8-d115-6d48-6875-7ff2cc210133
+relationship 22aa7b41-9908-b97f-6b95-78ce8c1cb2d9
 	isActive: false
-	fromColumn: DimStdFees.'Cleaned Effective Date'
+	fromColumn: FactTestEvents.'Due Date'
 	toColumn: DimDate.Date
 
-relationship c3789fec-3c92-bd80-0e7f-4d505e80e41d
-	fromColumn: DimStdFees.'Effective From'
+relationship 14400253-2e4d-ad3b-94c2-64fe09b765a1
+	fromColumn: FactCalibration.'Calibration Date'
 	toColumn: DimDate.Date
 
-relationship 73f05a6c-9101-43ea-b7e1-428bd54a1f7f
+relationship 24f99381-fce4-03ee-7636-beb404c05900
 	isActive: false
-	fromColumn: DimProjectFees.'Cleaned Effective Date To'
+	fromColumn: FactCalibration.'Next Due Date'
 	toColumn: DimDate.Date
 
-relationship bf09d2b8-c1f8-0d29-1c3c-49949b61334b
-	isActive: false
-	fromColumn: DimProjectFees.'Effective From'
-	toColumn: DimDate.Date
-
-relationship 5098b05e-74b0-fc53-dc4d-908383ae4820
-	isActive: false
-	fromColumn: DimProjects.'Start Date'
-	toColumn: DimDate.Date
-
-relationship 94688886-6d1c-3fe7-d97b-03e6f91d881c
-	isActive: false
-	fromColumn: DimProjects.'End Date'
-	toColumn: DimDate.Date
-
-relationship 662195ac-9b67-3561-cca6-a8e76c1cc207
-	isActive: false
-	fromColumn: FactBatch.'Received Date'
-	toColumn: DimDate.Date
-
-relationship 9712b188-7b58-d3ea-fa25-003357180292
-	isActive: false
-	fromColumn: FactBatch.'Requested Due Date'
-	toColumn: DimDate.Date
-
-relationship 56271694-e300-7853-25c3-1c770fee4a4b
-	isActive: false
+relationship b2a646a6-a52e-e464-c763-38dba3ece05f
 	fromColumn: FactInvoice.'Invoice Date'
 	toColumn: DimDate.Date
 
-relationship fd184fdc-c807-49a3-3220-bc6c0886f713
-	isActive: false
-	fromColumn: FactInvoice.'Billing Period End'
-	toColumn: DimDate.Date
-
-relationship 86f9b2ef-db3e-fec3-1a8f-d6a510b683c7
-	isActive: false
-	fromColumn: FactInvoice.'Billing Period Start'
-	toColumn: DimDate.Date
-
-relationship d8d33874-36dc-b8fe-11c4-567cc65ee2a8
-	isActive: false
-	fromColumn: FactInvoice.'Payment Date'
-	toColumn: DimDate.Date
-
-relationship 0bbe8897-1b46-6bb8-b69c-09869ceb17e5
-	isActive: false
+relationship a8ee5a3f-4183-c593-988e-4dac5aea0392
 	fromColumn: FactInvoiceLines.'Charge Date'
-	toColumn: DimDate.Date
-
-relationship 6d41f808-17f7-601f-572d-4afaa226108d
-	isActive: false
-	fromColumn: FactSample.'Sampling Date'
-	toColumn: DimDate.Date
-
-relationship 20b75d4e-c3b8-23a2-6168-35cf086a46cd
-	isActive: false
-	fromColumn: DimStdFees.'Effective To'
 	toColumn: DimDate.Date
 

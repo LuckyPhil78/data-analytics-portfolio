@@ -40,6 +40,11 @@ table DimStaff
 		summarizeBy: none
 		sourceColumn: Join Date
 
+		variation Variation
+			isDefault
+			relationship: 93e1cb9f-2c81-48eb-86ed-fccae98ba468
+			defaultHierarchy: LocalDateTable_4f30a1bd-f36a-402c-9e43-17e949ecd3c2.'Date Hierarchy'
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -50,6 +55,11 @@ table DimStaff
 		lineageTag: 2bb8e5d2-24c2-4367-b3a2-c5c259c37cb3
 		summarizeBy: none
 		sourceColumn: Leave Date
+
+		variation Variation
+			isDefault
+			relationship: a9f69ab0-c693-4c57-b11e-c1cfd2737910
+			defaultHierarchy: LocalDateTable_3160506e-dd59-4957-872c-ab3b9d0d80b1.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -85,7 +95,7 @@ table DimStaff
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("D:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents("C:\Users\lucky\OneDrive\Data+\PowerBI\02. Geotech Firm\Data\Fictional_AS1289_lab_operations.xlsx"), null, true),
 				    tblStaff_Table = Source{[Item="tblStaff",Kind="Table"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(tblStaff_Table,{{"Staff_ID", type text}, {"First_Name", type text}, {"Last_Name", type text}, {"Role", type text}, {"Join_Date", Int64.Type}, {"Leave_Date", type date}, {"Employment_Status", type text}, {"FTE", type number}, {"Work_Area", type text}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Employment_Status", "Employment Status"}, {"First_Name", "First Name"}, {"Join_Date", "Join Date"}, {"Last_Name", "Last Name"}, {"Leave_Date", "Leave Date"}, {"Staff_ID", "Staff ID"}, {"Work_Area", "Work Area"}}),

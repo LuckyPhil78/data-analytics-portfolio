@@ -37,7 +37,7 @@ table DimClients
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("D:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents("C:\Users\lucky\OneDrive\Data+\PowerBI\02. Geotech Firm\Data\Fictional_AS1289_lab_operations.xlsx"), null, true),
 				    tblClients_Table = Source{[Item="tblClients",Kind="Table"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(tblClients_Table,{{"Client_ID", type text}, {"Client_Name", type text}, {"Client_Type", type text}, {"State_Territory", type text}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Client_ID", "Client ID"}, {"Client_Name", "Client Name"}, {"Client_Type", "Client Type"}, {"State_Territory", "State Territory"}})
@@ -46,5 +46,5 @@ table DimClients
 
 	annotation PBI_NavigationStepName = Navigation
 
-	annotation PBI_ResultType = Exception
+	annotation PBI_ResultType = Table
 

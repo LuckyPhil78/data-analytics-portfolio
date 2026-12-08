@@ -266,10 +266,11 @@ table MeasuresTable
 			    [Revenue Ex GST],
 			    DISTINCTCOUNT ( FactInvoiceLines[Test Event ID] )
 			)
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
 		displayFolder: 05 - Commercial
 		lineageTag: 1e5e2c7e-ab2c-405b-b103-d1e92b001bff
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
 
 	measure Invoices =
 			
@@ -280,9 +281,10 @@ table MeasuresTable
 	measure 'Average Invoice Value' =
 			
 			AVERAGE ( FactInvoice[Subtotal Ex GST_AUD])
+		formatString: \$#,0.0;-\$#,0.0;\$#,0.0
 		lineageTag: c3eda786-d72a-4322-ab99-210e85339c45
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
 
 	measure 'Unbilled Tests' =
 			
@@ -294,7 +296,10 @@ table MeasuresTable
 			    )
 			
 			VAR BilledTests =
-			    VALUES ( FactInvoiceLines[Test Event ID] )
+			    CALCULATETABLE (
+			        VALUES ( FactInvoiceLines[Test Event ID] ),
+			        REMOVEFILTERS ( DimDate )
+			    )
 			
 			RETURN
 			    COUNTROWS (
@@ -303,7 +308,7 @@ table MeasuresTable
 			            BilledTests
 			        )
 			    )
-		formatString: 0
+		formatString: #,0
 		displayFolder: 05 - Commercial
 		lineageTag: 2a104112-c240-4438-b9e5-d89a9b41c91b
 
@@ -436,9 +441,10 @@ table MeasuresTable
 			
 			[Revenue Ex GST]
 			    - [Revenue Ex GST PY]
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
 		lineageTag: 90c27a66-2dc3-4fa2-8030-cb3409424ff5
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
 
 	measure 'Revenue YoY %' =
 			
@@ -472,6 +478,80 @@ table MeasuresTable
 		lineageTag: aedc0722-b0a5-43e1-bb69-42ab7db8d14a
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Debug - Completed Chargeable Tests' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( FactTestEvents[Test Event ID] ),
+			    FactTestEvents[Test Status] = "Completed",
+			    FactTestEvents[Chargeable Flag] = "Yes",
+			    NOT ISBLANK ( FactTestEvents[Test Event ID] )
+			)
+		formatString: 0
+		lineageTag: 472359ca-e134-4bc9-9ea1-e8d992a3ef2b
+
+	measure 'Debug - Test Event Rows' =
+			
+			COUNTROWS ( FactTestEvents )
+		formatString: 0
+		lineageTag: 16579762-e20a-48bf-a36d-21420ef304b8
+
+	measure 'Debug - Billed Test IDs' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( FactInvoiceLines[Test Event ID] ),
+			    NOT ISBLANK ( FactInvoiceLines[Test Event ID] )
+			)
+		formatString: 0
+		lineageTag: e2516636-e33a-4ce8-8189-764d3c05944d
+
+	measure 'Debug - Billed Chargeable Tests' =
+			
+			VAR ChargeableTests =
+			    CALCULATETABLE (
+			        VALUES ( FactTestEvents[Test Event ID] ),
+			        FactTestEvents[Test Status] = "Completed",
+			        FactTestEvents[Chargeable Flag] = "Yes",
+			        NOT ISBLANK ( FactTestEvents[Test Event ID] )
+			    )
+			
+			VAR BilledTests =
+			    CALCULATETABLE (
+			        VALUES ( FactInvoiceLines[Test Event ID] ),
+			        NOT ISBLANK ( FactInvoiceLines[Test Event ID] )
+			    )
+			
+			RETURN
+			    COUNTROWS (
+			        INTERSECT (
+			            ChargeableTests,
+			            BilledTests
+			        )
+			    )
+		formatString: 0
+		lineageTag: 8ebab829-34d3-4c4d-baeb-5a244fc38c37
+
+	measure 'Completed Chargeable Tests' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( FactTestEvents[Test Event ID] ),
+			    FactTestEvents[Test Status] = "Completed",
+			    FactTestEvents[Chargeable Flag] = "Yes"
+			)
+		formatString: 0
+		lineageTag: 45603115-8e2f-4624-b8b5-946e06a82d40
+
+	measure 'Debug - Selected Clients' =
+			
+			COUNTROWS ( VALUES ( DimClients[Client ID] ) )
+		formatString: 0
+		lineageTag: 1abaec75-b3ec-40d0-bdfc-d1a39638d9e5
+
+	measure 'Debug - Projects' =
+			
+			DISTINCTCOUNT ( DimProjects[Project ID] )
+		formatString: 0
+		lineageTag: fbd5d4b3-a0ba-4c62-91b2-32731eb5475a
 
 	column Column
 		formatString: 0

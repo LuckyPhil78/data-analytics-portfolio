@@ -4,14 +4,14 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 1184,
-        "y": 600
+        "x": 0,
+        "y": 0
       },
       "nodes": [
         {
           "location": {
-            "x": 1137.6653405417374,
-            "y": 276.50544286297463
+            "x": 567.66324502648081,
+            "y": 1193.5574716658
           },
           "nodeIndex": "DimStaff",
           "nodeLineageTag": "d6d62203-7fd5-4b9e-8225-f58be4521994",
@@ -19,12 +19,12 @@
             "height": 296,
             "width": 234
           },
-          "zIndex": 13
+          "zIndex": 11
         },
         {
           "location": {
-            "x": 534.20682699476538,
-            "y": 523.04117000481506
+            "x": 507.25234669178167,
+            "y": -41.531582828320552
           },
           "nodeIndex": "FactCalibration",
           "nodeLineageTag": "041755a0-627b-42cc-81b1-a4d07aaefd39",
@@ -32,12 +32,12 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 15
+          "zIndex": 13
         },
         {
           "location": {
-            "x": 1861.0486446984528,
-            "y": 1306.964986930021
+            "x": 1836.8042475514853,
+            "y": 589.65650361273424
           },
           "nodeIndex": "DimClients",
           "nodeLineageTag": "39d7a6bc-e8e2-49ce-a754-dd432a81f5ef",
@@ -45,12 +45,12 @@
             "height": 176,
             "width": 234
           },
-          "zIndex": 10
+          "zIndex": 9
         },
         {
           "location": {
-            "x": 277.98320655897362,
-            "y": 880.22455587737886
+            "x": 202.36405083073453,
+            "y": 31.9682103079208
           },
           "nodeIndex": "DimEquipment",
           "nodeLineageTag": "b4b0f13e-0c0f-469e-869d-6052dbef6607",
@@ -58,12 +58,12 @@
             "height": 296,
             "width": 234
           },
-          "zIndex": 12
+          "zIndex": 10
         },
         {
           "location": {
-            "x": 1429.6040150868439,
-            "y": 1059.8065811770452
+            "x": 1143.1174165085549,
+            "y": -41.417134630743476
           },
           "nodeIndex": "FactInvoiceLines",
           "nodeLineageTag": "bd4dd1f3-fb18-422c-9208-a102eba979e8",
@@ -71,15 +71,28 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 14
+          "zIndex": 12
         },
         {
           "location": {
-            "x": 1039.3211842277883,
-            "y": 1625.1979807148662
+            "x": 1668.8524113604894,
+            "y": -50
           },
           "nodeIndex": "DimProjectFees",
           "nodeLineageTag": "82699808-3325-4e9e-aff4-f611ed471d0c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 586.9510488927823,
+            "y": 315.6925208145467
+          },
+          "nodeIndex": "DimStdFees",
+          "nodeLineageTag": "9def3cec-964d-484e-a4b3-8cdccfdc00c7",
           "size": {
             "height": 300,
             "width": 234
@@ -88,21 +101,8 @@
         },
         {
           "location": {
-            "x": 872.91158727504751,
-            "y": 1987.6295883430437
-          },
-          "nodeIndex": "DimStdFees",
-          "nodeLineageTag": "9def3cec-964d-484e-a4b3-8cdccfdc00c7",
-          "size": {
-            "height": 300,
-            "width": 234
-          },
-          "zIndex": 9
-        },
-        {
-          "location": {
-            "x": 1263.9990154408547,
-            "y": -50
+            "x": 854.90393352719832,
+            "y": 1091.1648107048838
           },
           "nodeIndex": "DimTestResults",
           "nodeLineageTag": "07557d2c-abf5-4430-8163-8c099028444e",
@@ -110,12 +110,12 @@
             "height": 272,
             "width": 234
           },
-          "zIndex": 6
+          "zIndex": 5
         },
         {
           "location": {
-            "x": 564.57391861849646,
-            "y": 963.88832554134842
+            "x": 297.00743907618312,
+            "y": 591.01998659436072
           },
           "nodeIndex": "DimMethods",
           "nodeLineageTag": "d40381cb-0168-43b7-987a-87ef2e6271be",
@@ -123,39 +123,15 @@
             "height": 248,
             "width": 234
           },
-          "zIndex": 7
+          "zIndex": 6
         },
         {
           "location": {
-            "x": 853.83809378679462,
-            "y": 930.80931462103717
+            "x": 876.06755569180677,
+            "y": 315.78706490539537
           },
           "nodeIndex": "DimDate",
           "nodeLineageTag": "8f746e8d-0020-45c0-94f6-d17010e29aea",
-          "size": {
-            "height": 300,
-            "width": 234
-          },
-          "zIndex": 16
-        },
-        {
-          "location": {
-            "x": 50,
-            "y": 1231.908216688963
-          },
-          "nodeIndex": "DimMethodEquipment",
-          "size": {
-            "height": 152,
-            "width": 234
-          },
-          "zIndex": 5
-        },
-        {
-          "location": {
-            "x": 1141.2959847457805,
-            "y": 1269.2278884912678
-          },
-          "nodeIndex": "DimProjects",
           "size": {
             "height": 300,
             "width": 234
@@ -164,22 +140,37 @@
         },
         {
           "location": {
-            "x": 1427.9389934985211,
-            "y": 707.87732324083413
+            "x": 1258.3049375966084,
+            "y": 315.83079995655169
+          },
+          "nodeIndex": "DimProjects",
+          "nodeLineageTag": "c42e39fe-881a-4517-ab2f-bbc258b7621d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 1063.9661006212677,
+            "y": 672.98282406415342
           },
           "nodeIndex": "FactBatch",
+          "nodeLineageTag": "e88df88f-8159-4fee-8bb7-ba4009504e55",
           "size": {
             "height": 296,
             "width": 234
           },
-          "zIndex": 1
+          "zIndex": 18
         },
         {
           "location": {
-            "x": 750.31897101074514,
-            "y": 1630.634139371356
+            "x": 856.11039819000325,
+            "y": -43.699612364684981
           },
           "nodeIndex": "FactInvoice",
+          "nodeLineageTag": "3dc846e5-4b2a-4114-8d09-29729384d625",
           "size": {
             "height": 300,
             "width": 234
@@ -188,10 +179,11 @@
         },
         {
           "location": {
-            "x": 1571.1413605295102,
-            "y": 1493.2293664293534
+            "x": 1546.8746311957971,
+            "y": 307.28412228068589
           },
           "nodeIndex": "FactSample",
+          "nodeLineageTag": "1b6bb003-9fe1-429a-aeb1-22fc34325012",
           "size": {
             "height": 300,
             "width": 234
@@ -200,43 +192,57 @@
         },
         {
           "location": {
-            "x": 1140.6539626827002,
-            "y": 627.44840757867837
+            "x": 774.35799536444881,
+            "y": 673.034339616283
           },
           "nodeIndex": "FactTestEvents",
+          "nodeLineageTag": "a13171cc-4e78-4e95-a297-ecd4827e3b03",
           "size": {
             "height": 300,
             "width": 234
           },
-          "zIndex": 4
+          "zIndex": 16
         },
         {
           "location": {
-            "x": 2102.0486446984532,
-            "y": 930.814794171522
+            "x": 1512.8290784025824,
+            "y": 929.09105786109626
           },
           "nodeIndex": "MeasuresTable",
+          "nodeLineageTag": "771d2ff7-bef9-4a09-a31b-4a824dc2227b",
           "size": {
-            "height": 248,
+            "height": 300,
             "width": 234
           },
-          "zIndex": 18
+          "zIndex": 15
         },
         {
           "location": {
-            "x": 848.94355104151259,
-            "y": 595.84346037273963
+            "x": 484.33997442972736,
+            "y": 917.0716077945707
           },
           "nodeIndex": "BridgeStaffCompetency",
           "size": {
             "height": 224,
             "width": 234
           },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 383.7242135761212
+          },
+          "nodeIndex": "BridgeMethodEquipment",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
           "zIndex": 0
         }
       ],
       "name": "All tables",
-      "zoomValue": 100,
+      "zoomValue": 49.464566751418552,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

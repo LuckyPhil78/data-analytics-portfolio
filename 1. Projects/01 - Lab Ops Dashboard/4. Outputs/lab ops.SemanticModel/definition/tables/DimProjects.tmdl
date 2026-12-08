@@ -40,6 +40,11 @@ table DimProjects
 		summarizeBy: none
 		sourceColumn: Start Date
 
+		variation Variation
+			isDefault
+			relationship: e8132d6d-fbfb-41d1-bc6d-25d53a182530
+			defaultHierarchy: LocalDateTable_3d344040-31b2-4192-a1ff-8ce63e545f42.'Date Hierarchy'
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -50,6 +55,11 @@ table DimProjects
 		lineageTag: f1a30a34-de85-4234-9e57-e8edb962758f
 		summarizeBy: none
 		sourceColumn: End Date
+
+		variation Variation
+			isDefault
+			relationship: 2397985e-dd8c-4eb8-85b1-247e1577f922
+			defaultHierarchy: LocalDateTable_77a496ca-7782-4aa7-a361-33902d22a2b1.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -95,7 +105,7 @@ table DimProjects
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("D:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents("C:\Users\lucky\OneDrive\Data+\PowerBI\02. Geotech Firm\Data\Fictional_AS1289_lab_operations.xlsx"), null, true),
 				    tblProjects_Table = Source{[Item="tblProjects",Kind="Table"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(tblProjects_Table,{{"Project_ID", type text}, {"Client_ID", type text}, {"Project_Name", type text}, {"Project_Type", type text}, {"Start_Date", Int64.Type}, {"End_Date", Int64.Type}, {"Latitude", type number}, {"Longitude", type number}, {"Project_Status", type text}, {"Project_Manager_ID", type text}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Project_ID", "Project ID"}, {"Client_ID", "Client ID"}, {"Project_Name", "Project Name"}, {"Project_Type", "Project Type"}}),
@@ -106,9 +116,7 @@ table DimProjects
 				in
 				    #"Renamed Columns2"
 
-	changedProperty = Name
-
 	annotation PBI_NavigationStepName = Navigation
 
-	annotation PBI_ResultType = Exception
+	annotation PBI_ResultType = Table
 

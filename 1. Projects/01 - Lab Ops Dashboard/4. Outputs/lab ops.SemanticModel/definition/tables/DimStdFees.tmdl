@@ -41,6 +41,11 @@ table DimStdFees
 		summarizeBy: none
 		sourceColumn: Effective From
 
+		variation Variation
+			isDefault
+			relationship: 43216ce2-9d06-4616-b9ac-d6ce32d35930
+			defaultHierarchy: LocalDateTable_9fc6871c-a733-4210-a6c1-4865b349e7c8.'Date Hierarchy'
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -51,6 +56,11 @@ table DimStdFees
 		lineageTag: 6b11104a-4baf-44a5-b43f-69b8e4b4787b
 		summarizeBy: none
 		sourceColumn: Effective To
+
+		variation Variation
+			isDefault
+			relationship: 9b55a2f0-736c-4606-bb20-503b88b8c8e5
+			defaultHierarchy: LocalDateTable_a9c9d93c-65a3-43a4-9612-55cb5ad4f028.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -106,6 +116,11 @@ table DimStdFees
 		summarizeBy: none
 		sourceColumn: Cleaned Effective Date
 
+		variation Variation
+			isDefault
+			relationship: b89f1842-a9b4-419e-90ba-251e7810fbd8
+			defaultHierarchy: LocalDateTable_dd9d1a25-9114-44c2-8396-c16bf22923f6.'Date Hierarchy'
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -114,7 +129,7 @@ table DimStdFees
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("D:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents("C:\Users\lucky\OneDrive\Data+\PowerBI\02. Geotech Firm\Data\Fictional_AS1289_lab_operations.xlsx"), null, true),
 				    tblStdFees_Table = Source{[Item="tblStdFees",Kind="Table"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(tblStdFees_Table,{{"Fee_Schedule_Key", Int64.Type}, {"Fee_Code", type text}, {"Method_ID", type text}, {"Fee_Description", type text}, {"Effective_From", type date}, {"Effective_To", type date}, {"Base_Unit_Fee_AUD", type number}, {"Billing_Unit", type text}, {"Tax_Code", type text}, {"Is_Current", type text}, {"Fee_Version", Int64.Type}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Fee_Schedule_Key", "Fee Schedule Key"}, {"Fee_Code", "Fee Code"}, {"Method_ID", "Method ID"}, {"Fee_Description", "Fee Description"}, {"Effective_From", "Effective From"}, {"Effective_To", "Effective To"}, {"Base_Unit_Fee_AUD", "Base Unit Fee AUD"}, {"Billing_Unit", "Billing Unit"}, {"Tax_Code", "Tax Code"}, {"Is_Current", "Is Current"}, {"Fee_Version", "Fee Version"}}),
@@ -125,5 +140,5 @@ table DimStdFees
 
 	annotation PBI_NavigationStepName = Navigation
 
-	annotation PBI_ResultType = Exception
+	annotation PBI_ResultType = Table
 

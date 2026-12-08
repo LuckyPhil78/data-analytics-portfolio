@@ -40,6 +40,11 @@ table DimEquipment
 		summarizeBy: none
 		sourceColumn: Acquired Date
 
+		variation Variation
+			isDefault
+			relationship: 80a81c28-7ab1-4bd4-a950-67c47c688fbf
+			defaultHierarchy: LocalDateTable_9497d9ea-336a-481c-8c7e-b215a6dbeb80.'Date Hierarchy'
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -81,7 +86,7 @@ table DimEquipment
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("D:\Repos\data-analytics-portfolio\1. Projects\01 - Lab Ops Dashboard\1. Data\raw\Fictional_AS1289_lab_operations.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents("C:\Users\lucky\OneDrive\Data+\PowerBI\02. Geotech Firm\Data\Fictional_AS1289_lab_operations.xlsx"), null, true),
 				    tblEquipment_Table = Source{[Item="tblEquipment",Kind="Table"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(tblEquipment_Table,{{"Equipment_ID", type text}, {"Equipment_Type", type text}, {"Category", type text}, {"Serial_Number", type text}, {"Acquired_Date", Int64.Type}, {"Location", type text}, {"Equipment_Status", type text}, {"Calibration_Interval_Months", Int64.Type}, {"Control_Type", type text}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Equipment_ID", "Equipment ID"}, {"Equipment_Type", "Equipment Type"}, {"Serial_Number", "Serial Number"}, {"Acquired_Date", "Acquired Date"}, {"Equipment_Status", "Equipment Status"}, {"Calibration_Interval_Months", "Calibration Interval Months"}, {"Control_Type", "Control Type"}}),
@@ -91,5 +96,5 @@ table DimEquipment
 
 	annotation PBI_NavigationStepName = Navigation
 
-	annotation PBI_ResultType = Exception
+	annotation PBI_ResultType = Table
 

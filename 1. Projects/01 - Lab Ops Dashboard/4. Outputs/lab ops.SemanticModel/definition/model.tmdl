@@ -16,7 +16,7 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["DimStaff","FactBatch","FactCalibration","DimClients","BridgeStaffCompetency","DimEquipment","FactInvoiceLines","FactInvoice","DimMethodEquipment","DimProjectFees","DimProjects","FactSample","DimStdFees","FactTestEvents","Errors in FactCalibration","DimTestResults","DimMethods"]
+annotation PBI_QueryOrder = ["DimStaff","FactBatch","FactCalibration","DimClients","BridgeStaffCompetency","DimEquipment","FactInvoiceLines","FactInvoice","BridgeMethodEquipment","DimProjectFees","DimProjects","FactSample","DimStdFees","FactTestEvents","Errors in FactCalibration","DimTestResults","DimMethods"]
 
 ref table DimStaff
 ref table DateTableTemplate_c83e2234-99a2-4b3d-a373-84a9dff03dec
@@ -27,7 +27,7 @@ ref table BridgeStaffCompetency
 ref table DimEquipment
 ref table FactInvoiceLines
 ref table FactInvoice
-ref table DimMethodEquipment
+ref table BridgeMethodEquipment
 ref table DimProjectFees
 ref table LocalDateTable_41ae8193-812e-411e-8df4-02eebfe403bd
 ref table DimProjects
@@ -38,6 +38,22 @@ ref table DimTestResults
 ref table DimMethods
 ref table DimDate
 ref table MeasuresTable
+ref table LocalDateTable_77a496ca-7782-4aa7-a361-33902d22a2b1
+ref table LocalDateTable_3d344040-31b2-4192-a1ff-8ce63e545f42
+ref table LocalDateTable_92940569-127f-46db-8b60-2d90872441f1
+ref table LocalDateTable_d8394e3e-841d-4df4-bfd8-fa9f24b8dad5
+ref table LocalDateTable_ba938d6e-3205-45cc-a4e4-a1bd11aa81d2
+ref table LocalDateTable_e3a2e0b5-11a2-4220-b010-8ab8d1ffc16e
+ref table LocalDateTable_3160506e-dd59-4957-872c-ab3b9d0d80b1
+ref table LocalDateTable_4f30a1bd-f36a-402c-9e43-17e949ecd3c2
+ref table LocalDateTable_f48a633e-fcd1-41b3-a96a-9035d3bc1da5
+ref table LocalDateTable_9532211c-77dc-49be-aeb8-095ae6000768
+ref table LocalDateTable_e4507776-c54f-4df7-a0e0-ff1597a01d00
+ref table LocalDateTable_43841d35-4ac3-469a-a326-13fcfb3ba252
+ref table LocalDateTable_9fc6871c-a733-4210-a6c1-4865b349e7c8
+ref table LocalDateTable_a9c9d93c-65a3-43a4-9612-55cb5ad4f028
+ref table LocalDateTable_9497d9ea-336a-481c-8c7e-b215a6dbeb80
+ref table LocalDateTable_dd9d1a25-9114-44c2-8396-c16bf22923f6
 
 ref cultureInfo en-AU
 

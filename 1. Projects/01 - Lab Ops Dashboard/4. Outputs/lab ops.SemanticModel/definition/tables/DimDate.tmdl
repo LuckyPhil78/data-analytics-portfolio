@@ -59,6 +59,7 @@ table DimDate
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Year Month]
+		sortByColumn: 'Year Month Sort'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -122,15 +123,41 @@ table DimDate
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Year Month Sort Numeric'
+		lineageTag: 5daf9674-0d44-4284-b711-758eb939d4f8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month Sort Numeric]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Year Sort Numeric'
+		lineageTag: 4980fdb1-ff65-4ab3-99aa-8609d3f3b3f2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Year Sort Numeric]
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Year Hierarchy'
+		lineageTag: 59f3fe0b-26b3-4bc4-8218-b6b7c72cd3b6
+
+		level Year
+			lineageTag: 967b3b04-8692-42dd-a11e-01b78cc59f34
+			column: Year
+
+		level 'Month Number'
+			lineageTag: a2e02a4b-ff65-4aea-b826-4e27eb4d4555
+			column: 'Month Number'
+
 	partition DimDate = calculated
 		mode: import
-		source =
+		source = ```
 				
 				VAR MinDate =
 				    MINX (
 				        UNION (
-				            SELECTCOLUMNS(BridgeStaffCompetency, "Date", BridgeStaffCompetency[Competent From]),
-				            SELECTCOLUMNS(BridgeStaffCompetency, "Date", BridgeStaffCompetency[Review or Expiry Date]),
+				           
 				            SELECTCOLUMNS(FactInvoice, "Date", FactInvoice[Billing Period End]),
 				            SELECTCOLUMNS(FactInvoice, "Date", FactInvoice[Billing Period Start]),
 				            SELECTCOLUMNS(FactInvoice, "Date", FactInvoice[Payment Date]),
@@ -140,8 +167,7 @@ table DimDate
 				            SELECTCOLUMNS(DimProjectFees, "Date", DimProjectFees[Effective From]),
 				            SELECTCOLUMNS(DimProjectFees,"Date",DimProjectFees[Cleaned Effective Date To]),
 				            SELECTCOLUMNS(FactSample, "Date", FactSample[Sampling Date]),
-				            SELECTCOLUMNS(DimStaff, "Date", DimStaff[Join Date]),
-				            SELECTCOLUMNS(DimStaff, "Date", DimStaff[Leave Date]),
+				
 				            SELECTCOLUMNS(DimStdFees, "Date", DimStdFees[Effective From]),
 				            SELECTCOLUMNS(DimStdFees, "Date", DimStdFees[Cleaned Effective Date]),
 				            SELECTCOLUMNS(FactTestEvents, "Date", FactTestEvents[Requested Date]),
@@ -157,8 +183,7 @@ table DimDate
 				VAR MaxDate =
 				    MAXX (
 				        UNION (
-				            SELECTCOLUMNS(BridgeStaffCompetency, "Date", BridgeStaffCompetency[Competent From]),
-				            SELECTCOLUMNS(BridgeStaffCompetency, "Date", BridgeStaffCompetency[Review or Expiry Date]),
+				            
 				            SELECTCOLUMNS(FactInvoice, "Date", FactInvoice[Billing Period End]),
 				            SELECTCOLUMNS(FactInvoice, "Date", FactInvoice[Billing Period Start]),
 				            SELECTCOLUMNS(FactInvoice, "Date", FactInvoice[Payment Date]),
@@ -168,8 +193,7 @@ table DimDate
 				            SELECTCOLUMNS(DimProjectFees, "Date", DimProjectFees[Effective From]),
 				            SELECTCOLUMNS(DimProjectFees,"Date",DimProjectFees[Cleaned Effective Date To]),
 				            SELECTCOLUMNS(FactSample, "Date", FactSample[Sampling Date]),
-				            SELECTCOLUMNS(DimStaff, "Date", DimStaff[Join Date]),
-				            SELECTCOLUMNS(DimStaff, "Date", DimStaff[Leave Date]),
+				
 				            SELECTCOLUMNS(DimStdFees, "Date", DimStdFees[Effective From]),
 				            SELECTCOLUMNS(DimStdFees, "Date", DimStdFees[Cleaned Effective Date]),
 				            SELECTCOLUMNS(FactTestEvents, "Date", FactTestEvents[Requested Date]),
@@ -189,6 +213,8 @@ table DimDate
 				        DATE ( YEAR ( MaxDate ), 12, 31 )
 				    ),
 				    "Date Key",FORMAT ([Date],"YYYYMMDD"),
+				    "Year Month Sort Numeric",Format([Date],"YYYYMM"),
+				    "Month Year Sort Numeric",Format([Date],"MMYYYY"),
 				    "Year", YEAR ( [Date] ),
 				    "Month Number", MONTH ( [Date] ),
 				    "Month", FORMAT ( [Date], "MMMM" ),
@@ -202,6 +228,7 @@ table DimDate
 				    "Weekday", FORMAT ( [Date], "dddd" ),
 				    "Is Weekend", WEEKDAY ( [Date], 2 ) > 5
 				)
+				```
 
 	annotation PBI_Id = cee6b719f90948438e8a98f0b9639520
 
