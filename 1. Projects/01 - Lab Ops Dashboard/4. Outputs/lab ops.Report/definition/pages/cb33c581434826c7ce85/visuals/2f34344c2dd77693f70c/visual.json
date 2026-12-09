@@ -1,0 +1,156 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "2f34344c2dd77693f70c",
+  "position": {
+    "x": 0,
+    "y": 443.03756994404478,
+    "z": 12002,
+    "height": 190,
+    "width": 570,
+    "tabOrder": 12001
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimStaff"
+                    }
+                  },
+                  "Property": "Tech Full Name"
+                }
+              },
+              "queryRef": "DimStaff.Tech Full Name",
+              "nativeQueryRef": "Technician",
+              "displayName": "Technician"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Completed Tests"
+                }
+              },
+              "queryRef": "MeasuresTable.Completed Tests",
+              "nativeQueryRef": "Completed Tests"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "On-Time %"
+                }
+              },
+              "queryRef": "MeasuresTable.On-Time %",
+              "nativeQueryRef": "On-Time %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Average TAT Days"
+                }
+              },
+              "queryRef": "MeasuresTable.Average TAT Days",
+              "nativeQueryRef": "Average TAT Days"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ebd358f2400afbdfaccb",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimStaff"
+              }
+            },
+            "Property": "Tech Full Name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "5f6f7b2a29d78e657a8b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MeasuresTable"
+              }
+            },
+            "Property": "Completed Tests"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "362844257d9e1f28d150",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MeasuresTable"
+              }
+            },
+            "Property": "On-Time %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4cb504c92eed6534ffb1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MeasuresTable"
+              }
+            },
+            "Property": "Average TAT Days"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

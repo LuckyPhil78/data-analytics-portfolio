@@ -3,11 +3,11 @@
   "name": "cf1bf5e0efa0cf70f7a1",
   "position": {
     "x": 0,
-    "y": 508.91566265060243,
-    "z": 11002,
-    "height": 210.76305220883535,
-    "width": 1138.1204819277109,
-    "tabOrder": 11002
+    "y": 442.01438848920867,
+    "z": 8000,
+    "height": 227.14628297362111,
+    "width": 1212.4700239808153,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "tableEx",
@@ -147,68 +147,68 @@
             }
           }
         }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'fitToContent'"
+                }
+              }
+            },
+            "defaultColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [
-      {
-        "name": "9813a9105f058f76553f",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimProjects"
-              }
-            },
-            "Property": "Project Name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "0cf6d7ddd511ec4f9441",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FactTestEvents"
-              }
-            },
-            "Property": "Sample ID"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "95d80637263f793caf94",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FactTestEvents"
-              }
-            },
-            "Property": "Due Date"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "a9fc7dcb7e8ff3e51821",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FactTestEvents"
-              }
-            },
-            "Property": "Priority"
-          }
-        },
-        "type": "Categorical"
-      },
       {
         "name": "4050f9831d84c5374fe2",
         "field": {
@@ -256,34 +256,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "7234745e887ed282a79e",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimMethods"
-              }
-            },
-            "Property": "Method Code"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "5097c8c5fe58719c043e",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimMethods"
-              }
-            },
-            "Property": "Method Name"
-          }
-        },
-        "type": "Categorical"
       }
     ]
   }

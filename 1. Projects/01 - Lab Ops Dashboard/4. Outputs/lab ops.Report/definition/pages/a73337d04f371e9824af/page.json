@@ -4,5 +4,17 @@
   "displayName": "Laboratory Operations",
   "displayOption": "FitToPage",
   "height": 720,
-  "width": 1280
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "cf1bf5e0efa0cf70f7a1",
+      "target": "e6354ac2c05a70a1c98a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "e6354ac2c05a70a1c98a",
+      "target": "9b23aaf6e92d38c4bf80",
+      "type": "NoFilter"
+    }
+  ]
 }

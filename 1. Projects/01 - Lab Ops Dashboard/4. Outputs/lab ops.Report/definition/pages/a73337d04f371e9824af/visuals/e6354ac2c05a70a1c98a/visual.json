@@ -3,11 +3,11 @@
   "name": "e6354ac2c05a70a1c98a",
   "position": {
     "x": 0,
-    "y": 251.88755020080322,
-    "z": 11000,
-    "height": 257.02811244979921,
-    "width": 568.54618473895584,
-    "tabOrder": 11000
+    "y": 251.70263788968825,
+    "z": 6000,
+    "height": 190,
+    "width": 570,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "lineClusteredColumnComboChart",
@@ -103,52 +103,21 @@
         }
       ]
     },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'by Month'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "b8818ebca9dd226c75bf",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "Completed Tests"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "263b411be1d1c0a89619",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "Requested Tests"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "a380ee9c732feddf0aba",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimDate"
-              }
-            },
-            "Property": "Month Start"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

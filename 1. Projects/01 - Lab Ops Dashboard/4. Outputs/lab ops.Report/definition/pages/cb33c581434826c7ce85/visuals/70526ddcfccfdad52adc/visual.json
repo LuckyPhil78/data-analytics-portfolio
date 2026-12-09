@@ -1,0 +1,232 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "70526ddcfccfdad52adc",
+  "position": {
+    "x": 0,
+    "y": 164.73221422861712,
+    "z": 5000,
+    "height": 87.993605115907272,
+    "width": 1210.4236610711432,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Current Staff"
+                }
+              },
+              "queryRef": "MeasuresTable.Current Staff",
+              "nativeQueryRef": "Current Staff"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Active Testing Staff"
+                }
+              },
+              "queryRef": "MeasuresTable.Active Testing Staff",
+              "nativeQueryRef": "Active Testing Staff"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Completed Tests"
+                }
+              },
+              "queryRef": "MeasuresTable.Completed Tests",
+              "nativeQueryRef": "Completed Tests"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Current Competencies"
+                }
+              },
+              "queryRef": "MeasuresTable.Current Competencies",
+              "nativeQueryRef": "Current Competencies"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Competencies Review Due"
+                }
+              },
+              "queryRef": "MeasuresTable.Competencies Review Due",
+              "nativeQueryRef": "Competencies Review Due"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Methods with Low Competency Coverage"
+                }
+              },
+              "queryRef": "MeasuresTable.Methods with Low Competency Coverage",
+              "nativeQueryRef": "Methods with Low Competency Coverage"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "9f20a26eecfafc74ca28",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MeasuresTable"
+              }
+            },
+            "Property": "Current Staff"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "83ff370d520872d01f28",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MeasuresTable"
+              }
+            },
+            "Property": "Active Testing Staff"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ddbe28d6cd9a38bcb545",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MeasuresTable"
+              }
+            },
+            "Property": "Completed Tests"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3fa4042077aa3128ac7e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MeasuresTable"
+              }
+            },
+            "Property": "Current Competencies"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8e0af0e546bd60874536",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MeasuresTable"
+              }
+            },
+            "Property": "Competencies Review Due"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4114e7c206613be99087",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MeasuresTable"
+              }
+            },
+            "Property": "Methods with Low Competency Coverage"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

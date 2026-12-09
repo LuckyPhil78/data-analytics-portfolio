@@ -3,10 +3,10 @@
   "name": "5c207340d66ddee5250f",
   "position": {
     "x": 0,
-    "y": 163.46987951807228,
+    "y": 163.709032773781,
     "z": 2000,
-    "height": 88,
-    "width": 190,
+    "height": 87.993605115907272,
+    "width": 1212.4700239808153,
     "tabOrder": 2000
   },
   "visual": {
@@ -28,6 +28,76 @@
               },
               "queryRef": "MeasuresTable.Test Events",
               "nativeQueryRef": "Test Events"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Completed Tests"
+                }
+              },
+              "queryRef": "MeasuresTable.Completed Tests",
+              "nativeQueryRef": "Completed Tests"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Open Tests"
+                }
+              },
+              "queryRef": "MeasuresTable.Open Tests",
+              "nativeQueryRef": "Open Tests"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "On-Time %"
+                }
+              },
+              "queryRef": "MeasuresTable.On-Time %",
+              "nativeQueryRef": "On-Time %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Average TAT Days"
+                }
+              },
+              "queryRef": "MeasuresTable.Average TAT Days",
+              "nativeQueryRef": "Average TAT Days"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Late Tests"
+                }
+              },
+              "queryRef": "MeasuresTable.Late Tests",
+              "nativeQueryRef": "Late Tests"
             }
           ]
         }

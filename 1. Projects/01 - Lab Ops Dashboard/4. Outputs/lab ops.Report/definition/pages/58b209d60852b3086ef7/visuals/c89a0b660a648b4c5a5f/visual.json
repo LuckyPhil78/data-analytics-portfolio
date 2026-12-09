@@ -3,11 +3,11 @@
   "name": "c89a0b660a648b4c5a5f",
   "position": {
     "x": 0,
-    "y": 251.91489361702128,
-    "z": 12000,
-    "height": 219.81762917933131,
-    "width": 568.99696048632222,
-    "tabOrder": 11000
+    "y": 251.70263788968825,
+    "z": 7000,
+    "height": 190,
+    "width": 570,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -98,6 +98,21 @@
         }
       ]
     },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'by Month'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "drillFilterOtherVisuals": true
   },
   "filterConfig": {
@@ -117,34 +132,6 @@
         "type": "Categorical",
         "howCreated": "User",
         "isHiddenInViewMode": true
-      },
-      {
-        "name": "e586f3acd52e272d8b29",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimDate"
-              }
-            },
-            "Property": "Month Start"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "81f087f29f2ed26c8e96",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "Completed Tests"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

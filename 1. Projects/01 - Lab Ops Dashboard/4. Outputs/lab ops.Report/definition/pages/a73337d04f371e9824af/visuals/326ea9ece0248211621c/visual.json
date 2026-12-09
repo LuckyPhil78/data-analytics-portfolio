@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "326ea9ece0248211621c",
   "position": {
-    "x": 758.51851851851859,
-    "y": 93.737373737373744,
-    "z": 10000,
-    "height": 70.033670033670035,
-    "width": 379.2592592592593,
-    "tabOrder": 10000
+    "x": 806.26698641087137,
+    "y": 94.132693844924063,
+    "z": 5000,
+    "height": 70,
+    "width": 403,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "slicer",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimProjects"
+                      "Entity": "DimStaff"
                     }
                   },
-                  "Property": "Project Name"
+                  "Property": "Tech Full Name"
                 }
               },
-              "queryRef": "DimProjects.Project Name",
-              "nativeQueryRef": "Project Name",
+              "queryRef": "DimStaff.Tech Full Name",
+              "nativeQueryRef": "Tech Full Name",
               "active": true
             }
           ]
@@ -66,11 +66,6 @@
           }
         }
       ]
-    },
-    "syncGroup": {
-      "groupName": "Project Name",
-      "fieldChanges": true,
-      "filterChanges": true
     },
     "drillFilterOtherVisuals": true
   }

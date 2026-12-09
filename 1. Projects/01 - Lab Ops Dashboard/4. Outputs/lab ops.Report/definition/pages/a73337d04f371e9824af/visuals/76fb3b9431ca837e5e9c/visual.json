@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "76fb3b9431ca837e5e9c",
   "position": {
-    "x": 379.2592592592593,
-    "y": 93.737373737373744,
-    "z": 8000,
-    "height": 70.033670033670035,
-    "width": 379.2592592592593,
-    "tabOrder": 8000
+    "x": 403.13349320543568,
+    "y": 94.132693844924063,
+    "z": 3000,
+    "height": 70,
+    "width": 403,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "slicer",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimClients"
+                      "Entity": "DimMethods"
                     }
                   },
-                  "Property": "Client Name"
+                  "Property": "Method Name"
                 }
               },
-              "queryRef": "DimClients.Client Name",
-              "nativeQueryRef": "Client Name",
+              "queryRef": "DimMethods.Method Name",
+              "nativeQueryRef": "Method Name",
               "active": true
             }
           ]
@@ -50,49 +50,7 @@
       ],
       "general": [
         {
-          "properties": {
-            "filter": {
-              "filter": {
-                "Version": 2,
-                "From": [
-                  {
-                    "Name": "d",
-                    "Entity": "DimClients",
-                    "Type": 0
-                  }
-                ],
-                "Where": [
-                  {
-                    "Condition": {
-                      "In": {
-                        "Expressions": [
-                          {
-                            "Column": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Source": "d"
-                                }
-                              },
-                              "Property": "Client Name"
-                            }
-                          }
-                        ],
-                        "Values": [
-                          [
-                            {
-                              "Literal": {
-                                "Value": "'Arcadia Infrastructure Pty Ltd'"
-                              }
-                            }
-                          ]
-                        ]
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          }
+          "properties": {}
         }
       ],
       "header": [
@@ -137,23 +95,5 @@
       "filterChanges": true
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "2bc5833f9ef62d47d019",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimClients"
-              }
-            },
-            "Property": "Client Name"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

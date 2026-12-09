@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ad63fc45498c57d8cadb",
+  "position": {
+    "x": 403.13349320543568,
+    "y": 93.109512390087929,
+    "z": 4000,
+    "height": 70,
+    "width": 403,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimStaff"
+                    }
+                  },
+                  "Property": "Tech Full Name"
+                }
+              },
+              "queryRef": "DimStaff.Tech Full Name",
+              "nativeQueryRef": "Tech Full Name",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ],
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "0af5e7ab48873c469abb",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimStaff"
+              }
+            },
+            "Property": "Tech Full Name"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

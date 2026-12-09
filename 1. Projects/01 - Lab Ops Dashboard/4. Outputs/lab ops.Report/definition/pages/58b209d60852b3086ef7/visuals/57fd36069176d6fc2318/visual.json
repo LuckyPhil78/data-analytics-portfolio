@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "57fd36069176d6fc2318",
   "position": {
-    "x": 758.51851851851859,
-    "y": 93.737373737373744,
-    "z": 7000,
-    "height": 70.033670033670035,
-    "width": 379.2592592592593,
-    "tabOrder": 6000
+    "x": 806.26698641087137,
+    "y": 94.132693844924063,
+    "z": 6000,
+    "height": 70,
+    "width": 403,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "slicer",
@@ -67,29 +67,6 @@
         }
       ]
     },
-    "syncGroup": {
-      "groupName": "Project Name",
-      "fieldChanges": true,
-      "filterChanges": true
-    },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "0f6e3476da6280c67b71",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimProjects"
-              }
-            },
-            "Property": "Project Name"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

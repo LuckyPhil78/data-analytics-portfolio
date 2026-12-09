@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "8aea0ef037607c5967c2",
   "position": {
-    "x": 569,
-    "y": 472,
-    "z": 15000,
-    "height": 220,
-    "width": 569,
-    "tabOrder": 14000
+    "x": 569.91207034372508,
+    "y": 442.01438848920867,
+    "z": 10000,
+    "height": 228.16946442845725,
+    "width": 640.51159072741814,
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "lineChart",
@@ -70,6 +70,53 @@
         "isDefaultSort": true
       }
     },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'by Month'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "7088f741d966e92dbb6d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "Month Start"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "76002d3e4822875705d3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MeasuresTable"
+              }
+            },
+            "Property": "On-Time %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

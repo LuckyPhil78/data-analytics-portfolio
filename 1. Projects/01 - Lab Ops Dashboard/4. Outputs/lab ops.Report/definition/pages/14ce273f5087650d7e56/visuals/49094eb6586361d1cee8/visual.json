@@ -1,0 +1,232 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "49094eb6586361d1cee8",
+  "position": {
+    "x": 0,
+    "y": 164.73221422861712,
+    "z": 1005,
+    "height": 87.993605115907272,
+    "width": 1210.4236610711432,
+    "tabOrder": 1004
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Equipment Assets"
+                }
+              },
+              "queryRef": "MeasuresTable.Equipment Assets",
+              "nativeQueryRef": "Equipment Assets"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Equipment In Service"
+                }
+              },
+              "queryRef": "MeasuresTable.Equipment In Service",
+              "nativeQueryRef": "Equipment In Service"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Equipment Unavailable"
+                }
+              },
+              "queryRef": "MeasuresTable.Equipment Unavailable",
+              "nativeQueryRef": "Equipment Unavailable"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Failed Calibrations"
+                }
+              },
+              "queryRef": "MeasuresTable.Failed Calibrations",
+              "nativeQueryRef": "Failed Calibrations"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Calibration Due Next 30 Days"
+                }
+              },
+              "queryRef": "MeasuresTable.Calibration Due Next 30 Days",
+              "nativeQueryRef": "Calibration Due Next 30 Days"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Overdue Calibration Assets"
+                }
+              },
+              "queryRef": "MeasuresTable.Overdue Calibration Assets",
+              "nativeQueryRef": "Overdue Calibration Assets"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b9ac2cbd0749b831b69c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MeasuresTable"
+              }
+            },
+            "Property": "Equipment Assets"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d4233b319925431b4d72",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MeasuresTable"
+              }
+            },
+            "Property": "Equipment In Service"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8f8b4bf4bbf840e11078",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MeasuresTable"
+              }
+            },
+            "Property": "Equipment Unavailable"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7b8b0e52f20b792240d7",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MeasuresTable"
+              }
+            },
+            "Property": "Failed Calibrations"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "352b17c85af2262726ed",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MeasuresTable"
+              }
+            },
+            "Property": "Calibration Due Next 30 Days"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "51d98e3c2d00c5d69fb5",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MeasuresTable"
+              }
+            },
+            "Property": "Overdue Calibration Assets"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

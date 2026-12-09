@@ -610,6 +610,172 @@ table MeasuresTable
 		formatString: 0
 		lineageTag: 3f3186d7-9f81-4bf1-a866-ddd0a4429a10
 
+	measure 'Client Count' =
+			
+			DISTINCTCOUNT(
+			    DimClients[Client ID])
+		formatString: 0
+		lineageTag: 04ad760a-1aa5-4574-9531-fe0ff345101d
+
+	measure 'Project Count' =
+			
+			DISTINCTCOUNT(DimProjects[Project ID])
+		formatString: 0
+		lineageTag: 285a39d5-d1c3-4343-ad3f-13d045022ace
+
+	measure 'Current Staff' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( DimStaff[Staff ID] ),
+			    DimStaff[Employment Status] = "Current"
+			)
+		formatString: 0
+		lineageTag: 84b16d6b-6a77-45bc-b032-ac7ec5c5b1e7
+
+	measure 'Active Testing Staff' = ```
+			
+			DISTINCTCOUNT (
+			    FactTestEvents[Technician ID]
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 9c29b12a-a8fe-4949-a7ff-d6d052b2a9b5
+
+	measure 'Competencies Review Due' =
+			
+			CALCULATE (
+			    COUNTROWS ( BridgeStaffCompetency ),
+			    BridgeStaffCompetency[Competency Status] = "Review Due"
+			)
+		formatString: 0
+		lineageTag: 38930f45-8bd1-4376-a94f-ebc6f049aa23
+
+	measure 'Equipment Unavailable' =
+			
+			CALCULATE (
+			    [Equipment Assets],
+			    DimEquipment[Equipment Status]
+			        IN {
+			            "Out of Service",
+			            "Under Repair"
+			        }
+			)
+		formatString: 0
+		lineageTag: e8d7aee8-1399-4508-a467-86bd2c9000c2
+
+	measure 'Calibration Due Next 30 Days' = ```
+			
+			VAR AsOfDate =
+			    [Model As Of Date]
+			
+			VAR EndDate =
+			    AsOfDate + 30
+			
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            VALUES ( DimEquipment[Equipment ID] ),
+			            VAR NextDue =
+			                CALCULATE (
+			                    [Latest Next Due Date]
+			                )
+			            RETURN
+			                NOT ISBLANK ( NextDue )
+			                    && NextDue >= AsOfDate
+			                    && NextDue <= EndDate
+			        )
+			    )
+			
+			```
+		formatString: 0
+		lineageTag: 45d5f1c1-f8e9-4d2b-b2ad-07be3470ea0d
+
+	measure 'Overdue Calibration Assets' =
+			
+			VAR AsOfDate =
+			    [Model As Of Date]
+			
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            VALUES ( DimEquipment[Equipment ID] ),
+			            VAR NextDue =
+			                CALCULATE (
+			                    [Latest Next Due Date]
+			                )
+			            RETURN
+			                NOT ISBLANK ( NextDue )
+			                    && NextDue < AsOfDate
+			        )
+			    )
+		formatString: 0
+		lineageTag: 03e45a43-99e2-43db-8860-3e8109a11c32
+
+	measure 'Latest Calibration Date' =
+			
+			CALCULATE (
+			    MAX ( FactCalibration[Calibration Date] )
+			)
+		formatString: General Date
+		lineageTag: 813866a8-684e-419f-82fa-a89e29c1a82c
+
+	measure 'Latest Next Due Date' =
+			
+			VAR LatestCalibration =
+			    [Latest Calibration Date]
+			
+			RETURN
+			    CALCULATE (
+			        MAX ( FactCalibration[Next Due Date] ),
+			        FactCalibration[Calibration Date] = LatestCalibration
+			    )
+		formatString: General Date
+		lineageTag: b4b5b303-4c6f-4c1c-99e1-22639e4c1516
+
+	measure 'Calibrations Due' =
+			
+			CALCULATE (
+			    COUNTROWS ( FactCalibration ),
+			    USERELATIONSHIP (
+			        DimDate[Date],
+			        FactCalibration[Next Due Date]
+			    )
+			)
+		formatString: 0
+		lineageTag: 77b43421-acde-4adb-889b-a07b1336859c
+
+	measure 'Days Until Calibration Due' =
+			
+			VAR NextDue =
+			    [Latest Next Due Date]
+			
+			RETURN
+			    IF (
+			        NOT ISBLANK ( NextDue ),
+			        DATEDIFF (
+			            [Model As Of Date],
+			            NextDue,
+			            DAY
+			        )
+			    )
+		formatString: 0
+		lineageTag: e1020d96-f5c4-4dbf-97ed-cfbb5b0340e5
+
+	measure 'Latest Calibration Result' =
+			
+			VAR LatestCalibration =
+			    [Latest Calibration Date]
+			
+			RETURN
+			    CALCULATE (
+			        SELECTEDVALUE (
+			            FactCalibration[Result]
+			        ),
+			        FactCalibration[Calibration Date] = LatestCalibration
+			    )
+		lineageTag: a5db2318-89a5-4a47-8687-9765a0d47298
+
 	column Column
 		formatString: 0
 		lineageTag: b0a79786-cf0e-47f6-8f2b-f6bd75a3998c

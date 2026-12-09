@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "010535d715117746a196",
   "position": {
-    "x": 571.63052208835336,
-    "y": 251.88755020080322,
-    "z": 11001,
-    "height": 257.02811244979921,
-    "width": 568.54618473895584,
-    "tabOrder": 11001
+    "x": 568.88888888888891,
+    "y": 251.70263788968825,
+    "z": 7000,
+    "height": 190,
+    "width": 640,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "lineChart",
@@ -99,52 +99,21 @@
         }
       ]
     },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'by Month'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "676e6432dfce0b162f2f",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimDate"
-              }
-            },
-            "Property": "Month Start"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "62ae2931d12d97762fe9",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "On-Time %"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "a5e53e690e7464be6fca",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "On-Time Target %"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }
