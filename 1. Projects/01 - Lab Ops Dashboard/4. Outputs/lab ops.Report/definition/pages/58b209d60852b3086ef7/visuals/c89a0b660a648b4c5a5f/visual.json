@@ -108,6 +108,26 @@
                   "Value": "'by Month'"
                 }
               }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Completed Tests by Month'"
+                }
+              }
             }
           }
         }
@@ -132,6 +152,34 @@
         "type": "Categorical",
         "howCreated": "User",
         "isHiddenInViewMode": true
+      },
+      {
+        "name": "9184ae7a36073b28c177",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "Month Start"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "549634c2d32b5e5b971f",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MeasuresTable"
+              }
+            },
+            "Property": "Completed Tests"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

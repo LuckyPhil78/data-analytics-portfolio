@@ -4,9 +4,10 @@
   "position": {
     "x": 0,
     "y": 669.86410871302962,
-    "z": 1001,
+    "z": 2000,
     "height": 50.135891286970427,
-    "width": 1209.4004796163069
+    "width": 1209.4004796163069,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "pageNavigator",

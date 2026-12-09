@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimMethods"
+                      "Entity": "DimClients"
                     }
                   },
-                  "Property": "Method Name"
+                  "Property": "Client Name"
                 }
               },
-              "queryRef": "DimMethods.Method Name",
-              "nativeQueryRef": "Method Name",
+              "queryRef": "DimClients.Client Name",
+              "nativeQueryRef": "Client Name",
               "active": true
             }
           ]
@@ -95,5 +95,23 @@
       "filterChanges": true
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "24f3a774cff3311f18b8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimClients"
+              }
+            },
+            "Property": "Client Name"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

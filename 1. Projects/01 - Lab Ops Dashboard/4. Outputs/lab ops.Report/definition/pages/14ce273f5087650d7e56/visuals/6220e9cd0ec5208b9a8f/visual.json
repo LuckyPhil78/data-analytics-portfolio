@@ -4,10 +4,10 @@
   "position": {
     "x": 569.91207034372508,
     "y": 497.26618705035975,
-    "z": 1006,
+    "z": 7000,
     "height": 172.91766586730617,
     "width": 639.488409272582,
-    "tabOrder": 1005
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -145,79 +145,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "af6bed0fc841782cc9f4",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimEquipment"
-              }
-            },
-            "Property": "Category"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "28f58670f0ed772a1e15",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "Equipment Assets"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "9348744b91891c669871",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "Equipment In Service"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "860fcef7923ec6609597",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "Equipment Unavailable"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "bb1942e4310683d23abe",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "Overdue Calibration Assets"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

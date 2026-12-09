@@ -4,10 +4,10 @@
   "position": {
     "x": 806.26698641087137,
     "y": 93.109512390087929,
-    "z": 1003,
+    "z": 4000,
     "height": 70,
     "width": 403,
-    "tabOrder": 1002
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "slicer",
@@ -90,23 +90,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "1a994f3b707d2918d543",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimEquipment"
-              }
-            },
-            "Property": "Equipment Status"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

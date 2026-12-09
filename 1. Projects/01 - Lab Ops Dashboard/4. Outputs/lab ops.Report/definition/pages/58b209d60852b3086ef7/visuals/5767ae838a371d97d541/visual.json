@@ -87,7 +87,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Number of Tests'"
+                  "Value": "'Number of Tests by Method Category'"
                 }
               }
             }
@@ -103,6 +103,13 @@
                   "Value": "'by Category'"
                 }
               }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -113,7 +120,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "c808adc022ba5d4bb49d",
+        "name": "324173b751809c34fa68",
         "field": {
           "Column": {
             "Expression": {
@@ -127,7 +134,7 @@
         "type": "Categorical"
       },
       {
-        "name": "567545422725dbdf7256",
+        "name": "b9e46af8c9c48a2dc648",
         "field": {
           "Aggregation": {
             "Expression": {

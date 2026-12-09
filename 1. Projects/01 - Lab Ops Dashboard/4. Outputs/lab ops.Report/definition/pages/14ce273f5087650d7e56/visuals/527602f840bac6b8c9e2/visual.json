@@ -4,10 +4,10 @@
   "position": {
     "x": 569.91207034372508,
     "y": 252.72581934452438,
-    "z": 1007,
+    "z": 8000,
     "height": 244.54036770583534,
     "width": 639.488409272582,
-    "tabOrder": 1006
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "columnChart",
@@ -189,70 +189,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "b00cb0827fa139968179",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimEquipment"
-              }
-            },
-            "Property": "Category"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "4b82bafb1924b0e369f6",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "Calibration Events"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "da784eac545c10559791",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FactCalibration"
-              }
-            },
-            "Property": "Result"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "ef6a9b1762b6a8c773ce",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "FactCalibration"
-                  }
-                },
-                "Property": "Result"
-              }
-            },
-            "Function": 3
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }
