@@ -96,9 +96,10 @@ table FactCalibration
 				    #"Changed Type" = Table.TransformColumnTypes(tblCalibration_Table,{{"Calibration_ID", type text}, {"Equipment_ID", type text}, {"Calibration_Date", type date}, {"Calibration_Type", type text}, {"Performed_By", type text}, {"Result", type text}, {"Certificate_Reference", type text}, {"Next_Due_Date", Int64.Type}, {"As_Found_Status", type text}, {"As_Left_Status", type text}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Calibration_ID", "Calibration ID"}, {"Equipment_ID", "Equipment ID"}, {"Calibration_Date", "Calibration Date"}}),
 				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Next_Due_Date", type date}}),
-				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type1",{{"Calibration_Type", "Calibration Type"}, {"Performed_By", "Performed By"}, {"Certificate_Reference", "Certificate Reference"}, {"Next_Due_Date", "Next Due Date"}, {"As_Found_Status", "As Found Status"}, {"As_Left_Status", "As Left Status"}})
+				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type1",{{"Calibration_Type", "Calibration Type"}, {"Performed_By", "Performed By"}, {"Certificate_Reference", "Certificate Reference"}, {"Next_Due_Date", "Next Due Date"}, {"As_Found_Status", "As Found Status"}, {"As_Left_Status", "As Left Status"}}),
+				    #"Replaced Errors" = Table.ReplaceErrorValues(#"Renamed Columns1", {{"Calibration Date", #date(2023, 6, 27)}})
 				in
-				    #"Renamed Columns1"
+				    #"Replaced Errors"
 
 	annotation PBI_NavigationStepName = Navigation
 

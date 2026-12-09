@@ -139,6 +139,19 @@ table DimDate
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Month Start' =
+			
+			DATE (
+			    YEAR ( DimDate[Date] ),
+			    MONTH ( DimDate[Date] ),
+			    1
+			)
+		formatString: General Date
+		lineageTag: 08a0e672-5273-4ac1-b999-99867621db00
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	hierarchy 'Year Hierarchy'
 		lineageTag: 59f3fe0b-26b3-4bc4-8218-b6b7c72cd3b6
 
@@ -152,57 +165,23 @@ table DimDate
 
 	partition DimDate = calculated
 		mode: import
-		source = ```
+		source =
 				
 				VAR MinDate =
 				    MINX (
 				        UNION (
-				           
-				            SELECTCOLUMNS(FactInvoice, "Date", FactInvoice[Billing Period End]),
-				            SELECTCOLUMNS(FactInvoice, "Date", FactInvoice[Billing Period Start]),
-				            SELECTCOLUMNS(FactInvoice, "Date", FactInvoice[Payment Date]),
-				            SELECTCOLUMNS(FactInvoice, "Date", FactInvoice[Invoice Date]),
-				            SELECTCOLUMNS(DimProjects, "Date", DimProjects[Start Date]),
-				            SELECTCOLUMNS(DimProjects, "Date", DimProjects[End Date]),
-				            SELECTCOLUMNS(DimProjectFees, "Date", DimProjectFees[Effective From]),
-				            SELECTCOLUMNS(DimProjectFees,"Date",DimProjectFees[Cleaned Effective Date To]),
 				            SELECTCOLUMNS(FactSample, "Date", FactSample[Sampling Date]),
-				
-				            SELECTCOLUMNS(DimStdFees, "Date", DimStdFees[Effective From]),
-				            SELECTCOLUMNS(DimStdFees, "Date", DimStdFees[Cleaned Effective Date]),
 				            SELECTCOLUMNS(FactTestEvents, "Date", FactTestEvents[Requested Date]),
-				            SELECTCOLUMNS(FactTestEvents, "Date", FactTestEvents[Completed Date]),
-				            SELECTCOLUMNS(FactBatch, "Date", FactBatch[Received Date]),
-				            SELECTCOLUMNS(FactBatch, "Date", FactBatch[Requested Due Date]),
-				            SELECTCOLUMNS(FactCalibration, "Date", FactCalibration[Calibration Date]),
-				            SELECTCOLUMNS(FactCalibration, "Date", FactCalibration[Next Due Date]),
-				            SELECTCOLUMNS(FactInvoiceLines, "Date", FactInvoiceLines[Charge Date])
+				            SELECTCOLUMNS(FactTestEvents, "Date", FactTestEvents[Completed Date])
 				        ),
 				        [Date]
 				    )
 				VAR MaxDate =
 				    MAXX (
 				        UNION (
-				            
-				            SELECTCOLUMNS(FactInvoice, "Date", FactInvoice[Billing Period End]),
-				            SELECTCOLUMNS(FactInvoice, "Date", FactInvoice[Billing Period Start]),
-				            SELECTCOLUMNS(FactInvoice, "Date", FactInvoice[Payment Date]),
-				            SELECTCOLUMNS(FactInvoice, "Date", FactInvoice[Invoice Date]),
-				            SELECTCOLUMNS(DimProjects, "Date", DimProjects[Start Date]),
-				            SELECTCOLUMNS(DimProjects, "Date", DimProjects[End Date]),
-				            SELECTCOLUMNS(DimProjectFees, "Date", DimProjectFees[Effective From]),
-				            SELECTCOLUMNS(DimProjectFees,"Date",DimProjectFees[Cleaned Effective Date To]),
 				            SELECTCOLUMNS(FactSample, "Date", FactSample[Sampling Date]),
-				
-				            SELECTCOLUMNS(DimStdFees, "Date", DimStdFees[Effective From]),
-				            SELECTCOLUMNS(DimStdFees, "Date", DimStdFees[Cleaned Effective Date]),
 				            SELECTCOLUMNS(FactTestEvents, "Date", FactTestEvents[Requested Date]),
-				            SELECTCOLUMNS(FactTestEvents, "Date", FactTestEvents[Completed Date]),
-				            SELECTCOLUMNS(FactBatch, "Date", FactBatch[Received Date]),
-				            SELECTCOLUMNS(FactBatch, "Date", FactBatch[Requested Due Date]),
-				            SELECTCOLUMNS(FactCalibration, "Date", FactCalibration[Calibration Date]),
-				            SELECTCOLUMNS(FactCalibration, "Date", FactCalibration[Next Due Date]),
-				            SELECTCOLUMNS(FactInvoiceLines, "Date", FactInvoiceLines[Charge Date])
+				            SELECTCOLUMNS(FactTestEvents, "Date", FactTestEvents[Completed Date])
 				        ),
 				        [Date]
 				    )
@@ -228,7 +207,6 @@ table DimDate
 				    "Weekday", FORMAT ( [Date], "dddd" ),
 				    "Is Weekend", WEEKDAY ( [Date], 2 ) > 5
 				)
-				```
 
 	annotation PBI_Id = cee6b719f90948438e8a98f0b9639520
 

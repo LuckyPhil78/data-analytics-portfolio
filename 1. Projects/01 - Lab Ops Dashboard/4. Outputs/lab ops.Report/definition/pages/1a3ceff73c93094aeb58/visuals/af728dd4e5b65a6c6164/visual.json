@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "0725a961a9f35df30224",
+  "name": "af728dd4e5b65a6c6164",
   "position": {
     "x": 0,
     "y": 0,
-    "z": 9,
-    "height": 53.333333333333329,
-    "width": 522.020202020202,
-    "tabOrder": 8
+    "z": 0,
+    "height": 42.152610441767067,
+    "width": 428.72289156626505,
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "textbox",
@@ -19,17 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Laboratory Operations",
+                    "value": "Laboratory Operations Dashboard",
                     "textStyle": {
                       "fontSize": "20pt"
                     }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": ""
                   }
                 ]
               }

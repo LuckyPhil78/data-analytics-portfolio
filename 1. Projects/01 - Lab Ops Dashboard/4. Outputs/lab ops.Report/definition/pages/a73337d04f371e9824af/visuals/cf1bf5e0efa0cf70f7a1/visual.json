@@ -1,0 +1,290 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "cf1bf5e0efa0cf70f7a1",
+  "position": {
+    "x": 0,
+    "y": 508.91566265060243,
+    "z": 11002,
+    "height": 210.76305220883535,
+    "width": 1138.1204819277109,
+    "tabOrder": 11002
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProjects"
+                    }
+                  },
+                  "Property": "Project Name"
+                }
+              },
+              "queryRef": "DimProjects.Project Name",
+              "nativeQueryRef": "Project Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTestEvents"
+                    }
+                  },
+                  "Property": "Sample ID"
+                }
+              },
+              "queryRef": "FactTestEvents.Sample ID",
+              "nativeQueryRef": "Sample ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimMethods"
+                    }
+                  },
+                  "Property": "Method Code"
+                }
+              },
+              "queryRef": "DimMethods.Method Code",
+              "nativeQueryRef": "Method Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimMethods"
+                    }
+                  },
+                  "Property": "Method Name"
+                }
+              },
+              "queryRef": "DimMethods.Method Name",
+              "nativeQueryRef": "Method Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTestEvents"
+                    }
+                  },
+                  "Property": "Due Date"
+                }
+              },
+              "queryRef": "FactTestEvents.Due Date",
+              "nativeQueryRef": "Due Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTestEvents"
+                    }
+                  },
+                  "Property": "Priority"
+                }
+              },
+              "queryRef": "FactTestEvents.Priority",
+              "nativeQueryRef": "Priority"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Days Overdue"
+                }
+              },
+              "queryRef": "MeasuresTable.Days Overdue",
+              "nativeQueryRef": "Days Overdue"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "MeasuresTable"
+                  }
+                },
+                "Property": "Days Overdue"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "9813a9105f058f76553f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimProjects"
+              }
+            },
+            "Property": "Project Name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "0cf6d7ddd511ec4f9441",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTestEvents"
+              }
+            },
+            "Property": "Sample ID"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "95d80637263f793caf94",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTestEvents"
+              }
+            },
+            "Property": "Due Date"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "a9fc7dcb7e8ff3e51821",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTestEvents"
+              }
+            },
+            "Property": "Priority"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4050f9831d84c5374fe2",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MeasuresTable"
+              }
+            },
+            "Property": "Days Overdue"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "m",
+              "Entity": "MeasuresTable",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 2,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "m"
+                        }
+                      },
+                      "Property": "Days Overdue"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "1L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "7234745e887ed282a79e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimMethods"
+              }
+            },
+            "Property": "Method Code"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "5097c8c5fe58719c043e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimMethods"
+              }
+            },
+            "Property": "Method Name"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

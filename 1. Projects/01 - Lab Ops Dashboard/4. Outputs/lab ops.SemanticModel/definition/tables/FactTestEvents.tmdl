@@ -43,7 +43,7 @@ table FactTestEvents
 
 	column 'Requested Date'
 		dataType: dateTime
-		formatString: Long Date
+		formatString: d/mm/yyyy
 		lineageTag: 2e158bd3-6b07-4a2d-a906-54ec190663b6
 		summarizeBy: none
 		sourceColumn: Requested Date
@@ -51,6 +51,8 @@ table FactTestEvents
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
 
 	column 'Started Date'
 		dataType: dateTime
@@ -65,7 +67,7 @@ table FactTestEvents
 
 	column 'Completed Date'
 		dataType: dateTime
-		formatString: Long Date
+		formatString: d/m/yy
 		lineageTag: a1954e24-e594-4174-94f0-60b0367d52de
 		summarizeBy: none
 		sourceColumn: Completed Date
@@ -74,9 +76,11 @@ table FactTestEvents
 
 		annotation UnderlyingDateTimeDataType = Date
 
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
 	column 'Due Date'
 		dataType: dateTime
-		formatString: Long Date
+		formatString: d/mm/yyyy
 		lineageTag: ab5eb39c-cfcf-4ad8-82bd-4f1c3c680a55
 		summarizeBy: none
 		sourceColumn: Due Date
@@ -84,6 +88,8 @@ table FactTestEvents
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
 
 	column 'Technician ID'
 		dataType: string

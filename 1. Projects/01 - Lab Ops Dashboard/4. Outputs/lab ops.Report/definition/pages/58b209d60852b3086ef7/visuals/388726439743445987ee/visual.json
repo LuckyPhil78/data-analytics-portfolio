@@ -4,10 +4,10 @@
   "position": {
     "x": 948.14814814814815,
     "y": 163.77104377104376,
-    "z": 21,
+    "z": 11000,
     "height": 88,
     "width": 190,
-    "tabOrder": 20
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -70,23 +70,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "2de6acc1d2ce89a17f79",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "Unbilled Tests"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

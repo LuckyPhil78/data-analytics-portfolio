@@ -553,6 +553,63 @@ table MeasuresTable
 		formatString: 0
 		lineageTag: fbd5d4b3-a0ba-4c62-91b2-32731eb5475a
 
+	measure 'Completed Tests - Chart' =
+			
+			COALESCE (
+			    [Completed Tests],
+			    0
+			)
+		formatString: 0
+		lineageTag: 3b61bf11-93db-4956-820a-35db3e04e7dc
+
+	measure 'Requested Tests' =
+			
+			CALCULATE (
+			    [Test Events],
+			    USERELATIONSHIP (
+			        DimDate[Date],
+			        FactTestEvents[Requested Date]
+			    )
+			)
+		formatString: 0
+		lineageTag: 098f5c27-9821-4a10-8060-73682882961c
+
+	measure 'On-Time Target %' =
+			
+			0.60
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4aa63795-d830-4538-80e4-0fea4e7b7240
+
+	measure 'Days Overdue' =
+			
+			VAR DueDate =
+			    SELECTEDVALUE (
+			        FactTestEvents[Due Date]
+			    )
+			
+			VAR TestStatus =
+			    SELECTEDVALUE (
+			        FactTestEvents[Test Status]
+			    )
+			
+			VAR AsOfDate =
+			    [Model As Of Date]
+			
+			RETURN
+			    IF (
+			        TestStatus <> "Completed"
+			            && NOT ISBLANK ( DueDate )
+			            && DueDate < AsOfDate,
+			        DATEDIFF (
+			            DueDate,
+			            AsOfDate,
+			            DAY
+			        ),
+			        0
+			    )
+		formatString: 0
+		lineageTag: 3f3186d7-9f81-4bf1-a866-ddd0a4429a10
+
 	column Column
 		formatString: 0
 		lineageTag: b0a79786-cf0e-47f6-8f2b-f6bd75a3998c

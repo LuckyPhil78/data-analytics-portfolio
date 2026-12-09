@@ -91,6 +91,14 @@ table DimStaff
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Tech Full Name'
+		dataType: string
+		lineageTag: f5d4f577-1e49-4333-9384-ca24dce0928c
+		summarizeBy: none
+		sourceColumn: Tech Full Name
+
+		annotation SummarizationSetBy = Automatic
+
 	partition DimStaff = m
 		mode: import
 		source =
@@ -99,9 +107,10 @@ table DimStaff
 				    tblStaff_Table = Source{[Item="tblStaff",Kind="Table"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(tblStaff_Table,{{"Staff_ID", type text}, {"First_Name", type text}, {"Last_Name", type text}, {"Role", type text}, {"Join_Date", Int64.Type}, {"Leave_Date", type date}, {"Employment_Status", type text}, {"FTE", type number}, {"Work_Area", type text}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Employment_Status", "Employment Status"}, {"First_Name", "First Name"}, {"Join_Date", "Join Date"}, {"Last_Name", "Last Name"}, {"Leave_Date", "Leave Date"}, {"Staff_ID", "Staff ID"}, {"Work_Area", "Work Area"}}),
-				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Join Date", type date}})
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Join Date", type date}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type1", "Tech Full Name", each [First Name] & " " & [Last Name])
 				in
-				    #"Changed Type1"
+				    #"Added Custom"
 
 	annotation PBI_NavigationStepName = Navigation
 

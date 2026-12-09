@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "75432265bf51a39c36d9",
   "position": {
-    "x": 568.88888888888891,
-    "y": 253.1986531986532,
-    "z": 23,
-    "height": 272.59259259259261,
-    "width": 568.88888888888891,
-    "tabOrder": 22
+    "x": 568.99696048632222,
+    "y": 252.88753799392097,
+    "z": 13000,
+    "height": 218.84498480243161,
+    "width": 568.99696048632222,
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "lineChart",
@@ -23,11 +23,11 @@
                       "Entity": "DimDate"
                     }
                   },
-                  "Property": "Year Month"
+                  "Property": "Month Start"
                 }
               },
-              "queryRef": "DimDate.Year Month",
-              "nativeQueryRef": "Year Month",
+              "queryRef": "DimDate.Month Start",
+              "nativeQueryRef": "Month Start",
               "active": true
             }
           ]
@@ -50,40 +50,26 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimDate"
+                  }
+                },
+                "Property": "Month Start"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "8c19399e19fa1c573a9f",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "Revenue Ex GST"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "a510ae2388dac1032611",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimDate"
-              }
-            },
-            "Property": "Year Month"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

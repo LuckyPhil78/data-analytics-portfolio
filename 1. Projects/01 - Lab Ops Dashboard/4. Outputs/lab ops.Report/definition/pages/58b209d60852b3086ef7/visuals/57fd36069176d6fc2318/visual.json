@@ -4,10 +4,10 @@
   "position": {
     "x": 758.51851851851859,
     "y": 93.737373737373744,
-    "z": 17,
+    "z": 7000,
     "height": 70.033670033670035,
     "width": 379.2592592592593,
-    "tabOrder": 16
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "slicer",
@@ -67,12 +67,17 @@
         }
       ]
     },
+    "syncGroup": {
+      "groupName": "Project Name",
+      "fieldChanges": true,
+      "filterChanges": true
+    },
     "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [
       {
-        "name": "ad1754c4b88d5eaef891",
+        "name": "0f6e3476da6280c67b71",
         "field": {
           "Column": {
             "Expression": {

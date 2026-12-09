@@ -4,10 +4,10 @@
   "position": {
     "x": 379.2592592592593,
     "y": 93.737373737373744,
-    "z": 15,
+    "z": 5000,
     "height": 70.033670033670035,
     "width": 379.2592592592593,
-    "tabOrder": 14
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "slicer",
@@ -50,7 +50,49 @@
       ],
       "general": [
         {
-          "properties": {}
+          "properties": {
+            "filter": {
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "d",
+                    "Entity": "DimClients",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "In": {
+                        "Expressions": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "d"
+                                }
+                              },
+                              "Property": "Client Name"
+                            }
+                          }
+                        ],
+                        "Values": [
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'Arcadia Infrastructure Pty Ltd'"
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
         }
       ],
       "header": [
@@ -89,12 +131,17 @@
         }
       ]
     },
+    "syncGroup": {
+      "groupName": "Client Name",
+      "fieldChanges": true,
+      "filterChanges": true
+    },
     "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [
       {
-        "name": "3c418c30dda391a45132",
+        "name": "336947de775238b227ec",
         "field": {
           "Column": {
             "Expression": {
