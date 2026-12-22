@@ -237,18 +237,20 @@ table MeasuresTable
 			    FactInvoiceLines[Quantity]
 			        * FactInvoiceLines[Standard Unit Rate AUD]
 			)
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
 		displayFolder: 05 - Commercial
 		lineageTag: 059bd041-7c2c-4008-a976-66f27331bf33
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
 
 	measure 'Discount Value' =
 			
 			[Standard Value] - [Revenue Ex GST]
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
 		displayFolder: 05 - Commercial
 		lineageTag: 10cef8cf-966e-421a-8640-a9a79737d518
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
 
 	measure 'Effective Discount %' =
 			

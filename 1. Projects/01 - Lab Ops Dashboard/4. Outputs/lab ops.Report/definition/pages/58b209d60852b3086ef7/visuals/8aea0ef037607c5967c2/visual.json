@@ -80,6 +80,26 @@
                   "Value": "'by Month'"
                 }
               }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'On-Time % by Month'"
+                }
+              }
             }
           }
         }
@@ -90,7 +110,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "7088f741d966e92dbb6d",
+        "name": "b33a9b740f84115203ed",
         "field": {
           "Column": {
             "Expression": {
@@ -104,7 +124,7 @@
         "type": "Categorical"
       },
       {
-        "name": "76002d3e4822875705d3",
+        "name": "9bbff6b139fe566dd45b",
         "field": {
           "Measure": {
             "Expression": {

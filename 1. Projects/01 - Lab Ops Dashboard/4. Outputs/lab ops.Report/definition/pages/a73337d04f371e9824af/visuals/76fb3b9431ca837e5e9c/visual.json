@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimMethods"
+                      "Entity": "DimClients"
                     }
                   },
-                  "Property": "Method Name"
+                  "Property": "Client Name"
                 }
               },
-              "queryRef": "DimMethods.Method Name",
-              "nativeQueryRef": "Method Name",
+              "queryRef": "DimClients.Client Name",
+              "nativeQueryRef": "Client Name",
               "active": true
             }
           ]

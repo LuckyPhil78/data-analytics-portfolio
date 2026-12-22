@@ -4,10 +4,10 @@
   "position": {
     "x": 0,
     "y": 252.72581934452438,
-    "z": 11000,
+    "z": 6000,
     "height": 190,
     "width": 570,
-    "tabOrder": 11000
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -179,65 +179,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "2bf12734578874b98610",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimStaff"
-              }
-            },
-            "Property": "Tech Full Name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "a2818a4b08f1e289ba9a",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "Completed Tests"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "91791e3cd0597ca3fe99",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "On-Time %"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "28b2826f60942530f38a",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "Average TAT Days"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

@@ -4,10 +4,10 @@
   "position": {
     "x": 0,
     "y": 253,
-    "z": 1009,
+    "z": 10000,
     "height": 245,
     "width": 570,
-    "tabOrder": 1008
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "tableEx",
@@ -133,107 +133,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "b98e306a065cc5e9dd92",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimEquipment"
-              }
-            },
-            "Property": "Equipment ID"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "c38be96bbee3a853c9d7",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimEquipment"
-              }
-            },
-            "Property": "Equipment Type"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "f4fbe7709f6364665b77",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimEquipment"
-              }
-            },
-            "Property": "Location"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "bdd047432f59ac691778",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "Latest Calibration Date"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "0932d20f340395bd70af",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "Latest Next Due Date"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "6cae53ceda979f2060bb",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "Days Until Calibration Due"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "b68915d0fbe7fca92a82",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "Latest Calibration Result"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

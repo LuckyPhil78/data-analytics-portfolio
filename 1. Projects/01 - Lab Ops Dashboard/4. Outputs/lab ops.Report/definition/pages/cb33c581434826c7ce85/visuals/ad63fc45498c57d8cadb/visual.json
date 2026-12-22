@@ -55,23 +55,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "0af5e7ab48873c469abb",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimStaff"
-              }
-            },
-            "Property": "Tech Full Name"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

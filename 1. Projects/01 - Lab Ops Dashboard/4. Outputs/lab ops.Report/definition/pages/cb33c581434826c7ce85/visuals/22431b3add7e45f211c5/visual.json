@@ -4,10 +4,10 @@
   "position": {
     "x": 568.88888888888891,
     "y": 252.72581934452438,
-    "z": 12000,
+    "z": 7000,
     "height": 190,
     "width": 640,
-    "tabOrder": 12000
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -133,37 +133,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "13344006929a3a30c8df",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimMethods"
-              }
-            },
-            "Property": "Method Name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "a6065d107c508d253131",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "MeasuresTable"
-              }
-            },
-            "Property": "Competent Staff"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }
